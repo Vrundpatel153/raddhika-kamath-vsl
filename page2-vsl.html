@@ -279,28 +279,63 @@
     }
 
     @keyframes lotusCenterRise {
-      0% { opacity: 0; transform: scale(0.35, 0.15); }
-      100% { opacity: 1; transform: scale(1, 1); }
+      0% {
+        opacity: 0;
+        transform: scale(0.35, 0.15);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1, 1);
+      }
     }
 
     @keyframes lotusInnerLeft {
-      0% { opacity: 0; transform: rotate(24deg) scale(0.42); }
-      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+      0% {
+        opacity: 0;
+        transform: rotate(24deg) scale(0.42);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
     }
 
     @keyframes lotusInnerRight {
-      0% { opacity: 0; transform: rotate(-24deg) scale(0.42); }
-      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+      0% {
+        opacity: 0;
+        transform: rotate(-24deg) scale(0.42);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
     }
 
     @keyframes lotusOuterLeft {
-      0% { opacity: 0; transform: rotate(36deg) scale(0.35); }
-      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+      0% {
+        opacity: 0;
+        transform: rotate(36deg) scale(0.35);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
     }
 
     @keyframes lotusOuterRight {
-      0% { opacity: 0; transform: rotate(-36deg) scale(0.35); }
-      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+      0% {
+        opacity: 0;
+        transform: rotate(-36deg) scale(0.35);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
     }
 
     .brand:hover .brand-lotus {
@@ -1717,6 +1752,236 @@
       box-shadow: 0 4px 16px rgba(30, 24, 19, 0.08);
       white-space: nowrap;
     }
+
+    /* ── EDITORIAL CALENDLY BOOKING MODAL ── */
+    .page-canvas {
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center top;
+    }
+
+    html.booking-open .page-canvas {
+      transform: scale(0.984);
+    }
+
+    .booking-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .booking-modal.is-open {
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .booking-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 24, 19, 0.44);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .booking-modal.is-open .booking-backdrop {
+      opacity: 1;
+    }
+
+    .booking-dialog {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      height: min(86vh, 720px);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brass);
+      border-radius: 16px;
+      box-shadow: 0 32px 80px rgba(30, 24, 19, 0.28), 0 4px 18px rgba(156, 122, 60, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .booking-modal.is-open .booking-dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .booking-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      background: var(--card-fill);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .booking-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .booking-lotus {
+      width: 30px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .booking-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .booking-subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-top: 2px;
+    }
+
+    .booking-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .booking-external {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .booking-external:hover {
+      color: var(--cta);
+    }
+
+    .booking-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .booking-close:hover {
+      transform: rotate(90deg);
+      border-color: var(--brass);
+      background: var(--card-fill);
+    }
+
+    .booking-body {
+      position: relative;
+      flex: 1;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    .booking-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--canvas);
+      z-index: 2;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .booking-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .booking-spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      border-top-color: var(--brass);
+      animation: bookingSpin 0.85s linear infinite;
+    }
+
+    @keyframes bookingSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .booking-loader-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .booking-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .booking-iframe.is-ready {
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      .booking-modal {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .booking-dialog {
+        height: 92vh;
+        border-radius: 18px 18px 0 0;
+        transform: translateY(48px);
+      }
+
+      .booking-header {
+        padding: 14px 16px;
+      }
+
+      .booking-title {
+        font-size: 19px;
+      }
+
+      .booking-external {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -1760,16 +2025,20 @@
       <div class="nav-inner">
         <a href="page1-optin.html" class="brand">
           <svg class="brand-lotus" id="navLotus" viewBox="0 0 112 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path class="petal lp-outer-l" d="M56 58 C32 57, 13 47, 7 29 C21 29, 39 39, 56 58 Z" style="stroke: var(--accent);"
-              stroke-width="1.8" fill="rgba(156, 122, 60, 0.03)" stroke-linejoin="round" />
-            <path class="petal lp-outer-r" d="M56 58 C80 57, 99 47, 105 29 C91 29, 73 39, 56 58 Z" style="stroke: var(--accent);"
-              stroke-width="1.8" fill="rgba(156, 122, 60, 0.03)" stroke-linejoin="round" />
-            <path class="petal lp-inner-l" d="M56 58 C38 48, 28 31, 33 14 C44 19, 52 34, 56 58 Z" style="stroke: var(--accent);"
-              stroke-width="1.8" fill="rgba(156, 122, 60, 0.05)" stroke-linejoin="round" />
-            <path class="petal lp-inner-r" d="M56 58 C74 48, 84 31, 79 14 C68 19, 60 34, 56 58 Z" style="stroke: var(--accent);"
-              stroke-width="1.8" fill="rgba(156, 122, 60, 0.05)" stroke-linejoin="round" />
-            <path class="petal lp-center" d="M56 58 C45 43, 45 21, 56 7 C67 21, 67 43, 56 58 Z" style="stroke: var(--brass);" stroke-width="1.9"
-              fill="var(--canvas)" stroke-linejoin="round" />
+            <path class="petal lp-outer-l" d="M56 58 C32 57, 13 47, 7 29 C21 29, 39 39, 56 58 Z"
+              style="stroke: var(--accent);" stroke-width="1.8" fill="rgba(156, 122, 60, 0.03)"
+              stroke-linejoin="round" />
+            <path class="petal lp-outer-r" d="M56 58 C80 57, 99 47, 105 29 C91 29, 73 39, 56 58 Z"
+              style="stroke: var(--accent);" stroke-width="1.8" fill="rgba(156, 122, 60, 0.03)"
+              stroke-linejoin="round" />
+            <path class="petal lp-inner-l" d="M56 58 C38 48, 28 31, 33 14 C44 19, 52 34, 56 58 Z"
+              style="stroke: var(--accent);" stroke-width="1.8" fill="rgba(156, 122, 60, 0.05)"
+              stroke-linejoin="round" />
+            <path class="petal lp-inner-r" d="M56 58 C74 48, 84 31, 79 14 C68 19, 60 34, 56 58 Z"
+              style="stroke: var(--accent);" stroke-width="1.8" fill="rgba(156, 122, 60, 0.05)"
+              stroke-linejoin="round" />
+            <path class="petal lp-center" d="M56 58 C45 43, 45 21, 56 7 C67 21, 67 43, 56 58 Z"
+              style="stroke: var(--brass);" stroke-width="1.9" fill="var(--canvas)" stroke-linejoin="round" />
           </svg>
           <div class="brand-text">
             <span class="brand-name">Raddhika Kamath</span>
@@ -2232,6 +2501,44 @@
 
   <div class="vsl-notice" id="vslNotice">▶ Playing VSL Presentation (34:59) — Book your 30-min call below!</div>
 
+  <!-- ── EDITORIAL CALENDLY BOOKING MODAL ── -->
+  <div class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <div class="booking-backdrop" id="bookingBackdrop"></div>
+    <div class="booking-dialog">
+      <div class="booking-header">
+        <div class="booking-title-group">
+          <svg class="booking-lotus" viewBox="0 0 112 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56 58 C32 57, 13 47, 7 29 C21 29, 39 39, 56 58 Z" style="stroke: var(--accent);" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M56 58 C80 57, 99 47, 105 29 C91 29, 73 39, 56 58 Z" style="stroke: var(--accent);" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M56 58 C38 48, 28 31, 33 14 C44 19, 52 34, 56 58 Z" style="stroke: var(--accent);" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M56 58 C74 48, 84 31, 79 14 C68 19, 60 34, 56 58 Z" style="stroke: var(--accent);" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M56 58 C45 43, 45 21, 56 7 C67 21, 67 43, 56 58 Z" style="stroke: var(--brass);" stroke-width="2.2" fill="var(--canvas)" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h2 class="booking-title" id="bookingModalTitle">Book Your Discovery Call</h2>
+            <div class="booking-subtitle">30-Minute Private Session · Raddhika Kamath</div>
+          </div>
+        </div>
+        <div class="booking-actions">
+          <a href="https://calendly.com/kamathraddhika/30min" target="_blank" rel="noopener" class="booking-external">Open in new tab ↗</a>
+          <button type="button" class="booking-close" id="bookingClose" aria-label="Close booking modal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="booking-body">
+        <div class="booking-loader" id="bookingLoader">
+          <div class="booking-spinner"></div>
+          <div class="booking-loader-text">Preparing your calendar...</div>
+        </div>
+        <iframe class="booking-iframe" id="bookingIframe" title="Schedule a 30-minute call with Raddhika Kamath" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Glass capsule scroll squeeze + active nav link
     (function () {
@@ -2362,6 +2669,84 @@
           lotus.classList.add('lotus-bloom');
         });
       }, delay);
+    })();
+
+    // ── Editorial Calendly Booking Modal ──
+    (function () {
+      var modal = document.getElementById('bookingModal');
+      var backdrop = document.getElementById('bookingBackdrop');
+      var closeBtn = document.getElementById('bookingClose');
+      var iframe = document.getElementById('bookingIframe');
+      var loader = document.getElementById('bookingLoader');
+      var baseUrl = 'https://calendly.com/kamathraddhika/30min';
+
+      function buildCalendlyUrl() {
+        var params = new URLSearchParams();
+        params.set('hide_gdpr_banner', '1');
+        params.set('embed_domain', window.location.hostname || 'localhost');
+        params.set('embed_type', 'Inline');
+
+        var theme = document.documentElement.getAttribute('data-theme') || 'golden';
+        if (theme === 'fig') {
+          params.set('background_color', 'faf7f5');
+          params.set('text_color', '2b1622');
+          params.set('primary_color', 'c84b31');
+        } else {
+          params.set('background_color', 'fbf9f4');
+          params.set('text_color', '1e1813');
+          params.set('primary_color', 'a94a29');
+        }
+
+        try {
+          var lead = JSON.parse(localStorage.getItem('neuro_aura_lead') || '{}');
+          if (lead.name) params.set('name', lead.name);
+          if (lead.email) params.set('email', lead.email);
+        } catch (_) {}
+
+        return baseUrl + '?' + params.toString();
+      }
+
+      function openBookingModal(e) {
+        if (e) e.preventDefault();
+        var targetSrc = buildCalendlyUrl();
+        if (iframe.getAttribute('data-loaded-src') !== targetSrc) {
+          loader.classList.remove('is-hidden');
+          iframe.classList.remove('is-ready');
+          iframe.setAttribute('data-loaded-src', targetSrc);
+          iframe.src = targetSrc;
+        }
+        document.documentElement.classList.add('booking-open');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () {
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      }
+
+      function closeBookingModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('booking-open');
+        document.body.style.overflow = '';
+      }
+
+      iframe.addEventListener('load', function () {
+        if (!iframe.src || iframe.src === 'about:blank') return;
+        loader.classList.add('is-hidden');
+        iframe.classList.add('is-ready');
+      });
+
+      document.querySelectorAll('a[href*="calendly.com"]').forEach(function (link) {
+        link.addEventListener('click', openBookingModal);
+      });
+
+      closeBtn.addEventListener('click', closeBookingModal);
+      backdrop.addEventListener('click', closeBookingModal);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeBookingModal();
+        }
+      });
     })();
   </script>
 </body>
