@@ -1,7 +1,7 @@
 {
   "cleanUrls": false,
   "rewrites": [
-    { "source": "/", "destination": "/page1-optin.html" },
-    { "source": "/vsl", "destination": "/page2-vsl.html" }
+    { "source": "/vsl", "destination": "/page2-vsl.html" },
+    { "source": "/page1-optin.html", "destination": "/index.html" }
   ]
 }
