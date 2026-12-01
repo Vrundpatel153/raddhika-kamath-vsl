@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+  <!-- Lotus with petals pointing UP from base -->
+  <!-- Base/stem -->
+  <line x1="50" y1="85" x2="50" y2="95" stroke="#8b3a52" stroke-width="2" stroke-linecap="round"/>
+  <!-- Two curved leaves at base -->
+  <path d="M50 93 Q40 88 32 91" stroke="#8b3a52" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M50 93 Q60 88 68 91" stroke="#8b3a52" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Center tall petal going straight up -->
+  <path d="M50 85 C47 72 46 58 50 48 C54 58 53 72 50 85Z" stroke="#8b3a52" stroke-width="1.5" fill="none"/>
+  <!-- Left inner petal -->
+  <path d="M50 85 C44 74 38 62 40 50 C45 56 48 70 50 85Z" stroke="#8b3a52" stroke-width="1.5" fill="none"/>
+  <!-- Right inner petal -->
+  <path d="M50 85 C56 74 62 62 60 50 C55 56 52 70 50 85Z" stroke="#8b3a52" stroke-width="1.5" fill="none"/>
+  <!-- Left outer petal -->
+  <path d="M50 85 C40 76 30 65 28 54 C36 55 44 68 50 85Z" stroke="#8b3a52" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <!-- Right outer petal -->
+  <path d="M50 85 C60 76 70 65 72 54 C64 55 56 68 50 85Z" stroke="#8b3a52" stroke-width="1.2" fill="none" opacity="0.6"/>
+</svg>
