@@ -715,12 +715,12 @@
     .mountain-scenery {
       position: relative;
       width: 100%;
-      height: 270px;
+      height: clamp(165px, 22vw, 315px);
       margin-top: -155px;
       z-index: 3;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 18%, black 38%);
-      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 18%, black 38%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 16%, black 34%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 16%, black 34%);
     }
 
     .mountain-scenery svg {
@@ -1351,9 +1351,9 @@
           d="M-10 198 L25 186 L62 178 L98 164 L138 168 L175 184 L212 192 L248 182 L292 196 L345 215 L402 224 L465 234 L528 242 L592 252 L658 258 L722 256 L785 246 L848 240 L908 228 L964 214 L1018 205 L1070 194 L1122 190 L1168 198 L1210 206 L1210 398 L-10 398 Z"
           fill="url(#p1-ridge1)" opacity="0.7" filter="url(#p1-ridge-tex)" />
 
-        <!-- Seamless luminous sunrise orb & wide atmospheric glow (x=834, y=268) -->
-        <ellipse class="sun-corona" cx="834" cy="268" rx="460" ry="175" fill="url(#p1-sun-halo)" />
-        <circle cx="834" cy="268" r="22" fill="#FFFDF7" opacity="0.98" filter="url(#p1-soft1)" />
+        <!-- Seamless luminous sunrise orb & wide atmospheric glow (x=834, y=248) -->
+        <ellipse class="sun-corona" cx="834" cy="248" rx="460" ry="175" fill="url(#p1-sun-halo)" />
+        <circle cx="834" cy="248" r="22" fill="#FFFDF7" opacity="0.98" filter="url(#p1-soft1)" />
 
         <!-- Upper-Mid Natural Ridge -->
         <path
@@ -1361,7 +1361,7 @@
           fill="url(#p1-ridge2)" opacity="0.88" filter="url(#p1-ridge-tex)" />
 
         <!-- Atmospheric sunrise light spill over the saddle -->
-        <ellipse cx="834" cy="272" rx="220" ry="82" fill="url(#p1-sun-bloom)" />
+        <ellipse cx="834" cy="256" rx="220" ry="82" fill="url(#p1-sun-bloom)" />
 
         <!-- Valley Mist Veil -->
         <rect x="0" y="210" width="1200" height="145" fill="url(#p1-mist)" />
