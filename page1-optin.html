@@ -126,32 +126,6 @@
       box-shadow: 0 6px 20px rgba(30, 24, 19, 0.24), inset 0 0 0 3px var(--canvas);
     }
 
-    .theme-switch::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 48px;
-      top: 50%;
-      transform: translateY(-50%) translateX(6px);
-      background: var(--text);
-      color: var(--canvas);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--brass);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .theme-switch:hover::after {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-
     /* Full-bleed edge-to-edge page, centered inner stage */
     .page-canvas {
       position: relative;
