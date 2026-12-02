@@ -302,45 +302,17 @@
 .vsl-page .hero-copy {
   position: relative;
   z-index: 4;
-  padding: 36px 0 0 65px;
-  max-width: 550px;
-}
-
-.vsl-page .hero-iam {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--card-fill);
-  border: 1px solid rgba(156, 122, 60, 0.34);
-  margin-bottom: 14px;
-}
-
-.vsl-page .hero-iam span {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-style: normal;
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.28em;
-  color: var(--brass);
-}
-
-.vsl-page .hero-iam-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--cta);
+  padding: 34px 0 28px 65px;
+  max-width: 560px;
 }
 
 .vsl-page .hero-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 600;
-  font-size: 58px;
-  line-height: 0.98;
+  font-size: 56px;
+  line-height: 0.96;
   letter-spacing: -0.02em;
   color: var(--text);
-  white-space: nowrap;
   margin-bottom: 18px;
 }
 
@@ -350,66 +322,95 @@
   color: var(--cta);
 }
 
-.vsl-page .hero-bio {
-  position: relative;
-  border: 1px solid rgba(156, 122, 60, 0.2);
-  border-left: 3.5px solid var(--brass);
-  border-radius: 0 14px 14px 0;
-  background: linear-gradient(135deg, var(--card-fill) 0%, rgba(255, 255, 255, 0.35) 100%);
-  padding: 15px 20px 15px 18px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15.5px;
-  font-weight: 400;
-  line-height: 1.66;
-  color: var(--text-muted);
-  box-shadow: 0 6px 20px rgba(30, 24, 19, 0.04);
-  transition: border-left-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease, padding-left 0.25s ease;
-}
-
-.vsl-page .hero-bio:hover {
-  border-left-color: var(--cta);
-  transform: translateX(3px);
-  padding-left: 20px;
-  box-shadow: 0 10px 26px rgba(30, 24, 19, 0.07);
-}
-
-.vsl-page .hero-bio strong {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.vsl-page .hero-bio .hl {
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(156, 122, 60, 0.48);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-}
-
-.vsl-page .hero-tags {
+.vsl-page .hero-divider {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-  margin-bottom: 22px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--brass);
+  gap: 12px;
+  max-width: 280px;
+  margin-bottom: 16px;
 }
 
-.vsl-page .hero-tags span {
+.vsl-page .hero-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--brass);
+  opacity: 0.45;
+}
+
+.vsl-page .hero-divider-lotus {
+  width: 34px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.vsl-page .hero-subcopy {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.64;
+  color: var(--text-muted);
+  max-width: 440px;
+  margin-bottom: 22px;
+}
+
+.vsl-page .hero-work-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 122, 60, 0.32);
+  background: linear-gradient(135deg, var(--cta) 0%, var(--cta-dark) 100%);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(30, 24, 19, 0.18);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.2s ease;
 }
 
-.vsl-page .hero-tags .sep {
-  opacity: 0.45;
+.vsl-page .hero-work-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.26) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.vsl-page .hero-work-btn:hover::before {
+  left: 140%;
+}
+
+.vsl-page .hero-work-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(30, 24, 19, 0.26);
+  filter: brightness(1.06);
+}
+
+.vsl-page .hero-work-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.vsl-page .hero-work-arrow {
+  width: 18px;
+  height: 12px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.vsl-page .hero-work-btn:hover .hero-work-arrow {
+  transform: translateX(4px);
 }
 
 /* ── VSL VIDEO PLAYER ── */
@@ -1317,37 +1318,32 @@ html.booking-open body {
 
   .vsl-page .hero-copy {
     max-width: 100%;
-    padding: 20px 14px 4px 14px;
-  }
-
-  .vsl-page .hero-iam {
-    margin-bottom: 8px;
-    gap: 8px;
-  }
-
-  .vsl-page .hero-iam span {
-    font-size: 10px;
+    padding: 20px 14px 10px 14px;
   }
 
   .vsl-page .hero-title {
-    font-size: 29px;
-    max-width: 56%;
+    font-size: 30px;
+    max-width: 58%;
     white-space: normal;
-    margin-bottom: 40px;
-    line-height: 1.05;
+    margin-bottom: 18px;
+    line-height: 1.02;
   }
 
-  .vsl-page .hero-bio {
-    font-size: 14px;
+  .vsl-page .hero-divider {
+    max-width: 210px;
+    margin-bottom: 12px;
+  }
+
+  .vsl-page .hero-subcopy {
+    font-size: 13.5px;
     line-height: 1.58;
-    margin-top: 8px;
-    padding: 14px 14px;
+    margin-bottom: 16px;
   }
 
-  .vsl-page .hero-tags {
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    font-size: 10px;
+  .vsl-page .hero-work-btn {
+    height: 40px;
+    padding: 0 22px;
+    font-size: 13.5px;
   }
 
   .vsl-page .video-section {

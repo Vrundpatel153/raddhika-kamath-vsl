@@ -164,29 +164,37 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <img src="/assets/portrait-p2.png" alt="Raddhika Kamath" />
             </div>
             <div className="hero-copy">
-              <div className="hero-iam">
-                <span className="hero-iam-dot" />
-                <span>I AM</span>
-              </div>
               <h1 className="hero-title">
-                Raddhika <em>Kamath.</em>
+                Heal, Grow &amp;
+                <br />
+                Build Fulfilling
+                <br />
+                <em>Relationships</em>
               </h1>
-              <p className="hero-bio">
-                I help ambitious women founders
-                <br />
-                <span className="hl">heal childhood trauma and limiting beliefs,</span>
-                <br />
-                <span className="hl">scale to consistent 7-figure months,</span>
-                <br />
-                and build <strong>healthy, fulfilling relationships.</strong>
-              </p>
-              <div className="hero-tags">
-                <span>✦ Trauma &amp; Mindset</span>
-                <span className="sep">·</span>
-                <span>7-Figure Scaling</span>
-                <span className="sep">·</span>
-                <span>Conscious Relationships</span>
+              <div className="hero-divider" aria-hidden="true">
+                <span className="hero-divider-line" />
+                <LotusMark className="hero-divider-lotus" />
+                <span className="hero-divider-line" />
               </div>
+              <p className="hero-subcopy">
+                Personalized support to help you heal emotional wounds, release limiting beliefs, and create deeper,
+                happier relationships.
+              </p>
+              <button type="button" className="hero-work-btn" onClick={openBooking}>
+                <span>Work With Me</span>
+                <svg
+                  className="hero-work-arrow"
+                  viewBox="0 0 24 14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="1" y1="7" x2="21" y2="7" />
+                  <polyline points="16 2 22 7 16 12" />
+                </svg>
+              </button>
             </div>
           </section>
 
