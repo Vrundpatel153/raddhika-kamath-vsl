@@ -5,7 +5,7 @@ const ThemeContext = createContext({
   toggleTheme: () => {},
 });
 
-const STORAGE_KEY = 'raddhika_theme_palette';
+const STORAGE_KEY = 'raddhika_theme_v2';
 
 function getInitialTheme() {
   try {

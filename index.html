@@ -9,7 +9,7 @@
     (function () {
       try {
         var q = new URLSearchParams(location.search).get('theme');
-        var t = (q === 'fig' || q === 'golden') ? q : (localStorage.getItem('raddhika_theme_palette') || 'fig');
+        var t = (q === 'fig' || q === 'golden') ? q : (localStorage.getItem('raddhika_theme_v2') || 'fig');
         document.documentElement.setAttribute('data-theme', t);
       } catch (_) {
         document.documentElement.setAttribute('data-theme', 'fig');
