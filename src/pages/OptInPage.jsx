@@ -114,7 +114,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
       <div className="inner-stage">
         {/* HEADER / LOGO */}
         <header className="header">
-          <LotusMark className="logo-lotus" animated bloom={lotusBloom} />
+          <LotusMark className="logo-lotus" />
           <div className="logo-text">
             <span className="logo-brand">Neuro Aura</span>
             <span className="logo-sub">COACHING</span>
