@@ -189,8 +189,6 @@
 
 .optin-page .form-card {
   background: var(--card-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-radius: 20px;
   padding: 31px 55px 29px;
   border: 1px solid var(--border);
@@ -468,6 +466,8 @@
   margin-top: -155px;
   z-index: 3;
   pointer-events: none;
+  transform: translateZ(0);
+  contain: layout paint;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 16%, black 34%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 16%, black 34%);
 }

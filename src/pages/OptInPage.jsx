@@ -397,12 +397,12 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
             </linearGradient>
 
             <filter id="p1-ridge-tex" x="-5%" y="-15%" width="110%" height="130%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.02 0.075" numOctaves="4" seed="7" result="noise" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.02 0.075" numOctaves="2" seed="7" result="noise" />
               <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp" />
               <feGaussianBlur in="disp" stdDeviation="1.0" />
             </filter>
             <filter id="p1-ridge-fg" x="-5%" y="-15%" width="110%" height="130%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.03 0.09" numOctaves="4" seed="12" result="noise" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.03 0.09" numOctaves="2" seed="12" result="noise" />
               <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
             </filter>
             <filter id="p1-soft1" x="-5%" y="-10%" width="110%" height="120%">

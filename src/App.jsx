@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import ArrivalLoader from './components/ArrivalLoader';
 import HeritageDoors from './components/HeritageDoors';
+import SmoothScroll from './components/SmoothScroll';
 import ThemeSwitch from './components/ThemeSwitch';
 import OptInPage from './pages/OptInPage';
 import VslPage from './pages/VslPage';
@@ -83,6 +84,7 @@ export default function App() {
 
   return (
     <>
+      <SmoothScroll />
       <ArrivalLoader onFinish={handleArrivalFinish} />
       <ThemeSwitch />
       <HeritageDoors phase={doorPhase} />

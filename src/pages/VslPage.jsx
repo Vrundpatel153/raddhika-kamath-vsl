@@ -527,12 +527,12 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               </linearGradient>
 
               <filter id="p2-ridge-tex" x="-5%" y="-15%" width="110%" height="130%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.022 0.08" numOctaves="4" seed="7" result="noise" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.022 0.08" numOctaves="2" seed="7" result="noise" />
                 <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp" />
                 <feGaussianBlur in="disp" stdDeviation="1.1" />
               </filter>
               <filter id="p2-ridge-fg" x="-5%" y="-15%" width="110%" height="130%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.032 0.1" numOctaves="4" seed="12" result="noise" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.032 0.1" numOctaves="2" seed="12" result="noise" />
                 <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
               </filter>
               <filter id="p2-soft1" x="-5%" y="-10%" width="110%" height="120%">

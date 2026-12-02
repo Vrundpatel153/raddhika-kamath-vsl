@@ -849,6 +849,8 @@
   height: 195px;
   z-index: 3;
   pointer-events: none;
+  transform: translateZ(0);
+  contain: layout paint;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 18%, black 38%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 18%, black 38%);
 }
