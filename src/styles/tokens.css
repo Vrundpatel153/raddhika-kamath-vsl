@@ -1,0 +1,139 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root,
+[data-theme="fig"] {
+  --canvas: #FAF7F5;
+  --canvas-mid: #F6EFEC;
+  --canvas-bot: #F2E8E4;
+  --card-fill: #F2E8E4;
+  --card-surface: rgba(252, 247, 245, 0.95);
+  --input-bg: #FCF9F8;
+  --border: #DFCECA;
+  --pill-bg: #F2E8E4;
+  --pill-border: rgba(122, 62, 84, 0.3);
+  --brass: #9C7A3C;
+  --accent: #7A3E54;
+  --cta: #C84B31;
+  --cta-dark: #A13822;
+  --text: #2B1622;
+  --text-muted: #623D4B;
+  --ink: var(--text);
+  --ink-muted: var(--text-muted);
+  --nav-bg: rgba(250, 247, 245, 0.90);
+  /* Scenery */
+  --sky-1: #F2E8E4;
+  --sky-2: #F5D7CB;
+  --sky-3: #ECC2AE;
+  --r1-a: #C8A1AF;
+  --r1-b: #D9B6BE;
+  --r1-c: #EED5C8;
+  --r2-a: #A46D82;
+  --r2-b: #BE8697;
+  --r2-c: #E1B39E;
+  --r3-a: #7A3E54;
+  --r3-b: #995567;
+  --r3-c: #C87B62;
+  --r4-a: #592B3D;
+  --r4-b: #7A3E54;
+  --r4-c: #A84D38;
+  --r5: #2B1622;
+  /* Video Sunset */
+  --v-sky1: #533D4D;
+  --v-sky2: #7A3E54;
+  --v-sky3: #C86042;
+  --v-sky4: #EC9B5E;
+  --v-r1a: #5D3D4E;
+  --v-r1b: #B8654C;
+  --v-r2a: #462B3A;
+  --v-r2b: #9A483B;
+  --v-r3a: #331B29;
+  --v-r3b: #682E3A;
+  --v-fg: #2B1622;
+  /* Botanical */
+  --leaf: #5A283A;
+}
+
+[data-theme="golden"] {
+  --canvas: #FBF9F4;
+  --canvas-mid: #F8F3EB;
+  --canvas-bot: #F3EDE2;
+  --card-fill: #F3EDE2;
+  --card-surface: rgba(253, 250, 245, 0.95);
+  --input-bg: #FCFBF8;
+  --border: #DED4C3;
+  --pill-bg: #F3EDE2;
+  --pill-border: rgba(156, 122, 60, 0.35);
+  --brass: #9C7A3C;
+  --accent: #9C7A3C;
+  --cta: #A94A29;
+  --cta-dark: #87371B;
+  --text: #1E1813;
+  --text-muted: #5C4B3B;
+  --ink: var(--text);
+  --ink-muted: var(--text-muted);
+  --nav-bg: rgba(251, 249, 244, 0.90);
+  /* Scenery */
+  --sky-1: #F3EDE2;
+  --sky-2: #F0DFC4;
+  --sky-3: #E6C79E;
+  --r1-a: #D5C09C;
+  --r1-b: #E5D4B3;
+  --r1-c: #F1E3C5;
+  --r2-a: #B99766;
+  --r2-b: #CCAA78;
+  --r2-c: #E4C998;
+  --r3-a: #9C7A3C;
+  --r3-b: #B28550;
+  --r3-c: #C98B5D;
+  --r4-a: #7C5B2C;
+  --r4-b: #9A5A37;
+  --r4-c: #A94A29;
+  --r5: #5E3F1E;
+  /* Video Sunset */
+  --v-sky1: #4A3927;
+  --v-sky2: #7C5B38;
+  --v-sky3: #B97242;
+  --v-sky4: #E09F5E;
+  --v-r1a: #5C442B;
+  --v-r1b: #A86A3D;
+  --v-r2a: #473320;
+  --v-r2b: #8F4F2E;
+  --v-r3a: #332215;
+  --v-r3b: #5C3220;
+  --v-fg: #24170D;
+  /* Botanical */
+  --leaf: #6E5228;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 38% 30%, var(--canvas) 0%, var(--canvas-mid) 58%, var(--canvas-bot) 100%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease, color 0.35s ease;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
