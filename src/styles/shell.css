@@ -44,83 +44,6 @@
   }
 }
 
-/* ── CUSTOM THIN EDITORIAL SCROLLER ── */
-.custom-scroller {
-  position: fixed;
-  top: 12px;
-  right: 5px;
-  bottom: 12px;
-  width: 16px;
-  z-index: 9990;
-  display: flex;
-  justify-content: flex-end;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.custom-scroller.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-html.booking-open .custom-scroller {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-.custom-scroller-rail {
-  position: relative;
-  width: 2px;
-  height: 100%;
-  border-radius: 99px;
-  background: rgba(156, 122, 60, 0.14);
-  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
-}
-
-.custom-scroller-thumb {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 3px;
-  min-height: 36px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, var(--brass) 0%, var(--cta) 100%);
-  box-shadow: 0 1px 4px rgba(30, 24, 19, 0.14);
-  will-change: transform, height;
-  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
-}
-
-.custom-scroller.is-scrolling .custom-scroller-thumb {
-  width: 4.5px;
-  box-shadow: 0 0 10px rgba(156, 122, 60, 0.32);
-}
-
-.custom-scroller:hover .custom-scroller-rail,
-.custom-scroller.is-dragging .custom-scroller-rail {
-  width: 5px;
-  background: rgba(156, 122, 60, 0.22);
-}
-
-.custom-scroller:hover .custom-scroller-thumb,
-.custom-scroller.is-dragging .custom-scroller-thumb {
-  width: 6px;
-  filter: brightness(1.08);
-  box-shadow: 0 0 12px rgba(200, 75, 49, 0.32);
-}
-
-@media (pointer: coarse) {
-  .custom-scroller {
-    right: 3px;
-    width: 6px;
-    pointer-events: none !important;
-  }
-  .custom-scroller-thumb {
-    width: 2.5px;
-  }
-}
-
 /* ── 60FPS PETAL-UNFURL LOTUS BLOOM + CALLIGRAPHY SWOOSH ANIMATION ── */
 .lotus-animated .petal {
   transform-origin: 90px 75px;
@@ -251,7 +174,7 @@ html.booking-open .custom-scroller {
 }
 
 .arrival-lotus {
-  width: clamp(148px, 28vw, 192px);
+  width: clamp(190px, 34vw, 244px);
   height: auto;
   overflow: visible;
 }
@@ -280,7 +203,7 @@ html.booking-open .custom-scroller {
   gap: 12px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.42em;
   color: var(--brass);
   text-transform: uppercase;
@@ -295,9 +218,9 @@ html.booking-open .custom-scroller {
   content: '';
   display: block;
   width: clamp(28px, 5vw, 46px);
-  height: 1px;
+  height: 1.2px;
   background: var(--brass);
-  opacity: 0.88;
+  opacity: 0.95;
   transform: scaleX(0);
   animation: arrivalHairlineDraw 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.92s forwards;
 }

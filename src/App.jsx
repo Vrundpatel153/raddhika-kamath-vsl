@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import ArrivalLoader from './components/ArrivalLoader';
-import CustomScroller from './components/CustomScroller';
 import HeritageDoors from './components/HeritageDoors';
 import ThemeSwitch from './components/ThemeSwitch';
 import OptInPage from './pages/OptInPage';
@@ -86,7 +85,6 @@ export default function App() {
     <>
       <ArrivalLoader onFinish={handleArrivalFinish} />
       <ThemeSwitch />
-      <CustomScroller />
       <HeritageDoors phase={doorPhase} />
 
       <Routes>

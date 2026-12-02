@@ -1,22 +1,34 @@
 import { useId } from 'react';
 
-// Pure calligraphic geometry on a symmetric 180x106 viewBox (center axis x = 90)
-const CENTER_OUTER = 'M 90 8 C 101.5 20.5, 105.5 34, 100 48 L 90 53 L 80 48 C 74.5 34, 78.5 20.5, 90 8 Z';
-const CENTER_RING = `${CENTER_OUTER} M 90 14.5 C 97.5 23.5, 100.5 34.5, 96.5 47 L 90 50.5 L 83.5 47 C 79.5 34.5, 82.5 23.5, 90 14.5 Z`;
+// Exact geometric paths traced from brand reference on 180x106 symmetric canvas (cx = 90)
+// Center golden crown arms descend strictly behind INNER_L/INNER_R masks (zero bottom loop in center cleft)
+const CENTER_CROWN =
+  'M 90 8.5 C 101 19, 106 31, 105.5 44 L 99.5 44 C 100.5 32, 97 21.5, 90 13.8 C 83 21.5, 79.5 32, 80.5 44 L 74.5 44 C 74 31, 79 19, 90 8.5 Z';
 
-const INNER_L_OUTER = 'M 88.8 73 C 89.2 53, 81.5 33.5, 57.5 19 C 48.5 39, 58.5 60.5, 88.8 73 Z';
-const INNER_L_RING = `${INNER_L_OUTER} M 88 69.8 C 87.8 52.5, 80.5 36.2, 61 24.4 C 55 40.5, 63 58, 88 69.8 Z`;
+// Inner left & right petals (rendered OVER golden crown with opaque canvas fill)
+const INNER_L_OUTER =
+  'M 89.2 76.8 C 88.4 60, 83.2 44, 75.5 35.5 C 68.5 27.8, 60.5 23.2, 51.5 22 C 47.5 39, 55.5 63.5, 89.2 76.8 Z';
+const INNER_L_RING =
+  `${INNER_L_OUTER} M 88.1 74 C 86.5 59, 81.2 45.5, 74 37.5 C 67.8 30.8, 61.5 27.2, 55 26.2 C 53 41, 60.5 61, 88.1 74 Z`;
 
-const INNER_R_OUTER = 'M 91.2 73 C 90.8 53, 98.5 33.5, 122.5 19 C 131.5 39, 121.5 60.5, 91.2 73 Z';
-const INNER_R_RING = `${INNER_R_OUTER} M 92 69.8 C 92.2 52.5, 99.5 36.2, 119 24.4 C 125 40.5, 117 58, 92 69.8 Z`;
+const INNER_R_OUTER =
+  'M 90.8 76.8 C 91.6 60, 96.8 44, 104.5 35.5 C 111.5 27.8, 119.5 23.2, 128.5 22 C 132.5 39, 124.5 63.5, 90.8 76.8 Z';
+const INNER_R_RING =
+  `${INNER_R_OUTER} M 91.9 74 C 93.5 59, 98.8 45.5, 106 37.5 C 112.2 30.8, 118.5 27.2, 125 26.2 C 127 41, 119.5 61, 91.9 74 Z`;
 
-const OUTER_L_OUTER = 'M 87 75.5 C 70 61, 50 43, 20 40.5 C 30 64, 56 79, 87 75.5 Z';
-const OUTER_L_RING = `${OUTER_L_OUTER} M 84.5 73.6 C 69 60.5, 50.5 46.5, 27.2 44.8 C 36 62, 58 74.5, 84.5 73.6 Z`;
+// Outer left & right swept wing petals ending cleanly in delicate wave beside central notch
+const OUTER_L_OUTER =
+  'M 88.2 77.2 C 74 68, 56 46, 20 47.2 C 30.5 69, 55 78.8, 76.5 75.8 C 82.2 75, 85.8 75.8, 88.2 77.2 Z';
+const OUTER_L_RING =
+  `${OUTER_L_OUTER} M 85.2 74.6 C 72 67.2, 55 49.5, 27.2 51 C 36.2 67.5, 57.5 75.2, 76 72.8 C 79.8 72.4, 83 73.2, 85.2 74.6 Z`;
 
-const OUTER_R_OUTER = 'M 93 75.5 C 110 61, 130 43, 160 40.5 C 150 64, 124 79, 93 75.5 Z';
-const OUTER_R_RING = `${OUTER_R_OUTER} M 95.5 73.6 C 111 60.5, 129.5 46.5, 152.8 44.8 C 144 62, 122 74.5, 95.5 73.6 Z`;
+const OUTER_R_OUTER =
+  'M 91.8 77.2 C 106 68, 124 46, 160 47.2 C 149.5 69, 125 78.8, 103.5 75.8 C 97.8 75, 94.2 75.8, 91.8 77.2 Z';
+const OUTER_R_RING =
+  `${OUTER_R_OUTER} M 94.8 74.6 C 108 67.2, 125 49.5, 152.8 51 C 143.8 67.5, 122.5 75.2, 104 72.8 C 100.2 72.4, 97 73.2, 94.8 74.6 Z`;
 
-const CRESCENT_SWOOSH = 'M 42 78.5 Q 90 93.5, 138 78.5 Q 90 100.5, 42 78.5 Z';
+// Tapered crimson crescent arc beneath the lotus wave
+const CRESCENT_SWOOSH = 'M 41 79.5 Q 90 98.5, 139 79.5 Q 90 106.5, 41 79.5 Z';
 
 export default function LotusMark({
   className = '',
@@ -38,13 +50,15 @@ export default function LotusMark({
   if (etch) {
     return (
       <svg className={cls} viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d={CENTER_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.65" />
+        <path d={CENTER_CROWN} style={{ fill: 'var(--brass)' }} opacity="0.65" />
+        <path d={OUTER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={OUTER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.72" />
+        <path d={OUTER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={OUTER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.72" />
         <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
         <path d={INNER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.82" />
         <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
         <path d={INNER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.82" />
-        <path d={OUTER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.72" />
-        <path d={OUTER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.72" />
         <path d={CRESCENT_SWOOSH} style={{ fill: 'var(--brass)' }} opacity="0.7" />
       </svg>
     );
@@ -60,27 +74,18 @@ export default function LotusMark({
         </linearGradient>
         <linearGradient id={petalGradId} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" style={{ stopColor: 'var(--accent)' }} />
-          <stop offset="100%" style={{ stopColor: 'var(--text)' }} stopOpacity="0.92" />
+          <stop offset="100%" style={{ stopColor: 'var(--text)' }} stopOpacity="0.94" />
         </linearGradient>
       </defs>
 
-      {/* Center golden brass crown petal tucked behind inner petals */}
-      <g className={animated ? 'petal lp-center' : undefined}>
-        <path d={CENTER_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={CENTER_RING} fillRule="evenodd" fill={`url(#${brassGradId})`} />
-      </g>
+      {/* Center golden brass crown arch (tucked completely behind inner petals) */}
+      <path
+        className={animated ? 'petal lp-center' : undefined}
+        d={CENTER_CROWN}
+        fill={`url(#${brassGradId})`}
+      />
 
-      {/* Inner left & right wine-plum petals */}
-      <g className={animated ? 'petal lp-inner-l' : undefined}>
-        <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={INNER_L_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
-      </g>
-      <g className={animated ? 'petal lp-inner-r' : undefined}>
-        <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={INNER_R_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
-      </g>
-
-      {/* Outer left & right wide wing petals */}
+      {/* Outer wing petals tucked smoothly under inner petals */}
       <g className={animated ? 'petal lp-outer-l' : undefined}>
         <path d={OUTER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
         <path d={OUTER_L_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
@@ -88,6 +93,16 @@ export default function LotusMark({
       <g className={animated ? 'petal lp-outer-r' : undefined}>
         <path d={OUTER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
         <path d={OUTER_R_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
+      </g>
+
+      {/* Front inner wine-plum petals masking crown legs cleanly */}
+      <g className={animated ? 'petal lp-inner-l' : undefined}>
+        <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={INNER_L_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
+      </g>
+      <g className={animated ? 'petal lp-inner-r' : undefined}>
+        <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={INNER_R_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
       </g>
 
       {/* Tapered crimson crescent swoosh */}

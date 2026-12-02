@@ -111,29 +111,41 @@
   --leaf: #6E5228;
 }
 
-html,
+html {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: clip;
+  scrollbar-width: auto;
+  scrollbar-color: var(--brass) var(--canvas-mid);
+}
+
 body {
   min-height: 100%;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: radial-gradient(circle at 38% 30%, var(--canvas) 0%, var(--canvas-mid) 58%, var(--canvas-bot) 100%);
   font-family: 'Plus Jakarta Sans', sans-serif;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   transition: background 0.35s ease, color 0.35s ease;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+/* Normal theme-colored scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
 }
 
-* {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+::-webkit-scrollbar-track {
+  background: var(--canvas-mid);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brass);
+  border-radius: 999px;
+  border: 2px solid var(--canvas-mid);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cta);
 }
