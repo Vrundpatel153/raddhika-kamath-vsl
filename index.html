@@ -787,11 +787,12 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 760px) {
       .inner-stage {
-        padding-bottom: 24px;
+        flex: 0 0 auto;
+        padding-bottom: 0;
       }
 
       .hero-copy {
-        padding: 38px 16px 0 24px;
+        padding: 32px 16px 0 24px;
         max-width: 60%;
       }
 
@@ -811,14 +812,14 @@
         font-size: clamp(9.5px, 2vw, 15px);
         letter-spacing: 0.16em;
         padding: 8px 14px;
-        margin-top: 16px;
+        margin-top: 14px;
       }
 
       .hero-portrait {
         width: 44vw;
         max-width: 245px;
         height: auto;
-        top: 82px;
+        top: 76px;
         right: -2px;
       }
 
@@ -835,7 +836,7 @@
         top: auto;
         width: calc(100% - 32px);
         max-width: 573px;
-        margin: 18px auto 0;
+        margin: 16px auto 0;
       }
 
       .form-card {
@@ -851,7 +852,7 @@
 
       .mountain-scenery {
         position: relative;
-        height: 175px;
+        height: 235px;
         margin-top: auto;
       }
     }
@@ -859,65 +860,71 @@
     @media (max-width: 480px) {
       .page-canvas {
         padding-bottom: 0;
-        min-height: 100vh;
+        min-height: 100svh;
+        justify-content: space-between;
+      }
+
+      .inner-stage {
+        flex: 0 0 auto;
+        padding-bottom: 0;
       }
 
       .theme-switch {
-        width: 28px;
-        height: 28px;
-        top: 14px;
+        width: 30px;
+        height: 30px;
+        top: 16px;
         right: 12px;
       }
 
       .header {
-        padding: 14px 44px 0 12px;
+        padding: 18px 44px 0 12px;
         gap: 8px;
       }
 
       .logo-lotus {
-        width: 48px;
-        height: 28px;
+        width: 52px;
+        height: 30px;
       }
 
       .logo-brand {
-        font-size: 22px;
+        font-size: 24px;
       }
 
       .logo-sub {
-        font-size: 8.5px;
+        font-size: 9px;
         letter-spacing: 0.34em;
       }
 
       .hero-copy {
-        padding: 20px 4px 104px 16px;
+        padding: 20px 4px 54px 16px;
         max-width: 57%;
       }
 
       .hero-italic {
-        font-size: 19px;
+        font-size: 21px;
       }
 
       .hero-title {
-        font-size: 27px;
+        font-size: 30px;
       }
 
       .hero-pill {
         letter-spacing: 0.1em;
-        font-size: 8.5px;
-        padding: 6px 10px;
+        font-size: 9px;
+        padding: 6px 11px;
         margin-top: 12px;
       }
 
       .hero-portrait {
-        width: 46vw;
-        max-width: 184px;
-        top: 64px;
+        width: 45vw;
+        max-width: 180px;
+        top: 60px;
         right: 2px;
       }
 
       .form-section {
         width: calc(100% - 24px);
-        margin-top: 0;
+        margin-top: 8px;
       }
 
       .state-menu {
@@ -927,29 +934,30 @@
       }
 
       .form-card {
-        padding: 20px 16px 18px;
+        padding: 22px 18px 20px;
       }
 
       .input-group {
-        height: 44px;
+        height: 48px;
         padding: 0 14px;
         gap: 12px;
-        margin-bottom: 11px;
+        margin-bottom: 13px;
       }
 
       .input-group input,
       .input-group select {
-        font-size: 13.5px;
+        font-size: 14px;
       }
 
       .cta-btn {
-        height: 48px;
-        font-size: 16px;
-        margin-top: 14px;
+        height: 52px;
+        font-size: 17px;
+        margin-top: 16px;
       }
 
       .mountain-scenery {
-        height: 160px;
+        height: 255px;
+        margin-top: -28px;
       }
     }
 
@@ -1216,7 +1224,7 @@
 
     <!-- CODED MISTY MOUNTAIN SUNSET SCENERY (Natural Blue-Ridge Silhouettes) -->
     <div class="mountain-scenery">
-      <svg viewBox="0 0 1200 393" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 1200 393" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="p1-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" style="stop-color: var(--sky-1);" stop-opacity="0" />
