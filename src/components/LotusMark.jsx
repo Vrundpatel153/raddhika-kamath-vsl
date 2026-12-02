@@ -3,7 +3,7 @@ import { useId } from 'react';
 // Exact geometric paths traced from brand reference on 180x106 symmetric canvas (cx = 90)
 // Center golden crown arms descend strictly behind INNER_L/INNER_R masks (zero bottom loop in center cleft)
 const CENTER_CROWN =
-  'M 90 8.5 C 101 19, 106 31, 105.5 44 L 99.5 44 C 100.5 32, 97 21.5, 90 13.8 C 83 21.5, 79.5 32, 80.5 44 L 74.5 44 C 74 31, 79 19, 90 8.5 Z';
+  'M 90 8.5 C 101 19, 105.5 30, 104 40 L 100 39.5 C 100.2 30.5, 97 21.5, 90 13.8 C 83 21.5, 79.8 30.5, 80 39.5 L 76 40 C 74.5 30, 79 19, 90 8.5 Z';
 
 // Inner left & right petals (rendered OVER golden crown with opaque canvas fill)
 const INNER_L_OUTER =
@@ -18,14 +18,14 @@ const INNER_R_RING =
 
 // Outer left & right swept wing petals ending cleanly in delicate wave beside central notch
 const OUTER_L_OUTER =
-  'M 88.2 77.2 C 74 68, 56 46, 20 47.2 C 30.5 69, 55 78.8, 76.5 75.8 C 82.2 75, 85.8 75.8, 88.2 77.2 Z';
+  'M 88.2 77.2 C 74 68, 55 44, 19.5 42.5 C 30 66.5, 55 78.8, 76.5 75.8 C 82.2 75, 85.8 75.8, 88.2 77.2 Z';
 const OUTER_L_RING =
-  `${OUTER_L_OUTER} M 85.2 74.6 C 72 67.2, 55 49.5, 27.2 51 C 36.2 67.5, 57.5 75.2, 76 72.8 C 79.8 72.4, 83 73.2, 85.2 74.6 Z`;
+  `${OUTER_L_OUTER} M 85.2 74.6 C 72 67.2, 54 47.5, 26.8 46.5 C 36 65.5, 57.5 75.2, 76 72.8 C 79.8 72.4, 83 73.2, 85.2 74.6 Z`;
 
 const OUTER_R_OUTER =
-  'M 91.8 77.2 C 106 68, 124 46, 160 47.2 C 149.5 69, 125 78.8, 103.5 75.8 C 97.8 75, 94.2 75.8, 91.8 77.2 Z';
+  'M 91.8 77.2 C 106 68, 125 44, 160.5 42.5 C 150 66.5, 125 78.8, 103.5 75.8 C 97.8 75, 94.2 75.8, 91.8 77.2 Z';
 const OUTER_R_RING =
-  `${OUTER_R_OUTER} M 94.8 74.6 C 108 67.2, 125 49.5, 152.8 51 C 143.8 67.5, 122.5 75.2, 104 72.8 C 100.2 72.4, 97 73.2, 94.8 74.6 Z`;
+  `${OUTER_R_OUTER} M 94.8 74.6 C 108 67.2, 126 47.5, 153.2 46.5 C 144 65.5, 122.5 75.2, 104 72.8 C 100.2 72.4, 97 73.2, 94.8 74.6 Z`;
 
 // Tapered crimson crescent arc beneath the lotus wave
 const CRESCENT_SWOOSH = 'M 41 79.5 Q 90 98.5, 139 79.5 Q 90 106.5, 41 79.5 Z';
