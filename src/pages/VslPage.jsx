@@ -100,7 +100,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
           <div className="nav-inner">
             <Link to="/" className="brand">
-              <LotusMark className="brand-lotus" animated bloom={navLotusBloom} filledCenter />
+              <LotusMark className="brand-lotus" />
               <div className="brand-text">
                 <span className="brand-name">Raddhika Kamath</span>
                 <span className="brand-sub">RELATIONSHIP COACH &amp; TAROT READER</span>

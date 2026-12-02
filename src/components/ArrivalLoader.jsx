@@ -18,10 +18,11 @@ export default function ArrivalLoader({ onFinish }) {
       setTimeout(() => setRemoved(true), 480);
     };
 
+    // Allow full 60fps logo choreography (~1.3s + subtle settle breath) to complete smoothly
     const minTimer = setTimeout(() => {
       minDone = true;
       if (pageReady) complete();
-    }, 1150);
+    }, 1650);
 
     const onLoad = () => {
       pageReady = true;
@@ -29,7 +30,7 @@ export default function ArrivalLoader({ onFinish }) {
     };
 
     window.addEventListener('load', onLoad);
-    const maxTimer = setTimeout(complete, 1500);
+    const maxTimer = setTimeout(complete, 2200);
 
     return () => {
       clearTimeout(minTimer);
@@ -42,10 +43,12 @@ export default function ArrivalLoader({ onFinish }) {
 
   return (
     <div className={`arrival-loader${fading ? ' is-done' : ''}`} aria-hidden="true">
-      <LotusMark className="arrival-lotus" animated bloom />
-      <div className="arrival-brand">
-        <span className="arrival-brand-name">Neuro Aura</span>
-        <span className="arrival-brand-sub">COACHING</span>
+      <div className="arrival-lockup">
+        <LotusMark className="arrival-lotus" animated bloom />
+        <div className="arrival-brand">
+          <span className="arrival-brand-name">Neuro Aura</span>
+          <span className="arrival-brand-sub">COACHING</span>
+        </div>
       </div>
     </div>
   );

@@ -121,56 +121,57 @@ html.booking-open .custom-scroller {
   }
 }
 
-/* ── 60FPS PETAL-UNFURL LOTUS BLOOM ANIMATION ── */
+/* ── 60FPS PETAL-UNFURL LOTUS BLOOM + CALLIGRAPHY SWOOSH ANIMATION ── */
 .lotus-animated .petal {
-  transform-origin: 80px 72px;
+  transform-origin: 90px 75px;
   will-change: transform, opacity;
   opacity: 0;
 }
 
 .lotus-animated .lp-swoosh {
-  transform-origin: 80px 83px;
+  transform-origin: 90px 85px;
+  will-change: transform, opacity;
 }
 
 .lotus-animated.lotus-bloom .lp-center {
-  animation: lotusCenterRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  animation: lotusCenterRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
 }
 
 .lotus-animated.lotus-bloom .lp-inner-l {
-  animation: lotusInnerLeft 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  animation: lotusInnerLeft 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .lotus-animated.lotus-bloom .lp-inner-r {
-  animation: lotusInnerRight 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  animation: lotusInnerRight 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 .lotus-animated.lotus-bloom .lp-outer-l {
-  animation: lotusOuterLeft 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  animation: lotusOuterLeft 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
 }
 
 .lotus-animated.lotus-bloom .lp-outer-r {
-  animation: lotusOuterRight 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  animation: lotusOuterRight 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
 }
 
 .lotus-animated.lotus-bloom .lp-swoosh {
-  animation: lotusSwooshIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
+  animation: lotusSwooshSweep 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
 }
 
 @keyframes lotusCenterRise {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.35, 0.25);
+    transform: translateY(12px) scale(0.55);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1, 1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes lotusInnerLeft {
   0% {
     opacity: 0;
-    transform: rotate(22deg) scale(0.45);
+    transform: rotate(18deg) scale(0.5);
   }
   100% {
     opacity: 1;
@@ -181,7 +182,7 @@ html.booking-open .custom-scroller {
 @keyframes lotusInnerRight {
   0% {
     opacity: 0;
-    transform: rotate(-22deg) scale(0.45);
+    transform: rotate(-18deg) scale(0.5);
   }
   100% {
     opacity: 1;
@@ -192,7 +193,7 @@ html.booking-open .custom-scroller {
 @keyframes lotusOuterLeft {
   0% {
     opacity: 0;
-    transform: rotate(32deg) scale(0.38);
+    transform: rotate(28deg) scale(0.46);
   }
   100% {
     opacity: 1;
@@ -203,7 +204,7 @@ html.booking-open .custom-scroller {
 @keyframes lotusOuterRight {
   0% {
     opacity: 0;
-    transform: rotate(-32deg) scale(0.38);
+    transform: rotate(-28deg) scale(0.46);
   }
   100% {
     opacity: 1;
@@ -211,14 +212,14 @@ html.booking-open .custom-scroller {
   }
 }
 
-@keyframes lotusSwooshIn {
+@keyframes lotusSwooshSweep {
   0% {
     opacity: 0;
-    transform: scaleX(0.22);
+    transform: translateY(-5px) scale(0.28, 0.7);
   }
   100% {
     opacity: 1;
-    transform: scaleX(1);
+    transform: translateY(0) scale(1, 1);
   }
 }
 
@@ -231,19 +232,26 @@ html.booking-open .custom-scroller {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   background: radial-gradient(circle at 50% 44%, var(--canvas) 0%, var(--canvas-mid) 62%, var(--canvas-bot) 100%);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease, visibility 0.45s ease;
 }
 
 .arrival-loader.is-done {
   opacity: 0;
+  transform: scale(1.012);
   visibility: hidden;
   pointer-events: none;
 }
 
+.arrival-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
 .arrival-lotus {
-  width: clamp(138px, 28vw, 178px);
+  width: clamp(148px, 28vw, 192px);
   height: auto;
   overflow: visible;
 }
@@ -253,17 +261,17 @@ html.booking-open .custom-scroller {
   flex-direction: column;
   align-items: center;
   line-height: 1;
-  opacity: 0;
-  transform: translateY(6px);
-  animation: arrivalBrandIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
 }
 
 .arrival-brand-name {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(32px, 5.5vw, 40px);
+  font-size: clamp(34px, 5.8vw, 44px);
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: arrivalBrandIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
 }
 
 .arrival-brand-sub {
@@ -271,23 +279,47 @@ html.booking-open .custom-scroller {
   align-items: center;
   gap: 12px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.42em;
   color: var(--brass);
   text-transform: uppercase;
   margin-top: 8px;
   padding-left: 0.42em;
+  opacity: 0;
+  animation: arrivalSubFade 0.45s ease 0.88s forwards;
 }
 
 .arrival-brand-sub::before,
 .arrival-brand-sub::after {
   content: '';
   display: block;
-  width: clamp(26px, 5vw, 44px);
+  width: clamp(28px, 5vw, 46px);
   height: 1px;
   background: var(--brass);
-  opacity: 0.85;
+  opacity: 0.88;
+  transform: scaleX(0);
+  animation: arrivalHairlineDraw 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.92s forwards;
+}
+
+.arrival-brand-sub::before {
+  transform-origin: right center;
+}
+
+.arrival-brand-sub::after {
+  transform-origin: left center;
+}
+
+@keyframes arrivalSubFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes arrivalHairlineDraw {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes arrivalBrandIn {

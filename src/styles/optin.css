@@ -16,28 +16,29 @@
   padding-bottom: 64px;
 }
 
-/* ── HEADER LOGO ── */
+/* ── HEADER LOGO (Centered Stacked Lockup matching Brand Emblem) ── */
 .optin-page .header {
   position: relative;
   z-index: 4;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding-top: 22px;
+  gap: 2px;
+  padding-top: 18px;
   animation: optinFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .optin-page .logo-lotus {
-  width: 82px;
-  height: 51px;
+  width: 96px;
+  height: 57px;
   flex-shrink: 0;
   overflow: visible;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .optin-page .header:hover .logo-lotus {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .optin-page .logo-text {
@@ -49,11 +50,11 @@
 
 .optin-page .logo-brand {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 600;
   color: var(--text);
-  letter-spacing: -0.01em;
-  line-height: 1.02;
+  letter-spacing: -0.015em;
+  line-height: 1;
 }
 
 .optin-page .logo-sub {
@@ -61,12 +62,12 @@
   align-items: center;
   gap: 10px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.42em;
   color: var(--brass);
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 6px;
   padding-left: 0.42em;
 }
 
@@ -74,10 +75,10 @@
 .optin-page .logo-sub::after {
   content: '';
   display: block;
-  width: 24px;
+  width: 28px;
   height: 1px;
   background: var(--brass);
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 /* ── HERO SECTION ── */
@@ -105,7 +106,7 @@
 .optin-page .hero-copy {
   position: relative;
   z-index: 4;
-  padding: 76px 0 0 85px;
+  padding: 50px 0 0 85px;
   max-width: 560px;
   animation: optinFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -580,13 +581,13 @@
   }
 
   .optin-page .header {
-    padding: 18px 44px 0 12px;
-    gap: 8px;
+    padding: 12px 44px 0 12px;
+    gap: 1px;
   }
 
   .optin-page .logo-lotus {
-    width: 54px;
-    height: 34px;
+    width: 68px;
+    height: 40px;
   }
 
   .optin-page .logo-brand {
@@ -594,18 +595,19 @@
   }
 
   .optin-page .logo-sub {
-    font-size: 8.5px;
-    letter-spacing: 0.32em;
+    font-size: 8px;
+    letter-spacing: 0.34em;
     gap: 6px;
+    margin-top: 3px;
   }
 
   .optin-page .logo-sub::before,
   .optin-page .logo-sub::after {
-    width: 12px;
+    width: 14px;
   }
 
   .optin-page .hero-copy {
-    padding: 20px 4px 54px 16px;
+    padding: 12px 4px 44px 16px;
     max-width: 57%;
   }
 
