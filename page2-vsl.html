@@ -1855,38 +1855,74 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
+      padding: 24px;
       background: var(--canvas);
       z-index: 2;
       pointer-events: none;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease;
     }
 
     .booking-loader.is-hidden {
       opacity: 0;
       visibility: hidden;
-      display: none;
     }
 
-    .booking-spinner {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      border-top-color: var(--brass);
-      animation: bookingSpin 0.85s linear infinite;
+    .booking-loader-lotus {
+      width: 48px;
+      height: 28px;
+      opacity: 0.9;
+      animation: bookingLotusBreathe 2.2s ease-in-out infinite;
     }
 
-    @keyframes bookingSpin {
-      to { transform: rotate(360deg); }
+    @keyframes bookingLotusBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.78; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .booking-loader-bar {
+      width: 132px;
+      height: 1.5px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .booking-loader-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--brass), transparent);
+      animation: bookingShimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes bookingShimmer {
+      0% { left: -45%; }
+      100% { left: 100%; }
+    }
+
+    .booking-loader-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
     }
 
     .booking-loader-text {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--ink-muted);
+      margin-top: -8px;
     }
 
     .booking-iframe {
@@ -2479,8 +2515,16 @@
       </div>
       <div class="booking-body">
         <div class="booking-loader" id="bookingLoader">
-          <div class="booking-spinner"></div>
-          <div class="booking-loader-text">Preparing your calendar...</div>
+          <svg class="booking-loader-lotus" viewBox="0 0 112 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56 58 C32 57, 13 47, 7 29 C21 29, 39 39, 56 58 Z" style="stroke: var(--accent);" stroke-width="2" stroke-linejoin="round" />
+            <path d="M56 58 C80 57, 99 47, 105 29 C91 29, 73 39, 56 58 Z" style="stroke: var(--accent);" stroke-width="2" stroke-linejoin="round" />
+            <path d="M56 58 C38 48, 28 31, 33 14 C44 19, 52 34, 56 58 Z" style="stroke: var(--accent);" stroke-width="2" stroke-linejoin="round" />
+            <path d="M56 58 C74 48, 84 31, 79 14 C68 19, 60 34, 56 58 Z" style="stroke: var(--accent);" stroke-width="2" stroke-linejoin="round" />
+            <path d="M56 58 C45 43, 45 21, 56 7 C67 21, 67 43, 56 58 Z" style="stroke: var(--brass);" stroke-width="2.1" fill="var(--canvas)" stroke-linejoin="round" />
+          </svg>
+          <div class="booking-loader-title">Preparing Your Calendar</div>
+          <div class="booking-loader-bar"></div>
+          <div class="booking-loader-text">30-Minute Private Session</div>
         </div>
         <iframe class="booking-iframe" id="bookingIframe" title="Schedule a 30-minute call with Raddhika Kamath" allow="payment"></iframe>
       </div>
@@ -2654,15 +2698,21 @@
         return baseUrl + '?' + params.toString();
       }
 
+      var fallbackTimer = null;
+
+      function hideLoader() {
+        clearTimeout(fallbackTimer);
+        loader.classList.add('is-hidden');
+      }
+
       function ensureLoaded() {
         var targetSrc = buildCalendlyUrl();
         if (iframe.getAttribute('data-loaded-src') !== targetSrc) {
           loader.classList.remove('is-hidden');
           iframe.setAttribute('data-loaded-src', targetSrc);
           iframe.src = targetSrc;
-          setTimeout(function () {
-            loader.classList.add('is-hidden');
-          }, 1800);
+          clearTimeout(fallbackTimer);
+          fallbackTimer = setTimeout(hideLoader, 4500);
         }
       }
 
@@ -2682,13 +2732,18 @@
         document.documentElement.classList.remove('booking-open');
       }
 
-      iframe.addEventListener('load', function () {
-        if (!iframe.src || iframe.src === 'about:blank') return;
-        loader.classList.add('is-hidden');
+      // Hide loader only once Calendly finishes hydrating its UI (avoids exposing Calendly's 3-dot loader)
+      window.addEventListener('message', function (e) {
+        if (!e.origin || e.origin.indexOf('calendly.com') === -1) return;
+        if (e.data && typeof e.data.event === 'string' && e.data.event.indexOf('calendly.') === 0) {
+          if (e.data.event === 'calendly.event_type_viewed' || e.data.event === 'calendly.page_height') {
+            setTimeout(hideLoader, 160);
+          }
+        }
       });
 
-      // Preload Calendly in background so opening the modal is instant
-      setTimeout(ensureLoaded, 900);
+      // Preload Calendly in background right after initial paint so modal opens ready
+      setTimeout(ensureLoaded, 400);
 
       document.querySelectorAll('a[href*="calendly.com"]').forEach(function (link) {
         link.addEventListener('click', openBookingModal);
