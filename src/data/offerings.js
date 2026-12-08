@@ -63,24 +63,23 @@ export const SERVICES = [
 export const HIGHLIGHT_TESTIMONIALS = [
   {
     id: 't1',
-    image: '/assets/testimonials/testimonial-1.webp',
+    image: '/assets/testimonials/review-1.webp',
     caption: 'Tarot & Counselling · Prati',
-    excerpt: '"Your readings were so precise… spoke out exactly what was in my heart."',
-    position: 'center 50%',
   },
   {
     id: 't2',
-    image: '/assets/testimonials/testimonial-2.webp',
+    image: '/assets/testimonials/review-2.webp',
     caption: 'Tarot Reading · Komal',
-    excerpt: '"Superbly accurate… made me believe in the power of Tarot cards."',
-    position: 'center 38%',
   },
   {
     id: 't3',
-    image: '/assets/testimonials/testimonial-3.webp',
-    caption: 'Reading Session · Client DM',
-    excerpt: '"Felt myself relieved of all anxiety… guiding so patiently & lovingly."',
-    position: 'center 38%',
+    image: '/assets/testimonials/review-3.webp',
+    caption: 'Reading Session · Client Note',
+  },
+  {
+    id: 't4',
+    image: '/assets/testimonials/review-4.webp',
+    caption: '1:1 Session · Client Transformation',
   },
 ];
 

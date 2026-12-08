@@ -917,7 +917,7 @@
 
 .vsl-page .t-proof-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -942,10 +942,10 @@
 
 .vsl-page .t-proof-frame {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 10px;
+  aspect-ratio: 19 / 14;
+  border-radius: 11px;
   overflow: hidden;
-  background: #ffffff;
+  background: #f7f1ee;
   border: 1px solid var(--border);
 }
 

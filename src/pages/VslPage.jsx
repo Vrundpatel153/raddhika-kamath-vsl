@@ -462,7 +462,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                       src={item.image}
                       alt={item.caption}
                       loading="lazy"
-                      style={{ objectPosition: item.position }}
                     />
                   </div>
                   <figcaption className="t-proof-cap">
