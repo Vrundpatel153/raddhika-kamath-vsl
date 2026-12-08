@@ -10,6 +10,35 @@ const MANIFESTO_WORDS =
     ' '
   );
 
+function ThinArrow() {
+  return (
+    <svg
+      className="thin-arrow-svg"
+      width="16"
+      height="10"
+      viewBox="0 0 18 10"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.35"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="1" y1="5" x2="16" y2="5" />
+      <polyline points="12 1 16.5 5 12 9" />
+    </svg>
+  );
+}
+
+function renderRevealWords(text) {
+  return text.split(' ').map((word, idx, arr) => (
+    <span key={`${word}-${idx}`} className="reveal-word-wrap">
+      <span className="reveal-word">{word}</span>
+      {idx < arr.length - 1 ? ' ' : ''}
+    </span>
+  ));
+}
+
 function formatDuration(sec) {
   const m = Math.floor(sec / 60);
   const r = sec % 60;
@@ -32,6 +61,11 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const manifestoRef = useRef(null);
   const wordRefs = useRef([]);
   const cardRefs = useRef([]);
+  const revealGroupRefs = useRef([]);
+
+  const registerRevealGroup = (idx) => (el) => {
+    revealGroupRefs.current[idx] = el;
+  };
 
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -49,24 +83,32 @@ export default function VslPage({ arrivalDone, doorPhase }) {
       rafId = 0;
       const vh = window.innerHeight || 800;
 
-      // 1. Word-by-word text opacity scrub
-      const mEl = manifestoRef.current;
-      if (mEl) {
-        const rect = mEl.getBoundingClientRect();
-        const start = vh * 0.88;
-        const end = vh * 0.28;
+      // 1. Word-by-word text opacity scrub (manifesto + all headings)
+      const scrubWords = (container, wordEls, startRatio = 0.88, endRatio = 0.28, base = 0.16) => {
+        if (!container || !wordEls.length) return;
+        const rect = container.getBoundingClientRect();
+        const start = vh * startRatio;
+        const end = vh * endRatio;
         const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-        const words = wordRefs.current;
-        const total = words.length;
+        const total = wordEls.length;
         for (let i = 0; i < total; i += 1) {
-          const wEl = words[i];
+          const wEl = wordEls[i];
           if (!wEl) continue;
-          const wordStart = (i / total) * 0.82;
-          const wordEnd = wordStart + 0.18;
+          const wordStart = (i / total) * 0.78;
+          const wordEnd = wordStart + 0.22;
           const local = Math.min(1, Math.max(0, (progress - wordStart) / (wordEnd - wordStart)));
-          wEl.style.opacity = (0.16 + local * 0.84).toFixed(3);
+          wEl.style.opacity = (base + local * (1 - base)).toFixed(3);
+          wEl.style.transform = `translateY(${((1 - local) * 7).toFixed(2)}px)`;
         }
-      }
+      };
+
+      scrubWords(manifestoRef.current, wordRefs.current, 0.88, 0.28, 0.16);
+
+      revealGroupRefs.current.forEach((groupEl) => {
+        if (!groupEl) return;
+        const spans = groupEl.querySelectorAll('.reveal-word');
+        scrubWords(groupEl, spans, 0.92, 0.48, 0.18);
+      });
 
       // 2. Sticky stacking cards subtle depth shrink when next card rises over
       const cards = cardRefs.current;
@@ -309,12 +351,15 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <img src="/assets/portrait-p2.png" alt="Raddhika Kamath" />
             </div>
             <div className="hero-copy">
-              <h1 className="hero-title">
-                Heal, Grow &amp;
+              <h1 className="hero-title hero-title-reveal">
+                <span className="hw" style={{ '--hw': 0 }}>Heal,</span>{' '}
+                <span className="hw" style={{ '--hw': 1 }}>Grow</span>{' '}
+                <span className="hw" style={{ '--hw': 2 }}>&amp;</span>
                 <br />
-                Build Fulfilling
+                <span className="hw" style={{ '--hw': 3 }}>Build</span>{' '}
+                <span className="hw" style={{ '--hw': 4 }}>Fulfilling</span>
                 <br />
-                <em>Relationships</em>
+                <em className="hw" style={{ '--hw': 5 }}>Relationships</em>
               </h1>
               <div className="hero-divider" aria-hidden="true">
                 <span className="hero-divider-line" />
@@ -327,18 +372,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               </p>
               <button type="button" className="hero-work-btn" onClick={openBooking}>
                 <span>Work With Me</span>
-                <svg
-                  className="hero-work-arrow"
-                  viewBox="0 0 24 14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="1" y1="7" x2="21" y2="7" />
-                  <polyline points="16 2 22 7 16 12" />
-                </svg>
+                <ThinArrow />
               </button>
             </div>
           </section>
@@ -555,7 +589,9 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <span>OFFERINGS</span>
               <div className="t-eyebrow-line" />
             </div>
-            <h2 className="t-heading">Ways We Work Together</h2>
+            <h2 className="t-heading scroll-reveal-heading" ref={registerRevealGroup(0)}>
+              {renderRevealWords('Ways We Work Together')}
+            </h2>
 
             <div className="oak-stack">
               {SERVICES.map((svc, idx) => (
@@ -570,15 +606,17 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                   <div className="oak-card-inner">
                     <div className="oak-card-body">
                       <div className="oak-card-top">
-                        <h3 className="oak-card-title">{svc.title}</h3>
+                        <h3 className="oak-card-title scroll-reveal-heading" ref={registerRevealGroup(idx + 1)}>
+                          {renderRevealWords(svc.title)}
+                        </h3>
                         <span className="oak-card-price">{svc.price}</span>
                       </div>
 
                       <div className="oak-card-bottom">
                         <p className="oak-card-desc">{svc.description}</p>
                         <button type="button" className="oak-card-cta" onClick={openBooking}>
-                          <span>Book a Call</span>
-                          <span aria-hidden="true">→</span>
+                          <span>Book Session</span>
+                          <ThinArrow />
                         </button>
                       </div>
                     </div>
@@ -600,7 +638,9 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <div className="t-eyebrow-line" />
             </div>
 
-            <h2 className="t-heading">Client Stories</h2>
+            <h2 className="t-heading scroll-reveal-heading" ref={registerRevealGroup(10)}>
+              {renderRevealWords('Client Stories')}
+            </h2>
 
             <div className="t-marquee-wrap">
               <div
