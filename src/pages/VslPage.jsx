@@ -394,33 +394,38 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 const isExpanded = expandedService === svc.id;
                 return (
                   <article key={svc.id} className={`svc-card${isExpanded ? ' is-open' : ''}`}>
-                    <div className="svc-top">
-                      <span className="svc-tag">{svc.tag}</span>
-                      <span className="svc-price">{svc.price}</span>
+                    <div className="svc-media">
+                      <img src={svc.image} alt={svc.title} loading="lazy" />
                     </div>
-                    <h3 className="svc-title">{svc.title}</h3>
-                    <p className="svc-summary">{svc.summary}</p>
-                    <div className="svc-meta">{svc.duration}</div>
+                    <div className="svc-body">
+                      <div className="svc-top">
+                        <span className="svc-tag">{svc.tag}</span>
+                        <span className="svc-price">{svc.price}</span>
+                      </div>
+                      <h3 className="svc-title">{svc.title}</h3>
+                      <p className="svc-summary">{svc.summary}</p>
+                      <div className="svc-meta">{svc.duration}</div>
 
-                    {isExpanded && (
-                      <ul className="svc-details">
-                        {svc.details.map((line) => (
-                          <li key={line}>{line}</li>
-                        ))}
-                      </ul>
-                    )}
+                      {isExpanded && (
+                        <ul className="svc-details">
+                          {svc.details.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      )}
 
-                    <div className="svc-actions">
-                      <button
-                        type="button"
-                        className="svc-toggle"
-                        onClick={() => setExpandedService(isExpanded ? null : svc.id)}
-                      >
-                        {isExpanded ? 'Less −' : 'Details +'}
-                      </button>
-                      <button type="button" className="svc-book" onClick={openBooking}>
-                        Book →
-                      </button>
+                      <div className="svc-actions">
+                        <button
+                          type="button"
+                          className="svc-toggle"
+                          onClick={() => setExpandedService(isExpanded ? null : svc.id)}
+                        >
+                          {isExpanded ? 'Less −' : 'Details +'}
+                        </button>
+                        <button type="button" className="svc-book" onClick={openBooking}>
+                          Book →
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );

@@ -1,6 +1,7 @@
 export const SERVICES = [
   {
     id: 'counselling',
+    image: '/assets/services/counselling.webp',
     tag: 'CBT · NLP · EFT',
     title: 'Integrative Counselling',
     summary:
@@ -15,6 +16,7 @@ export const SERVICES = [
   },
   {
     id: 'hypnotherapy',
+    image: '/assets/services/hypnotherapy.webp',
     tag: 'SUBCONSCIOUS',
     title: 'Clinical Hypnotherapy',
     summary:
@@ -29,6 +31,7 @@ export const SERVICES = [
   },
   {
     id: 'tarot',
+    image: '/assets/services/tarot.webp',
     tag: 'ENERGY CHECK',
     title: 'Tarot Card Reading',
     summary:
@@ -42,6 +45,7 @@ export const SERVICES = [
   },
   {
     id: 'sound-healing',
+    image: '/assets/services/sound-healing.webp',
     tag: 'SOUND BATH',
     title: 'Sound Healing',
     summary:
