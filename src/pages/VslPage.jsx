@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LotusMark from '../components/LotusMark';
 import BookingModal from '../components/BookingModal';
-import { HIGHLIGHT_TESTIMONIALS, SERVICES } from '../data/offerings';
+import { CLIENT_STORIES, SERVICES } from '../data/offerings';
 import '../styles/vsl.css';
 
 function formatDuration(sec) {
@@ -17,15 +17,13 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [navLotusBloom, setNavLotusBloom] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [expandedService, setExpandedService] = useState(null);
-  const [lightboxItem, setLightboxItem] = useState(null);
-  const reviewsTrackRef = useRef(null);
 
-  const scrollReviews = (dir) => {
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    const step = Math.min(el.clientWidth * 0.85, 380);
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
+  const marqueeRef = useRef(null);
+  const trackRef = useRef(null);
+  const pausedRef = useRef(false);
+  const resumeTimerRef = useRef(null);
+  const dragRef = useRef({ active: false, startX: 0, startScroll: 0 });
+  const scrollPosRef = useRef(0);
 
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -35,14 +33,85 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
   }, []);
 
+  // Gentle auto-scroll marquee with seamless wrap + manual touch/drag pause
   useEffect(() => {
-    if (!lightboxItem) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxItem(null);
+    const viewport = marqueeRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    scrollPosRef.current = viewport.scrollLeft;
+
+    const tick = (now) => {
+      const dt = Math.min(50, now - lastTime);
+      lastTime = now;
+
+      const halfWidth = track.scrollWidth / 2;
+      if (halfWidth > 0) {
+        if (!pausedRef.current && !dragRef.current.active) {
+          scrollPosRef.current += (dt / 1000) * 28;
+          if (scrollPosRef.current >= halfWidth) {
+            scrollPosRef.current -= halfWidth;
+          }
+          viewport.scrollLeft = scrollPosRef.current;
+        } else {
+          scrollPosRef.current = viewport.scrollLeft;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [lightboxItem]);
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  const pauseAutoScroll = () => {
+    clearTimeout(resumeTimerRef.current);
+    pausedRef.current = true;
+  };
+
+  const scheduleAutoResume = (delay = 900) => {
+    clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      const viewport = marqueeRef.current;
+      if (viewport) scrollPosRef.current = viewport.scrollLeft;
+      pausedRef.current = false;
+    }, delay);
+  };
+
+  const handleMarqueePointerDown = (e) => {
+    if (e.pointerType === 'touch') return;
+    const viewport = marqueeRef.current;
+    if (!viewport) return;
+    pauseAutoScroll();
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScroll: viewport.scrollLeft,
+    };
+    viewport.setPointerCapture?.(e.pointerId);
+  };
+
+  const handleMarqueePointerMove = (e) => {
+    if (!dragRef.current.active) return;
+    const viewport = marqueeRef.current;
+    if (!viewport) return;
+    const dx = e.clientX - dragRef.current.startX;
+    viewport.scrollLeft = dragRef.current.startScroll - dx;
+    scrollPosRef.current = viewport.scrollLeft;
+  };
+
+  const handleMarqueePointerUp = (e) => {
+    if (!dragRef.current.active) return;
+    dragRef.current.active = false;
+    marqueeRef.current?.releasePointerCapture?.(e.pointerId);
+    scheduleAutoResume(1000);
+  };
 
   // Glass capsule scroll squeeze hysteresis
   useEffect(() => {
@@ -479,7 +548,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
           </section>
 
-          {/* ── TESTIMONIALS (Single Horizontal Scroll Row) ── */}
+          {/* ── TESTIMONIALS (Auto-Scroll + Touch Marquee with Blurry Ends) ── */}
           <section className="testimonials" id="testimonials">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
@@ -487,56 +556,45 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <div className="t-eyebrow-line" />
             </div>
 
-            <div className="t-head-bar">
-              <h2 className="t-heading">Client Stories</h2>
-              <div className="t-nav-btns" aria-label="Scroll client stories">
-                <button
-                  type="button"
-                  className="t-nav-btn"
-                  aria-label="Scroll reviews left"
-                  onClick={() => scrollReviews(-1)}
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  className="t-nav-btn"
-                  aria-label="Scroll reviews right"
-                  onClick={() => scrollReviews(1)}
-                >
-                  ›
-                </button>
-              </div>
-            </div>
+            <h2 className="t-heading">Client Stories</h2>
 
-            <div className="t-proof-row" ref={reviewsTrackRef}>
-              {HIGHLIGHT_TESTIMONIALS.map((item) => (
-                <figure
-                  key={item.id}
-                  className="t-proof-card"
-                  onClick={() => setLightboxItem(item)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setLightboxItem(item);
-                    }
-                  }}
-                >
-                  <div className="t-proof-frame">
-                    <img
-                      src={item.image}
-                      alt={item.caption}
-                      loading="lazy"
-                    />
-                  </div>
-                  <figcaption className="t-proof-cap">
-                    <span className="t-proof-stars">★★★★★</span>
-                    <span className="t-proof-label">{item.caption}</span>
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="t-marquee-wrap">
+              <div
+                className="t-marquee-viewport"
+                ref={marqueeRef}
+                onMouseEnter={pauseAutoScroll}
+                onMouseLeave={() => scheduleAutoResume(400)}
+                onTouchStart={pauseAutoScroll}
+                onTouchEnd={() => scheduleAutoResume(1200)}
+                onTouchCancel={() => scheduleAutoResume(1200)}
+                onWheel={() => {
+                  pauseAutoScroll();
+                  scheduleAutoResume(1100);
+                }}
+                onPointerDown={handleMarqueePointerDown}
+                onPointerMove={handleMarqueePointerMove}
+                onPointerUp={handleMarqueePointerUp}
+                onPointerCancel={handleMarqueePointerUp}
+              >
+                <div className="t-marquee-track" ref={trackRef}>
+                  {[...CLIENT_STORIES, ...CLIENT_STORIES].map((item, idx) => (
+                    <article
+                      key={`${item.id}-${idx}`}
+                      className="t-story-card"
+                      aria-hidden={idx >= CLIENT_STORIES.length}
+                    >
+                      <span className="t-story-quote-mark" aria-hidden="true">
+                        “
+                      </span>
+                      <p className="t-story-text">{item.quote}</p>
+                      <div className="t-story-footer">
+                        <span className="t-story-author">{item.author}</span>
+                        <span className="t-story-service">{item.service}</span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         </div>
@@ -728,29 +786,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         onClose={() => setBookingOpen(false)}
         preloadReady={arrivalDone}
       />
-
-      {lightboxItem && (
-        <div
-          className="proof-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.caption}
-          onClick={() => setLightboxItem(null)}
-        >
-          <div className="proof-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="proof-lightbox-close"
-              onClick={() => setLightboxItem(null)}
-              aria-label="Close review image"
-            >
-              ×
-            </button>
-            <img src={lightboxItem.image} alt={lightboxItem.caption} />
-            <div className="proof-lightbox-cap">{lightboxItem.caption}</div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

@@ -56,25 +56,33 @@ export const SERVICES = [
   },
 ];
 
-export const HIGHLIGHT_TESTIMONIALS = [
+export const CLIENT_STORIES = [
   {
-    id: 't1',
-    image: '/assets/testimonials/review-1.webp',
-    caption: 'Tarot & Counselling · Prati',
+    id: 's1',
+    quote:
+      'Your readings were so precise—you spoke out exactly what was in my heart. Thank you for taking the time to understand my situation and patiently listening and counselling me.',
+    author: 'Prati',
+    service: 'Tarot & Counselling',
   },
   {
-    id: 't2',
-    image: '/assets/testimonials/review-2.webp',
-    caption: 'Tarot Reading · Komal',
+    id: 's2',
+    quote:
+      'It was so relaxing talking with you. You are superbly accurate in your readings and made me believe in the power of Tarot cards. Wishing you the very best for the passion you follow.',
+    author: 'Komal',
+    service: 'Tarot Reading',
   },
   {
-    id: 't3',
-    image: '/assets/testimonials/review-3.webp',
-    caption: 'Reading Session · Client Note',
+    id: 's3',
+    quote:
+      'Thank you so much for the wonderful reading session. I could feel myself relieved of all the anxiety when I called you, and I deeply appreciate how patiently and lovingly you guided me.',
+    author: 'Anonymous Client',
+    service: 'Reading Session',
   },
   {
-    id: 't4',
-    image: '/assets/testimonials/review-4.webp',
-    caption: '1:1 Session · Client Transformation',
+    id: 's4',
+    quote:
+      'I feel so much better mentally after our session and the wisdom you shared. Feeling stronger, clearer, and more determined than ever. No gaps, no doubts—just moving forward.',
+    author: '1:1 Client',
+    service: 'Private Coaching',
   },
 ];
