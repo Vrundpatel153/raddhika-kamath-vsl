@@ -345,11 +345,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
           {/* ── VSL VIDEO PLAYER ── */}
           <section className="video-section" id="vsl-player">
-            <div className="vsl-kicker">
-              <span className="vsl-kicker-dot" />
-              <span>PRIVATE TRAINING · 35 MIN</span>
-            </div>
-
             <div className="video-frame" onClick={() => setPlaying((p) => !p)}>
               <svg
                 className="video-thumb-svg"
@@ -422,11 +417,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 />
               </svg>
 
-              {/* Editorial Video Cover Overlay */}
-              <div className={`video-cover-ui${playing ? ' is-playing' : ''}`}>
-                <div className="video-badge">Raddhika Kamath · Session Breakdown</div>
-              </div>
-
               {/* Play Button */}
               <div className="video-play-overlay" style={{ opacity: playing ? 0 : 1 }}>
                 <div className="play-circle">
@@ -435,8 +425,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                   </svg>
                 </div>
                 <div className="video-play-caption">
-                  <h3>Healing Emotional Wounds &amp; Relationship Patterns</h3>
-                  <span>Tap to watch · 34:59</span>
+                  <h3>Coming Soon</h3>
                 </div>
               </div>
 
@@ -506,9 +495,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 </div>
               </div>
             </div>
-            <p className="video-footnote">
-              Watch before booking · Covers attachment patterns, subconscious blocks &amp; 1:1 sessions
-            </p>
           </section>
 
           {/* ── MID BOOK A CALL CTA ── */}
