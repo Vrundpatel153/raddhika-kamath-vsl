@@ -1892,7 +1892,8 @@ html.booking-open body {
   }
 
   .vsl-page .svc-tab-btn {
-    font-size: 16.5px;
+    font-size: 16px;
+    padding: 9px 2px;
   }
 
   .vsl-page .svc-showcase-title {
