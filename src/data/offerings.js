@@ -1,51 +1,35 @@
 export const SERVICES = [
   {
     id: 'counselling',
-    shortTitle: 'Counselling',
-    aura: 'rgba(122, 62, 84, 0.22)',
     image: '/assets/services/counselling.webp',
     title: 'Integrative Counselling',
-    subtitle: 'CBT, NLP & EFT · 60 min 1:1',
     price: '₹2,500',
     description:
-      'Tailored 1:1 therapy blending CBT, NLP, and EFT to gently untangle anxiety, overthinking, grief, and recurring relationship patterns.',
-    note: 'By prior appointment only',
+      '60-min 1:1 session combining CBT, NLP & EFT for anxiety, overthinking, and relationship patterns.',
   },
   {
     id: 'hypnotherapy',
-    shortTitle: 'Hypnotherapy',
-    aura: 'rgba(156, 122, 60, 0.24)',
     image: '/assets/services/hypnotherapy.webp',
     title: 'Clinical Hypnotherapy',
-    subtitle: 'Subconscious Reprogramming',
     price: '1:1 Session',
     description:
-      'Science-backed guided relaxation to release deep-rooted fears, burnout, and self-sabotage while rewiring limiting beliefs at the root.',
-    note: 'Private tailored sessions',
+      'Guided subconscious work to release deep-rooted fears, burnout, and self-sabotaging beliefs.',
   },
   {
     id: 'tarot',
-    shortTitle: 'Tarot Reading',
-    aura: 'rgba(200, 75, 49, 0.22)',
     image: '/assets/services/tarot.webp',
     title: 'Tarot Card Reading',
-    subtitle: 'Audio Call or Voice / Text',
     price: 'From ₹700',
     description:
-      'Intuitive energy reading for grounded clarity on relationships, life direction, and unresolved questions across flexible call or voice formats.',
-    note: 'Calls ₹700–₹4,500 · Voice/Text from ₹700',
+      'Audio calls (10–90 min) or voice & text readings for clear answers on relationships and direction.',
   },
   {
     id: 'sound-healing',
-    shortTitle: 'Sound Healing',
-    aura: 'rgba(90, 40, 58, 0.24)',
     image: '/assets/services/sound-healing.webp',
     title: 'Sound Healing',
-    subtitle: '1:1, Couple & Group Sessions',
     price: '₹2,100',
     description:
-      'Restorative vibrational sound bath designed to quiet stored stress, settle the nervous system, and clear emotional heaviness.',
-    note: 'Private, couple & group options available',
+      'Sound bath sessions to ease stored stress and calm the nervous system. 1:1, couple & group.',
   },
 ];
 

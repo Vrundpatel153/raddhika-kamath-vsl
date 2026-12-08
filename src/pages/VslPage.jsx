@@ -6,7 +6,7 @@ import { CLIENT_STORIES, SERVICES } from '../data/offerings';
 import '../styles/vsl.css';
 
 const MANIFESTO_WORDS =
-  'Human-centered emotional healing that goes beyond the surface—rewiring subconscious patterns, releasing stored grief, and helping you build calm, fulfilling relationships.'.split(
+  'Real inner work goes beyond surface advice—shifting deep subconscious patterns so you can build calmer, happier relationships.'.split(
     ' '
   );
 
@@ -590,14 +590,10 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
                       <div className="oak-card-bottom">
                         <p className="oak-card-desc">{svc.description}</p>
-                        <div className="oak-card-meta-col">
-                          <span className="oak-card-sub">{svc.subtitle}</span>
-                          <span className="oak-card-note">{svc.note}</span>
-                          <button type="button" className="oak-card-cta" onClick={openBooking}>
-                            <span>Book a Call</span>
-                            <span aria-hidden="true">→</span>
-                          </button>
-                        </div>
+                        <button type="button" className="oak-card-cta" onClick={openBooking}>
+                          <span>Book a Call</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
                       </div>
                     </div>
 
