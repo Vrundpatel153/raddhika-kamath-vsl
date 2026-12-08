@@ -25,7 +25,7 @@ export const SERVICES = [
   },
   {
     id: 'tarot',
-    shortTitle: 'Tarot',
+    shortTitle: 'Tarot Reading',
     aura: 'rgba(200, 75, 49, 0.22)',
     image: '/assets/services/tarot.webp',
     title: 'Tarot Card Reading',
@@ -37,7 +37,7 @@ export const SERVICES = [
   },
   {
     id: 'sound-healing',
-    shortTitle: 'Sound',
+    shortTitle: 'Sound Healing',
     aura: 'rgba(90, 40, 58, 0.24)',
     image: '/assets/services/sound-healing.webp',
     title: 'Sound Healing',

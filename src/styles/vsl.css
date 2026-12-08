@@ -1620,52 +1620,39 @@ html.booking-open body {
   }
 
   .vsl-page .pillars-strip {
-    margin: 28px 18px 0;
-    padding: 14px 10px;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .vsl-page .pillar-sep {
-    width: 48px;
-    height: 1px;
+    display: none;
   }
 
   .vsl-page .svc-mobile-tabs {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
     margin-bottom: 18px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .vsl-page .svc-mobile-tabs::-webkit-scrollbar {
-    display: none;
   }
 
   .vsl-page .svc-tab-btn {
     position: relative;
-    background: none;
+    background: transparent;
     border: none;
-    padding: 10px 4px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 10px;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 18px;
     font-weight: 600;
     color: var(--text-muted);
-    white-space: nowrap;
+    text-align: center;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
 
   .vsl-page .svc-tab-btn::after {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
+    left: 18%;
+    right: 18%;
+    bottom: 0;
     height: 2px;
     background: var(--cta);
     transform: scaleX(0);
@@ -1675,6 +1662,7 @@ html.booking-open body {
   .vsl-page .svc-tab-btn.is-active {
     color: var(--cta);
     font-style: italic;
+    background: rgba(242, 232, 228, 0.72);
   }
 
   .vsl-page .svc-tab-btn.is-active::after {
