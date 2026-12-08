@@ -873,14 +873,14 @@
 
 .vsl-page .oak-card {
   position: sticky;
-  top: calc(88px + var(--oak-idx, 0) * 14px);
+  top: calc(108px + var(--oak-idx, 0) * 14px);
   z-index: calc(var(--oak-idx, 0) + 1);
   border-radius: 22px;
   border: 1px solid var(--border);
   overflow: hidden;
   box-shadow: 0 -8px 28px rgba(43, 22, 34, 0.06), 0 18px 42px rgba(43, 22, 34, 0.09);
   transform-origin: center top;
-  will-change: transform, filter;
+  will-change: transform, opacity;
   transition: box-shadow 0.28s ease, border-color 0.25s ease;
 }
 
@@ -1643,7 +1643,7 @@ html.booking-open body {
   }
 
   .vsl-page .oak-card {
-    top: calc(68px + var(--oak-idx, 0) * 10px);
+    top: calc(92px + var(--oak-idx, 0) * 10px);
     border-radius: 18px;
   }
 
@@ -1883,7 +1883,7 @@ html.booking-open body {
   }
 
   .vsl-page .oak-card {
-    top: calc(56px + var(--oak-idx, 0) * 8px);
+    top: calc(82px + var(--oak-idx, 0) * 8px);
   }
 
   .vsl-page .oak-card-body {

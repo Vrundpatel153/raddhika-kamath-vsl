@@ -102,7 +102,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         if (!words.length) return;
         gsap.fromTo(
           words,
-          { opacity: 0.18, y: 8 },
+          { opacity: 0.22, y: 6 },
           {
             opacity: 1,
             y: 0,
@@ -110,9 +110,9 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             ease: 'none',
             scrollTrigger: {
               trigger: heading,
-              start: 'top 92%',
-              end: 'top 56%',
-              scrub: 0.45,
+              start: 'top 94%',
+              end: 'top 72%',
+              scrub: 0.35,
             },
           }
         );
@@ -136,22 +136,26 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         }
       );
 
-      // 4. Sticky stacking deck scale depth only as next card rises to overlap
+      // 4. Sticky stacking deck scale depth only as next card rises to overlap (avoid filter:brightness from 'none')
       const cards = gsap.utils.toArray('.oak-card');
       cards.forEach((card, idx) => {
         const next = cards[idx + 1];
         if (!next) return;
-        gsap.to(card, {
-          scale: 0.972,
-          filter: 'brightness(0.97)',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: next,
-            start: 'top 44%',
-            end: 'top 14%',
-            scrub: true,
-          },
-        });
+        gsap.fromTo(
+          card,
+          { scale: 1, opacity: 1 },
+          {
+            scale: 0.968,
+            opacity: 0.9,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: next,
+              start: 'top 56%',
+              end: 'top 20%',
+              scrub: true,
+            },
+          }
+        );
       });
 
       // 5. Hairline eyebrow draw triggers
