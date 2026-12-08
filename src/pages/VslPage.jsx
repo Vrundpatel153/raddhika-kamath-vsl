@@ -2,30 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LotusMark from '../components/LotusMark';
 import BookingModal from '../components/BookingModal';
+import { EXTERNAL_LINKS, HIGHLIGHT_TESTIMONIALS, SERVICES } from '../data/offerings';
 import '../styles/vsl.css';
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "Raddhika, your work helped me finally understand the patterns I've been repeating in relationships. I feel so much lighter and clearer now.",
-    author: 'Woman Founder · Bengaluru',
-  },
-  {
-    quote:
-      "The trauma work we did was so healing. I'm showing up as a more confident founder, and my business has grown so much in the last 3 months!",
-    author: 'Agency Founder · Mumbai',
-  },
-  {
-    quote:
-      'I never thought I could have both — a growing business and a peaceful relationship. This journey helped me make that possible. Thank you!',
-    author: 'D2C Brand Owner · Delhi',
-  },
-  {
-    quote:
-      "Your sessions gave me clarity, confidence, and a sense of direction again. I'm already seeing a huge shift in my money mindset and leadership.",
-    author: 'Tech Entrepreneur · Pune',
-  },
-];
 
 function formatDuration(sec) {
   const m = Math.floor(sec / 60);
@@ -38,6 +16,8 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [activeNav, setActiveNav] = useState('#vsl-player');
   const [navLotusBloom, setNavLotusBloom] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [expandedService, setExpandedService] = useState(null);
+  const [lightboxItem, setLightboxItem] = useState(null);
 
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -46,6 +26,15 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   useEffect(() => {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
   }, []);
+
+  useEffect(() => {
+    if (!lightboxItem) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxItem(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [lightboxItem]);
 
   // Glass capsule scroll squeeze hysteresis
   useEffect(() => {
@@ -120,11 +109,20 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 </li>
                 <li>
                   <a
+                    href="#services"
+                    className={activeNav === '#services' ? 'active' : ''}
+                    onClick={() => setActiveNav('#services')}
+                  >
+                    Services
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#testimonials"
                     className={activeNav === '#testimonials' ? 'active' : ''}
                     onClick={() => setActiveNav('#testimonials')}
                   >
-                    The Work
+                    Reviews
                   </a>
                 </li>
                 <li>
@@ -382,26 +380,103 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </button>
           </div>
 
-          {/* ── TESTIMONIALS ── */}
+          {/* ── SERVICES (Minimal from Linktree) ── */}
+          <section className="services-section" id="services">
+            <div className="t-eyebrow">
+              <div className="t-eyebrow-line" />
+              <span>OFFERINGS</span>
+              <div className="t-eyebrow-line" />
+            </div>
+            <h2 className="t-heading">Ways We Work Together</h2>
+
+            <div className="services-grid">
+              {SERVICES.map((svc) => {
+                const isExpanded = expandedService === svc.id;
+                return (
+                  <article key={svc.id} className={`svc-card${isExpanded ? ' is-open' : ''}`}>
+                    <div className="svc-top">
+                      <span className="svc-tag">{svc.tag}</span>
+                      <span className="svc-price">{svc.price}</span>
+                    </div>
+                    <h3 className="svc-title">{svc.title}</h3>
+                    <p className="svc-summary">{svc.summary}</p>
+                    <div className="svc-meta">{svc.duration}</div>
+
+                    {isExpanded && (
+                      <ul className="svc-details">
+                        {svc.details.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className="svc-actions">
+                      <button
+                        type="button"
+                        className="svc-toggle"
+                        onClick={() => setExpandedService(isExpanded ? null : svc.id)}
+                      >
+                        {isExpanded ? 'Less −' : 'Details +'}
+                      </button>
+                      <button type="button" className="svc-book" onClick={openBooking}>
+                        Book →
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* ── TESTIMONIALS (Real @radhikaheals Highlights) ── */}
           <section className="testimonials" id="testimonials">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
-              <span>REAL EXPERIENCES</span>
+              <span>CLIENT LOVE · @RADHIKAHEALS</span>
               <div className="t-eyebrow-line" />
             </div>
             <h2 className="t-heading">Client Stories</h2>
 
-            <div className="t-grid">
-              {TESTIMONIALS.map((item) => (
-                <article key={item.author} className="t-card">
-                  <div className="t-card-top">
-                    <span className="t-quote-mark">“</span>
-                    <span className="t-stars">★★★★★</span>
+            <div className="t-proof-grid">
+              {HIGHLIGHT_TESTIMONIALS.map((item) => (
+                <figure
+                  key={item.id}
+                  className="t-proof-card"
+                  onClick={() => setLightboxItem(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxItem(item);
+                    }
+                  }}
+                >
+                  <div className="t-proof-frame">
+                    <img
+                      src={item.image}
+                      alt={item.caption}
+                      loading="lazy"
+                      style={{ objectPosition: item.position }}
+                    />
                   </div>
-                  <p className="t-quote">{item.quote}</p>
-                  <div className="t-author">{item.author}</div>
-                </article>
+                  <figcaption className="t-proof-cap">
+                    <span className="t-proof-stars">★★★★★</span>
+                    <span className="t-proof-label">{item.caption}</span>
+                  </figcaption>
+                </figure>
               ))}
+            </div>
+
+            <div className="ig-proof-link-wrap">
+              <a
+                href={EXTERNAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ig-proof-link"
+              >
+                See full Testimonials 💜 highlight on @radhikaheals ↗
+              </a>
             </div>
           </section>
         </div>
@@ -593,6 +668,29 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         onClose={() => setBookingOpen(false)}
         preloadReady={arrivalDone}
       />
+
+      {lightboxItem && (
+        <div
+          className="proof-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxItem.caption}
+          onClick={() => setLightboxItem(null)}
+        >
+          <div className="proof-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="proof-lightbox-close"
+              onClick={() => setLightboxItem(null)}
+              aria-label="Close review image"
+            >
+              ×
+            </button>
+            <img src={lightboxItem.image} alt={lightboxItem.caption} />
+            <div className="proof-lightbox-cap">{lightboxItem.caption}</div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
