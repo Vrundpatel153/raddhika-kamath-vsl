@@ -1,74 +1,51 @@
 export const SERVICES = [
   {
     id: 'counselling',
-    num: '01',
     shortTitle: 'Counselling',
-    tag: 'CBT · NLP · EFT',
-    accent: '#7A3E54',
+    aura: 'rgba(122, 62, 84, 0.22)',
     image: '/assets/services/counselling.webp',
     title: 'Integrative Counselling',
-    summary:
-      'Tailored 1:1 session blending CBT, NLP & EFT to release emotional blockages and relationship patterns.',
+    subtitle: 'CBT, NLP & EFT · 60 min 1:1',
     price: '₹2,500',
-    meta: '60 Min · By Appointment',
-    details: [
-      'Adapts CBT, Neuro-Linguistic Programming & EFT to your individual needs.',
-      'Relief from anxiety, overthinking, grief, fear & relationship stress.',
-      'Prior appointment compulsory.',
-    ],
+    description:
+      'Tailored 1:1 therapy blending CBT, NLP, and EFT to gently untangle anxiety, overthinking, grief, and recurring relationship patterns.',
+    note: 'By prior appointment only',
   },
   {
     id: 'hypnotherapy',
-    num: '02',
     shortTitle: 'Hypnotherapy',
-    tag: 'SUBCONSCIOUS',
-    accent: '#9C7A3C',
+    aura: 'rgba(156, 122, 60, 0.24)',
     image: '/assets/services/hypnotherapy.webp',
     title: 'Clinical Hypnotherapy',
-    summary:
-      'Guided subconscious relaxation to rewire deep-rooted fears, self-sabotage & limiting beliefs.',
+    subtitle: 'Subconscious Reprogramming',
     price: '1:1 Session',
-    meta: 'Subconscious Reprogramming',
-    details: [
-      'Release deep-rooted fears, phobias, burnout & stored emotional trauma.',
-      'Rewire limiting beliefs around confidence, health, success & love.',
-      'Book a discovery call to schedule your private session.',
-    ],
+    description:
+      'Science-backed guided relaxation to release deep-rooted fears, burnout, and self-sabotage while rewiring limiting beliefs at the root.',
+    note: 'Private tailored sessions',
   },
   {
     id: 'tarot',
-    num: '03',
     shortTitle: 'Tarot Reading',
-    tag: 'ENERGY CHECK',
-    accent: '#C84B31',
+    aura: 'rgba(200, 75, 49, 0.22)',
     image: '/assets/services/tarot.webp',
     title: 'Tarot Card Reading',
-    summary:
-      'In-depth intuitive energy reading for clarity on unresolved questions, relationships & direction.',
+    subtitle: 'Audio Call or Voice / Text',
     price: 'From ₹700',
-    meta: 'Audio Call or Voice/Text',
-    details: [
-      'Audio Call: 10m ₹700 · 20m ₹1,000 · 35m ₹2,100 · 45m ₹2,800 · 60m ₹3,500 · 90m ₹4,500',
-      'Voice / Text Reading: 1 Question ₹700 · 3 Questions ₹800 · 5 Questions ₹900',
-    ],
+    description:
+      'Intuitive energy reading for grounded clarity on relationships, life direction, and unresolved questions across flexible call or voice formats.',
+    note: 'Calls ₹700–₹4,500 · Voice/Text from ₹700',
   },
   {
     id: 'sound-healing',
-    num: '04',
     shortTitle: 'Sound Healing',
-    tag: 'SOUND BATH',
-    accent: '#5A283A',
+    aura: 'rgba(90, 40, 58, 0.24)',
     image: '/assets/services/sound-healing.webp',
     title: 'Sound Healing',
-    summary:
-      'Vibrational sound bath to clear stored stress, emotional turbulence & restore nervous system calm.',
+    subtitle: '1:1, Couple & Group Sessions',
     price: '₹2,100',
-    meta: '1:1 · Couple & Group Available',
-    details: [
-      'Clears stored stress, emotional blockages & ancestral patterns.',
-      'Supports calmer relationships, clarity, creativity & nervous system balance.',
-      '₹2,100 per session — couple or group sessions available on request.',
-    ],
+    description:
+      'Restorative vibrational sound bath designed to quiet stored stress, settle the nervous system, and clear emotional heaviness.',
+    note: 'Private, couple & group options available',
   },
 ];
 

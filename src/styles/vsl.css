@@ -827,11 +827,11 @@
   flex-shrink: 0;
 }
 
-/* ── SERVICES SECTION (Colored Interactive Stage + Mobile Tabbed Showcase) ── */
+/* ── SERVICES SECTION (Atelier Editorial Index & Ambient Photo Stage) ── */
 .vsl-page .services-section {
   position: relative;
   z-index: 5;
-  padding: 48px 38px 0;
+  padding: 50px 44px 0;
 }
 
 .vsl-page .svc-mobile-tabs {
@@ -840,146 +840,103 @@
 
 .vsl-page .svc-stage {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 22px;
-  align-items: stretch;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 44px;
+  align-items: start;
 }
 
-.vsl-page .svc-nav-list {
+.vsl-page .svc-index {
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.vsl-page .svc-item {
-  position: relative;
-  text-align: left;
+.vsl-page .svc-entry {
   width: 100%;
-  padding: 15px 18px 15px 22px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: linear-gradient(135deg, rgba(252, 249, 248, 0.92) 0%, rgba(242, 232, 228, 0.55) 100%);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 6px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s ease,
-    background 0.24s ease,
-    box-shadow 0.24s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
-.vsl-page .svc-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 3.5px;
-  border-radius: 0 4px 4px 0;
-  background: var(--svc-accent, var(--cta));
-  opacity: 0.28;
-  transition: opacity 0.22s ease, top 0.22s ease, bottom 0.22s ease;
-}
-
-.vsl-page .svc-item:hover,
-.vsl-page .svc-item.is-active {
-  transform: translateX(4px);
-  border-color: var(--svc-accent, var(--accent));
-  background: linear-gradient(135deg, rgba(242, 232, 228, 0.95) 0%, rgba(122, 62, 84, 0.08) 100%);
-  box-shadow: 0 10px 26px rgba(43, 22, 34, 0.07);
-}
-
-.vsl-page .svc-item:hover::before,
-.vsl-page .svc-item.is-active::before {
-  opacity: 1;
-  top: 10px;
-  bottom: 10px;
-}
-
-.vsl-page .svc-item-head {
+.vsl-page .svc-entry-row {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.vsl-page .svc-item-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--svc-accent, var(--accent));
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.vsl-page .svc-item-tag {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--svc-accent, var(--accent));
-}
-
-.vsl-page .svc-item-price {
-  margin-left: auto;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--text);
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--canvas);
-  border: 1px solid var(--border);
-}
-
-.vsl-page .svc-item-title {
+.vsl-page .svc-entry-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 600;
   color: var(--text);
-  line-height: 1.12;
-  margin-top: 2px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transition: color 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vsl-page .svc-item-summary {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12.8px;
-  line-height: 1.48;
+.vsl-page .svc-entry-price {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.24s ease;
 }
 
-/* Right Framed Visual Showcase Card */
-.vsl-page .svc-preview-card {
-  border-radius: 18px;
-  border: 1px solid rgba(122, 62, 84, 0.24);
-  background: linear-gradient(165deg, #f6ece8 0%, #eee0db 100%);
-  padding: 12px 12px 18px;
-  box-shadow: 0 14px 34px rgba(43, 22, 34, 0.08);
+.vsl-page .svc-entry-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+  transition: color 0.24s ease;
+}
+
+.vsl-page .svc-entry:hover .svc-entry-title,
+.vsl-page .svc-entry.is-active .svc-entry-title {
+  color: var(--cta);
+  font-style: italic;
+  transform: translateX(6px);
+}
+
+.vsl-page .svc-entry:hover .svc-entry-price,
+.vsl-page .svc-entry.is-active .svc-entry-price {
+  color: var(--text);
+}
+
+.vsl-page .svc-entry.is-active {
+  border-bottom-color: rgba(122, 62, 84, 0.35);
+}
+
+/* Right Column: Borderless Photo Stage with Warm Ambient Aura */
+.vsl-page .svc-showcase {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
-.vsl-page .svc-preview-media {
+.vsl-page .svc-photo-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
   overflow: hidden;
-  background: #2b1622;
-  border: 1px solid rgba(156, 122, 60, 0.25);
+  background: var(--canvas-mid);
+  box-shadow:
+    0 24px 48px -12px var(--svc-aura, rgba(122, 62, 84, 0.22)),
+    0 8px 20px rgba(43, 22, 34, 0.08);
+  transition: box-shadow 0.45s ease;
 }
 
-.vsl-page .svc-preview-media img {
+.vsl-page .svc-photo-frame img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -987,140 +944,88 @@
   object-fit: cover;
   opacity: 0;
   transform: scale(1.03);
-  transition: opacity 0.38s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-.vsl-page .svc-preview-media img.is-visible {
+.vsl-page .svc-photo-frame img.is-visible {
   opacity: 1;
   transform: scale(1);
 }
 
-.vsl-page .svc-preview-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(43, 22, 34, 0.72) 0%, rgba(43, 22, 34, 0.14) 55%, transparent 100%);
-  pointer-events: none;
-}
-
-.vsl-page .svc-preview-badges {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.vsl-page .svc-preview-tag {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(250, 247, 245, 0.92);
-  color: var(--svc-accent, var(--accent));
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.vsl-page .svc-preview-meta {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255, 250, 247, 0.94);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
-}
-
-.vsl-page .svc-preview-body {
-  padding: 0 6px;
+.vsl-page .svc-showcase-copy {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  flex: 1;
+  padding: 2px 2px 0;
 }
 
-.vsl-page .svc-preview-title-row {
+.vsl-page .svc-showcase-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
-.vsl-page .svc-preview-title {
+.vsl-page .svc-showcase-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.1;
 }
 
-.vsl-page .svc-preview-price {
+.vsl-page .svc-showcase-price {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 23px;
-  font-weight: 700;
+  font-weight: 600;
+  font-style: italic;
   color: var(--cta);
   white-space: nowrap;
 }
 
-.vsl-page .svc-preview-summary {
+.vsl-page .svc-showcase-desc {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 13.8px;
+  line-height: 1.62;
   color: var(--text-muted);
 }
 
-.vsl-page .svc-preview-details {
-  list-style: none;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+.vsl-page .svc-showcase-foot {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4px;
 }
 
-.vsl-page .svc-preview-details li {
-  position: relative;
-  padding-left: 14px;
+.vsl-page .svc-showcase-note {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12.2px;
-  line-height: 1.48;
-  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
 }
 
-.vsl-page .svc-preview-details li::before {
-  content: '·';
-  position: absolute;
-  left: 2px;
-  color: var(--svc-accent, var(--cta));
-  font-weight: 800;
-}
-
-.vsl-page .svc-preview-cta {
-  margin-top: auto;
-  width: 100%;
-  height: 42px;
-  border-radius: 10px;
-  border: 1px solid rgba(156, 122, 60, 0.35);
+.vsl-page .svc-book-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 122, 60, 0.32);
   background: linear-gradient(135deg, var(--cta) 0%, var(--cta-dark) 100%);
   color: #ffffff;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   cursor: pointer;
+  white-space: nowrap;
   box-shadow: 0 6px 18px rgba(43, 22, 34, 0.16);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.vsl-page .svc-preview-cta:hover {
+.vsl-page .svc-book-link:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
 }
@@ -1727,58 +1632,61 @@ html.booking-open body {
   }
 
   .vsl-page .svc-mobile-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .vsl-page .svc-mobile-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .vsl-page .svc-tab-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--card-fill);
-    color: var(--text);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12.5px;
+    position: relative;
+    background: none;
+    border: none;
+    padding: 10px 4px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
     font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: color 0.2s ease;
   }
 
-  .vsl-page .svc-tab-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 22px;
-    height: 18px;
-    border-radius: 999px;
-    background: rgba(122, 62, 84, 0.12);
-    color: var(--svc-accent, var(--accent));
-    font-size: 10px;
-    font-weight: 700;
+  .vsl-page .svc-tab-btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--cta);
+    transform: scaleX(0);
+    transition: transform 0.24s ease;
   }
 
   .vsl-page .svc-tab-btn.is-active {
-    background: var(--svc-accent, var(--accent));
-    border-color: var(--svc-accent, var(--accent));
-    color: #ffffff;
-    box-shadow: 0 6px 16px rgba(43, 22, 34, 0.16);
+    color: var(--cta);
+    font-style: italic;
   }
 
-  .vsl-page .svc-tab-btn.is-active .svc-tab-num {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+  .vsl-page .svc-tab-btn.is-active::after {
+    transform: scaleX(1);
   }
 
   .vsl-page .svc-stage {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .vsl-page .svc-nav-list {
+  .vsl-page .svc-index {
     display: none;
   }
 
@@ -1983,16 +1891,27 @@ html.booking-open body {
     padding: 28px 14px 0;
   }
 
-  .vsl-page .svc-preview-card {
-    padding: 10px 10px 16px;
+  .vsl-page .svc-tab-btn {
+    font-size: 16.5px;
   }
 
-  .vsl-page .svc-preview-title {
-    font-size: 22px;
+  .vsl-page .svc-showcase-title {
+    font-size: 23px;
   }
 
-  .vsl-page .svc-preview-price {
+  .vsl-page .svc-showcase-price {
     font-size: 20px;
+  }
+
+  .vsl-page .svc-showcase-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .vsl-page .svc-book-link {
+    width: 100%;
+    justify-content: center;
   }
 
   .vsl-page .testimonials {

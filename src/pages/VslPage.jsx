@@ -494,7 +494,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
           </div>
 
-          {/* ── SERVICES (Interactive Hover Stage + Mobile Tab Showcase) ── */}
+          {/* ── SERVICES (Atelier Split Index & Ambient Photo Stage) ── */}
           <section className="services-section" id="services">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
@@ -503,7 +503,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
             <h2 className="t-heading">Ways We Work Together</h2>
 
-            {/* Mobile 2x2 Selector Tabs */}
+            {/* Mobile Clean Tab Switcher */}
             <div className="svc-mobile-tabs" role="tablist" aria-label="Select service">
               {SERVICES.map((svc) => {
                 const isActive = svc.id === activeServiceId;
@@ -514,46 +514,44 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                     role="tab"
                     aria-selected={isActive}
                     className={`svc-tab-btn${isActive ? ' is-active' : ''}`}
-                    style={{ '--svc-accent': svc.accent }}
                     onClick={() => setActiveServiceId(svc.id)}
                   >
-                    <span className="svc-tab-num">{svc.num}</span>
-                    <span className="svc-tab-name">{svc.shortTitle}</span>
+                    {svc.shortTitle}
                   </button>
                 );
               })}
             </div>
 
             <div className="svc-stage">
-              {/* Desktop Left Column: Hover/Click Selector List */}
-              <div className="svc-nav-list">
+              {/* Desktop Left Column: Airy Editorial Titles (Zero pills or stripes) */}
+              <div className="svc-index">
                 {SERVICES.map((svc) => {
                   const isActive = svc.id === activeServiceId;
                   return (
                     <button
                       key={svc.id}
                       type="button"
-                      className={`svc-item${isActive ? ' is-active' : ''}`}
-                      style={{ '--svc-accent': svc.accent }}
+                      className={`svc-entry${isActive ? ' is-active' : ''}`}
                       onMouseEnter={() => setActiveServiceId(svc.id)}
                       onFocus={() => setActiveServiceId(svc.id)}
                       onClick={() => setActiveServiceId(svc.id)}
                     >
-                      <div className="svc-item-head">
-                        <span className="svc-item-num">{svc.num}</span>
-                        <span className="svc-item-tag">{svc.tag}</span>
-                        <span className="svc-item-price">{svc.price}</span>
+                      <div className="svc-entry-row">
+                        <h3 className="svc-entry-title">{svc.title}</h3>
+                        <span className="svc-entry-price">{svc.price}</span>
                       </div>
-                      <h3 className="svc-item-title">{svc.title}</h3>
-                      <p className="svc-item-summary">{svc.summary}</p>
+                      <span className="svc-entry-sub">{svc.subtitle}</span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Right Column (Desktop) / Unified Card (Mobile): Framed Visual Showcase */}
-              <div className="svc-preview-card" style={{ '--svc-accent': activeService.accent }}>
-                <div className="svc-preview-media">
+              {/* Right Visual Stage (No box borders, no badges over image) */}
+              <div
+                className="svc-showcase"
+                style={{ '--svc-aura': activeService.aura }}
+              >
+                <div className="svc-photo-frame">
                   {SERVICES.map((svc) => (
                     <img
                       key={svc.id}
@@ -563,31 +561,21 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                       loading="eager"
                     />
                   ))}
-                  <div className="svc-preview-scrim" />
-                  <div className="svc-preview-badges">
-                    <span className="svc-preview-tag">{activeService.tag}</span>
-                    <span className="svc-preview-meta">{activeService.meta}</span>
-                  </div>
                 </div>
 
-                <div className="svc-preview-body">
-                  <div className="svc-preview-title-row">
-                    <h3 className="svc-preview-title">{activeService.title}</h3>
-                    <span className="svc-preview-price">{activeService.price}</span>
+                <div className="svc-showcase-copy">
+                  <div className="svc-showcase-head">
+                    <h3 className="svc-showcase-title">{activeService.title}</h3>
+                    <span className="svc-showcase-price">{activeService.price}</span>
                   </div>
-
-                  <p className="svc-preview-summary">{activeService.summary}</p>
-
-                  <ul className="svc-preview-details">
-                    {activeService.details.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-
-                  <button type="button" className="svc-preview-cta" onClick={openBooking}>
-                    <span>Book {activeService.shortTitle}</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
+                  <p className="svc-showcase-desc">{activeService.description}</p>
+                  <div className="svc-showcase-foot">
+                    <span className="svc-showcase-note">{activeService.note}</span>
+                    <button type="button" className="svc-book-link" onClick={openBooking}>
+                      <span>Book a Call</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
