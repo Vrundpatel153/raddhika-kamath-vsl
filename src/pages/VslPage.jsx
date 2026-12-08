@@ -58,10 +58,9 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const pageRef = useRef(null);
   const marqueeRef = useRef(null);
   const trackRef = useRef(null);
-  const pausedRef = useRef(false);
+  const marqueeTweenRef = useRef(null);
   const resumeTimerRef = useRef(null);
-  const dragRef = useRef({ active: false, startX: 0, startScroll: 0 });
-  const scrollPosRef = useRef(0);
+  const dragRef = useRef({ active: false, startX: 0, startProgress: 0 });
 
   const manifestoRef = useRef(null);
 
@@ -177,84 +176,66 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     return () => ctx.revert();
   }, []);
 
-  // Gentle auto-scroll marquee with seamless wrap + manual touch/drag pause
+  // GSAP GPU-composited infinite auto-scroll marquee with touch/drag & hover pause
   useEffect(() => {
-    const viewport = marqueeRef.current;
     const track = trackRef.current;
-    if (!viewport || !track) return;
+    if (!track) return;
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    scrollPosRef.current = viewport.scrollLeft;
+    const tween = gsap.to(track, {
+      xPercent: -50,
+      duration: 28,
+      ease: 'none',
+      repeat: -1,
+    });
+    marqueeTweenRef.current = tween;
 
-    const tick = (now) => {
-      const dt = Math.min(50, now - lastTime);
-      lastTime = now;
-
-      const halfWidth = track.scrollWidth / 2;
-      if (halfWidth > 0) {
-        if (!pausedRef.current && !dragRef.current.active) {
-          scrollPosRef.current += (dt / 1000) * 28;
-          if (scrollPosRef.current >= halfWidth) {
-            scrollPosRef.current -= halfWidth;
-          }
-          viewport.scrollLeft = scrollPosRef.current;
-        } else {
-          scrollPosRef.current = viewport.scrollLeft;
-        }
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
     return () => {
-      cancelAnimationFrame(rafId);
       clearTimeout(resumeTimerRef.current);
+      tween.kill();
+      marqueeTweenRef.current = null;
     };
   }, []);
 
   const pauseAutoScroll = () => {
     clearTimeout(resumeTimerRef.current);
-    pausedRef.current = true;
+    marqueeTweenRef.current?.pause();
   };
 
-  const scheduleAutoResume = (delay = 900) => {
+  const scheduleAutoResume = (delay = 700) => {
     clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = setTimeout(() => {
-      const viewport = marqueeRef.current;
-      if (viewport) scrollPosRef.current = viewport.scrollLeft;
-      pausedRef.current = false;
+      marqueeTweenRef.current?.play();
     }, delay);
   };
 
   const handleMarqueePointerDown = (e) => {
-    if (e.pointerType === 'touch') return;
+    const tween = marqueeTweenRef.current;
     const viewport = marqueeRef.current;
-    if (!viewport) return;
+    if (!tween || !viewport) return;
     pauseAutoScroll();
     dragRef.current = {
       active: true,
       startX: e.clientX,
-      startScroll: viewport.scrollLeft,
+      startProgress: tween.progress(),
     };
     viewport.setPointerCapture?.(e.pointerId);
   };
 
   const handleMarqueePointerMove = (e) => {
     if (!dragRef.current.active) return;
-    const viewport = marqueeRef.current;
-    if (!viewport) return;
+    const tween = marqueeTweenRef.current;
+    const track = trackRef.current;
+    if (!tween || !track) return;
+    const halfWidth = track.offsetWidth / 2 || 1;
     const dx = e.clientX - dragRef.current.startX;
-    viewport.scrollLeft = dragRef.current.startScroll - dx;
-    scrollPosRef.current = viewport.scrollLeft;
+    tween.progress(gsap.utils.wrap(0, 1, dragRef.current.startProgress - dx / halfWidth));
   };
 
   const handleMarqueePointerUp = (e) => {
     if (!dragRef.current.active) return;
     dragRef.current.active = false;
     marqueeRef.current?.releasePointerCapture?.(e.pointerId);
-    scheduleAutoResume(1000);
+    scheduleAutoResume(800);
   };
 
   // Glass capsule scroll squeeze hysteresis
@@ -658,14 +639,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 className="t-marquee-viewport"
                 ref={marqueeRef}
                 onMouseEnter={pauseAutoScroll}
-                onMouseLeave={() => scheduleAutoResume(400)}
-                onTouchStart={pauseAutoScroll}
-                onTouchEnd={() => scheduleAutoResume(1200)}
-                onTouchCancel={() => scheduleAutoResume(1200)}
-                onWheel={() => {
-                  pauseAutoScroll();
-                  scheduleAutoResume(1100);
-                }}
+                onMouseLeave={() => scheduleAutoResume(350)}
                 onPointerDown={handleMarqueePointerDown}
                 onPointerMove={handleMarqueePointerMove}
                 onPointerUp={handleMarqueePointerUp}
