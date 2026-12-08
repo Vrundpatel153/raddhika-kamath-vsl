@@ -579,14 +579,16 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
           {/* ── SERVICES (OakSun-Inspired Sticky Stacking Cards) ── */}
           <section className="services-section" id="services">
-            <div className="t-eyebrow">
-              <div className="t-eyebrow-line" />
-              <span>OFFERINGS</span>
-              <div className="t-eyebrow-line" />
+            <div className="services-sticky-head">
+              <div className="t-eyebrow">
+                <div className="t-eyebrow-line" />
+                <span>OFFERINGS</span>
+                <div className="t-eyebrow-line" />
+              </div>
+              <h2 className="t-heading scroll-reveal-heading">
+                {renderRevealWords('Ways We Work Together')}
+              </h2>
             </div>
-            <h2 className="t-heading scroll-reveal-heading">
-              {renderRevealWords('Ways We Work Together')}
-            </h2>
 
             <div className="oak-stack">
               {SERVICES.map((svc, idx) => (
