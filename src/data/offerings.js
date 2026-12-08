@@ -1,13 +1,12 @@
 export const SERVICES = [
   {
     id: 'counselling',
-    image: '/assets/services/counselling.webp',
-    tag: 'CBT · NLP · EFT',
+    num: '01',
     title: 'Integrative Counselling',
     summary:
-      'Tailored 1:1 session combining CBT, NLP & EFT to release emotional blockages and relationship patterns.',
+      'Tailored 1:1 session blending CBT, NLP & EFT to release emotional blockages and relationship patterns.',
     price: '₹2,500',
-    duration: '60 Min · By Appointment',
+    meta: '60 Min · By Appointment',
     details: [
       'Adapts CBT, Neuro-Linguistic Programming & EFT to your individual needs.',
       'Supports relief from anxiety, overthinking, grief, fear, attachment & relationship stress.',
@@ -16,46 +15,43 @@ export const SERVICES = [
   },
   {
     id: 'hypnotherapy',
-    image: '/assets/services/hypnotherapy.webp',
-    tag: 'SUBCONSCIOUS',
+    num: '02',
     title: 'Clinical Hypnotherapy',
     summary:
-      'Science-backed guided relaxation to rewire deep-rooted fears, self-sabotage & limiting beliefs.',
+      'Guided subconscious relaxation to rewire deep-rooted fears, self-sabotage & limiting beliefs.',
     price: '1:1 Session',
-    duration: 'Subconscious Reprogramming',
+    meta: 'Subconscious Reprogramming',
     details: [
       'Release deep-rooted fears, phobias, burnout & emotional trauma.',
       'Rewire limiting beliefs around confidence, health, success & relationships.',
-      'DM or book a discovery call to schedule your private session.',
+      'Book a discovery call to schedule your private session.',
     ],
   },
   {
     id: 'tarot',
-    image: '/assets/services/tarot.webp',
-    tag: 'ENERGY CHECK',
+    num: '03',
     title: 'Tarot Card Reading',
     summary:
-      'In-depth intuitive energy reading for clarity on unresolved questions, relationships & life direction.',
+      'In-depth intuitive energy reading for clarity on unresolved questions, relationships & direction.',
     price: 'From ₹700',
-    duration: 'Audio Call or Voice/Text',
+    meta: 'Audio Call or Voice/Text',
     details: [
       'Audio Call: 10m ₹700 · 20m ₹1,000 · 35m ₹2,100 · 45m ₹2,800 · 60m ₹3,500 · 90m ₹4,500',
-      'Voice / Text Reading: 1 Q ₹700 · 3 Qs ₹800 · 5 Qs ₹900',
+      'Voice / Text Reading: 1 Question ₹700 · 3 Questions ₹800 · 5 Questions ₹900',
     ],
   },
   {
     id: 'sound-healing',
-    image: '/assets/services/sound-healing.webp',
-    tag: 'SOUND BATH',
+    num: '04',
     title: 'Sound Healing',
     summary:
-      'Vibrational sound bath to clear stress, emotional turbulence & ancestral patterns for mind-body calm.',
+      'Vibrational sound bath to clear stored stress, emotional turbulence & restore nervous system calm.',
     price: '₹2,100',
-    duration: '1:1 · Couple & Group Available',
+    meta: '1:1 · Couple & Group Available',
     details: [
-      'Clears stored stress, emotional blockages & limiting patterns.',
-      'Supports calmer relationships, finances, creativity & nervous system balance.',
-      '₹2,100 per session — DM for couple or group sessions.',
+      'Clears stored stress, emotional blockages & ancestral patterns.',
+      'Supports calmer relationships, clarity, creativity & mind-body balance.',
+      '₹2,100 per session — couple or group sessions available on request.',
     ],
   },
 ];
@@ -82,9 +78,3 @@ export const HIGHLIGHT_TESTIMONIALS = [
     caption: '1:1 Session · Client Transformation',
   },
 ];
-
-export const EXTERNAL_LINKS = {
-  linktree: 'https://tr.ee/ChZmVR05af',
-  instagram: 'https://www.instagram.com/radhikaheals/',
-  whatsappCatalog: 'https://wa.me/c/917204283332',
-};

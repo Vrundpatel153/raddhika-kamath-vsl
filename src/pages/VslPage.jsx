@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LotusMark from '../components/LotusMark';
 import BookingModal from '../components/BookingModal';
-import { EXTERNAL_LINKS, HIGHLIGHT_TESTIMONIALS, SERVICES } from '../data/offerings';
+import { HIGHLIGHT_TESTIMONIALS, SERVICES } from '../data/offerings';
 import '../styles/vsl.css';
 
 function formatDuration(sec) {
@@ -18,6 +18,14 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [expandedService, setExpandedService] = useState(null);
   const [lightboxItem, setLightboxItem] = useState(null);
+  const reviewsTrackRef = useRef(null);
+
+  const scrollReviews = (dir) => {
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    const step = Math.min(el.clientWidth * 0.85, 380);
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
 
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -380,7 +388,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </button>
           </div>
 
-          {/* ── SERVICES (Minimal from Linktree) ── */}
+          {/* ── SERVICES (Editorial Menu from Linktree) ── */}
           <section className="services-section" id="services">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
@@ -389,60 +397,84 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
             <h2 className="t-heading">Ways We Work Together</h2>
 
-            <div className="services-grid">
+            <div className="svc-list">
               {SERVICES.map((svc) => {
                 const isExpanded = expandedService === svc.id;
                 return (
-                  <article key={svc.id} className={`svc-card${isExpanded ? ' is-open' : ''}`}>
-                    <div className="svc-media">
-                      <img src={svc.image} alt={svc.title} loading="lazy" />
-                    </div>
-                    <div className="svc-body">
-                      <div className="svc-top">
-                        <span className="svc-tag">{svc.tag}</span>
-                        <span className="svc-price">{svc.price}</span>
+                  <article key={svc.id} className={`svc-row${isExpanded ? ' is-open' : ''}`}>
+                    <div className="svc-row-main">
+                      <div className="svc-row-left">
+                        <span className="svc-num">{svc.num}</span>
+                        <div className="svc-copy">
+                          <h3 className="svc-title">{svc.title}</h3>
+                          <p className="svc-summary">{svc.summary}</p>
+                        </div>
                       </div>
-                      <h3 className="svc-title">{svc.title}</h3>
-                      <p className="svc-summary">{svc.summary}</p>
-                      <div className="svc-meta">{svc.duration}</div>
 
-                      {isExpanded && (
-                        <ul className="svc-details">
-                          {svc.details.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                      )}
-
-                      <div className="svc-actions">
-                        <button
-                          type="button"
-                          className="svc-toggle"
-                          onClick={() => setExpandedService(isExpanded ? null : svc.id)}
-                        >
-                          {isExpanded ? 'Less −' : 'Details +'}
-                        </button>
-                        <button type="button" className="svc-book" onClick={openBooking}>
-                          Book →
-                        </button>
+                      <div className="svc-row-right">
+                        <div className="svc-pricing">
+                          <span className="svc-price">{svc.price}</span>
+                          <span className="svc-meta">{svc.meta}</span>
+                        </div>
+                        <div className="svc-actions">
+                          <button
+                            type="button"
+                            className="svc-toggle"
+                            onClick={() => setExpandedService(isExpanded ? null : svc.id)}
+                          >
+                            {isExpanded ? 'Less −' : 'Details +'}
+                          </button>
+                          <button type="button" className="svc-book" onClick={openBooking}>
+                            Book →
+                          </button>
+                        </div>
                       </div>
                     </div>
+
+                    {isExpanded && (
+                      <ul className="svc-details">
+                        {svc.details.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
                   </article>
                 );
               })}
             </div>
           </section>
 
-          {/* ── TESTIMONIALS (Real @radhikaheals Highlights) ── */}
+          {/* ── TESTIMONIALS (Single Horizontal Scroll Row) ── */}
           <section className="testimonials" id="testimonials">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
               <span>CLIENT LOVE · @RADHIKAHEALS</span>
               <div className="t-eyebrow-line" />
             </div>
-            <h2 className="t-heading">Client Stories</h2>
 
-            <div className="t-proof-grid">
+            <div className="t-head-bar">
+              <h2 className="t-heading">Client Stories</h2>
+              <div className="t-nav-btns" aria-label="Scroll client stories">
+                <button
+                  type="button"
+                  className="t-nav-btn"
+                  aria-label="Scroll reviews left"
+                  onClick={() => scrollReviews(-1)}
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="t-nav-btn"
+                  aria-label="Scroll reviews right"
+                  onClick={() => scrollReviews(1)}
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+
+            <div className="t-proof-row" ref={reviewsTrackRef}>
               {HIGHLIGHT_TESTIMONIALS.map((item) => (
                 <figure
                   key={item.id}
@@ -470,17 +502,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                   </figcaption>
                 </figure>
               ))}
-            </div>
-
-            <div className="ig-proof-link-wrap">
-              <a
-                href={EXTERNAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ig-proof-link"
-              >
-                See full Testimonials 💜 highlight on @radhikaheals ↗
-              </a>
             </div>
           </section>
         </div>
