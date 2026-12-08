@@ -4,7 +4,7 @@
   min-width: 0;
   min-height: 100vh;
   padding-top: 84px;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .vsl-page .page-inner {
@@ -783,251 +783,213 @@
   transform: translateX(5px);
 }
 
-/* ── PRACTICE FOCUS PILLARS ── */
-.vsl-page .pillars-strip {
-  margin: 34px 38px 0;
-  padding: 16px 18px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.vsl-page .pillar-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* ── OAKSUN-INSPIRED SCROLL WORD REVEAL MANIFESTO ── */
+.vsl-page .manifesto-section {
+  position: relative;
+  z-index: 5;
+  padding: 46px 56px 10px;
+  max-width: 860px;
+  margin: 0 auto;
   text-align: center;
-  gap: 2px;
 }
 
-.vsl-page .pillar-title {
+.vsl-page .manifesto-text {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: clamp(26px, 3.2vw, 35px);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
-.vsl-page .pillar-sub {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brass);
+.vsl-page .manifesto-word {
+  display: inline-block;
+  opacity: 0.16;
+  transition: opacity 0.12s linear;
+  will-change: opacity;
 }
 
-.vsl-page .pillar-sep {
-  width: 1px;
-  height: 28px;
-  background: var(--border);
-  flex-shrink: 0;
-}
-
-/* ── SERVICES SECTION (Atelier Editorial Index & Ambient Photo Stage) ── */
+/* ── SERVICES SECTION (OakSun Sticky Stacking Cards) ── */
 .vsl-page .services-section {
   position: relative;
   z-index: 5;
-  padding: 50px 44px 0;
+  padding: 48px 38px 0;
 }
 
-.vsl-page .svc-mobile-tabs {
-  display: none;
-}
-
-.vsl-page .svc-stage {
-  display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
-  gap: 44px;
-  align-items: start;
-}
-
-.vsl-page .svc-index {
-  border-top: 1px solid var(--border);
+.vsl-page .oak-stack {
   display: flex;
   flex-direction: column;
+  gap: 24px;
+  padding-bottom: 16px;
 }
 
-.vsl-page .svc-entry {
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  padding: 20px 6px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-}
-
-.vsl-page .svc-entry-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.vsl-page .svc-entry-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 28px;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  transition: color 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.vsl-page .svc-entry-price {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--text-muted);
-  white-space: nowrap;
-  transition: color 0.24s ease;
-}
-
-.vsl-page .svc-entry-sub {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12.5px;
-  font-weight: 400;
-  color: var(--text-muted);
-  letter-spacing: 0.01em;
-  transition: color 0.24s ease;
-}
-
-.vsl-page .svc-entry:hover .svc-entry-title,
-.vsl-page .svc-entry.is-active .svc-entry-title {
-  color: var(--cta);
-  font-style: italic;
-  transform: translateX(6px);
-}
-
-.vsl-page .svc-entry:hover .svc-entry-price,
-.vsl-page .svc-entry.is-active .svc-entry-price {
-  color: var(--text);
-}
-
-.vsl-page .svc-entry.is-active {
-  border-bottom-color: rgba(122, 62, 84, 0.35);
-}
-
-/* Right Column: Borderless Photo Stage with Warm Ambient Aura */
-.vsl-page .svc-showcase {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.vsl-page .svc-photo-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 14px;
+.vsl-page .oak-card {
+  position: sticky;
+  top: calc(88px + var(--oak-idx, 0) * 14px);
+  z-index: calc(var(--oak-idx, 0) + 1);
+  border-radius: 22px;
+  border: 1px solid var(--border);
   overflow: hidden;
-  background: var(--canvas-mid);
-  box-shadow:
-    0 24px 48px -12px var(--svc-aura, rgba(122, 62, 84, 0.22)),
-    0 8px 20px rgba(43, 22, 34, 0.08);
-  transition: box-shadow 0.45s ease;
+  box-shadow: 0 -8px 28px rgba(43, 22, 34, 0.06), 0 18px 42px rgba(43, 22, 34, 0.09);
+  transform-origin: center top;
+  will-change: transform, filter;
+  transition: box-shadow 0.25s ease;
 }
 
-.vsl-page .svc-photo-frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+.vsl-page .oak-card-1 {
+  background: #faf7f5;
 }
 
-.vsl-page .svc-photo-frame img.is-visible {
-  opacity: 1;
-  transform: scale(1);
+.vsl-page .oak-card-2 {
+  background: #f4eae6;
 }
 
-.vsl-page .svc-showcase-copy {
+.vsl-page .oak-card-3 {
+  background: #efe2dd;
+}
+
+.vsl-page .oak-card-4 {
+  background: #2b1622;
+  border-color: rgba(156, 122, 60, 0.35);
+}
+
+.vsl-page .oak-card-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 310px;
+}
+
+.vsl-page .oak-card-body {
+  padding: 32px 34px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 2px 2px 0;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.vsl-page .svc-showcase-head {
+.vsl-page .oak-card-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
 }
 
-.vsl-page .svc-showcase-title {
+.vsl-page .oak-card-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 27px;
+  font-size: clamp(30px, 3.4vw, 40px);
   font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   color: var(--text);
-  line-height: 1.1;
 }
 
-.vsl-page .svc-showcase-price {
+.vsl-page .oak-card-4 .oak-card-title {
+  color: #faf7f5;
+}
+
+.vsl-page .oak-card-price {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 600;
   font-style: italic;
   color: var(--cta);
   white-space: nowrap;
 }
 
-.vsl-page .svc-showcase-desc {
+.vsl-page .oak-card-4 .oak-card-price {
+  color: #e8b878;
+}
+
+.vsl-page .oak-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.vsl-page .oak-card-desc {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13.8px;
+  font-size: 13.5px;
   line-height: 1.62;
   color: var(--text-muted);
+  max-width: 290px;
 }
 
-.vsl-page .svc-showcase-foot {
+.vsl-page .oak-card-4 .oak-card-desc {
+  color: rgba(250, 247, 245, 0.78);
+}
+
+.vsl-page .oak-card-meta-col {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 4px;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
-.vsl-page .svc-showcase-note {
+.vsl-page .oak-card-sub {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.vsl-page .svc-book-link {
+.vsl-page .oak-card-4 .oak-card-sub {
+  color: #faf7f5;
+}
+
+.vsl-page .oak-card-note {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.vsl-page .oak-card-4 .oak-card-note {
+  color: rgba(250, 247, 245, 0.65);
+}
+
+.vsl-page .oak-card-cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 38px;
-  padding: 0 20px;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid rgba(156, 122, 60, 0.32);
+  border: 1px solid rgba(156, 122, 60, 0.35);
   background: linear-gradient(135deg, var(--cta) 0%, var(--cta-dark) 100%);
   color: #ffffff;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(43, 22, 34, 0.16);
+  box-shadow: 0 6px 16px rgba(43, 22, 34, 0.16);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.vsl-page .svc-book-link:hover {
+.vsl-page .oak-card-cta:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
+}
+
+.vsl-page .oak-card-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--canvas-mid);
+}
+
+.vsl-page .oak-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vsl-page .oak-card:hover .oak-card-media img {
+  transform: scale(1.04);
 }
 
 /* ── TESTIMONIALS SECTION (Editorial Marquee with Blurred Ends) ── */
@@ -1619,63 +1581,47 @@ html.booking-open body {
     padding: 32px 18px 0;
   }
 
-  .vsl-page .pillars-strip {
-    display: none;
+  .vsl-page .manifesto-section {
+    padding: 36px 22px 4px;
   }
 
-  .vsl-page .svc-mobile-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-    margin-bottom: 18px;
+  .vsl-page .oak-stack {
+    gap: 18px;
   }
 
-  .vsl-page .svc-tab-btn {
-    position: relative;
-    background: transparent;
-    border: none;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 10px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-align: center;
-    cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease;
+  .vsl-page .oak-card {
+    top: calc(68px + var(--oak-idx, 0) * 10px);
+    border-radius: 18px;
   }
 
-  .vsl-page .svc-tab-btn::after {
-    content: '';
-    position: absolute;
-    left: 18%;
-    right: 18%;
-    bottom: 0;
-    height: 2px;
-    background: var(--cta);
-    transform: scaleX(0);
-    transition: transform 0.24s ease;
-  }
-
-  .vsl-page .svc-tab-btn.is-active {
-    color: var(--cta);
-    font-style: italic;
-    background: rgba(242, 232, 228, 0.72);
-  }
-
-  .vsl-page .svc-tab-btn.is-active::after {
-    transform: scaleX(1);
-  }
-
-  .vsl-page .svc-stage {
+  .vsl-page .oak-card-inner {
     grid-template-columns: 1fr;
-    gap: 0;
+    min-height: 0;
   }
 
-  .vsl-page .svc-index {
-    display: none;
+  .vsl-page .oak-card-media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .vsl-page .oak-card-body {
+    padding: 20px 20px 22px;
+    gap: 16px;
+  }
+
+  .vsl-page .oak-card-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .vsl-page .oak-card-desc {
+    max-width: 100%;
+  }
+
+  .vsl-page .oak-card-meta-col {
+    align-items: flex-start;
+    text-align: left;
   }
 
   .vsl-page .testimonials {
@@ -1839,8 +1785,12 @@ html.booking-open body {
     padding: 0 8px;
   }
 
-  .vsl-page .pillars-strip {
-    margin: 24px 14px 0;
+  .vsl-page .manifesto-section {
+    padding: 28px 14px 2px;
+  }
+
+  .vsl-page .manifesto-text {
+    font-size: 22px;
   }
 
   .vsl-page .play-circle {
@@ -1879,28 +1829,26 @@ html.booking-open body {
     padding: 28px 14px 0;
   }
 
-  .vsl-page .svc-tab-btn {
-    font-size: 16px;
-    padding: 9px 2px;
+  .vsl-page .oak-card {
+    top: calc(56px + var(--oak-idx, 0) * 8px);
   }
 
-  .vsl-page .svc-showcase-title {
-    font-size: 23px;
+  .vsl-page .oak-card-body {
+    padding: 18px 16px 20px;
   }
 
-  .vsl-page .svc-showcase-price {
+  .vsl-page .oak-card-title {
+    font-size: 26px;
+  }
+
+  .vsl-page .oak-card-price {
     font-size: 20px;
   }
 
-  .vsl-page .svc-showcase-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .vsl-page .svc-book-link {
+  .vsl-page .oak-card-cta {
     width: 100%;
     justify-content: center;
+    height: 40px;
   }
 
   .vsl-page .testimonials {

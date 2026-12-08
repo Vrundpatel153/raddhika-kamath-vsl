@@ -5,6 +5,11 @@ import BookingModal from '../components/BookingModal';
 import { CLIENT_STORIES, SERVICES } from '../data/offerings';
 import '../styles/vsl.css';
 
+const MANIFESTO_WORDS =
+  'Human-centered emotional healing that goes beyond the surface—rewiring subconscious patterns, releasing stored grief, and helping you build calm, fulfilling relationships.'.split(
+    ' '
+  );
+
 function formatDuration(sec) {
   const m = Math.floor(sec / 60);
   const r = sec % 60;
@@ -16,9 +21,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [activeNav, setActiveNav] = useState('#vsl-player');
   const [navLotusBloom, setNavLotusBloom] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [activeServiceId, setActiveServiceId] = useState(SERVICES[0].id);
-
-  const activeService = SERVICES.find((s) => s.id === activeServiceId) || SERVICES[0];
 
   const marqueeRef = useRef(null);
   const trackRef = useRef(null);
@@ -27,12 +29,78 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const dragRef = useRef({ active: false, startX: 0, startScroll: 0 });
   const scrollPosRef = useRef(0);
 
+  const manifestoRef = useRef(null);
+  const wordRefs = useRef([]);
+  const cardRefs = useRef([]);
+
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [showNotice, setShowNotice] = useState(false);
 
   useEffect(() => {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
+  }, []);
+
+  // OakSun-inspired scroll-scrubbed word opacity reveal + sticky stacking card depth
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateScrollFx = () => {
+      rafId = 0;
+      const vh = window.innerHeight || 800;
+
+      // 1. Word-by-word text opacity scrub
+      const mEl = manifestoRef.current;
+      if (mEl) {
+        const rect = mEl.getBoundingClientRect();
+        const start = vh * 0.88;
+        const end = vh * 0.28;
+        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+        const words = wordRefs.current;
+        const total = words.length;
+        for (let i = 0; i < total; i += 1) {
+          const wEl = words[i];
+          if (!wEl) continue;
+          const wordStart = (i / total) * 0.82;
+          const wordEnd = wordStart + 0.18;
+          const local = Math.min(1, Math.max(0, (progress - wordStart) / (wordEnd - wordStart)));
+          wEl.style.opacity = (0.16 + local * 0.84).toFixed(3);
+        }
+      }
+
+      // 2. Sticky stacking cards subtle depth shrink when next card rises over
+      const cards = cardRefs.current;
+      for (let i = 0; i < cards.length - 1; i += 1) {
+        const cur = cards[i];
+        const next = cards[i + 1];
+        if (!cur || !next) continue;
+        const curRect = cur.getBoundingClientRect();
+        const nextRect = next.getBoundingClientRect();
+        const overlapSpan = Math.max(1, curRect.height * 0.85);
+        const covered = Math.min(1, Math.max(0, (curRect.bottom - nextRect.top) / overlapSpan));
+        const scale = 1 - covered * 0.036;
+        const dim = 1 - covered * 0.08;
+        cur.style.transform = `scale(${scale.toFixed(4)})`;
+        cur.style.filter = `brightness(${dim.toFixed(3)})`;
+      }
+      if (cards[cards.length - 1]) {
+        cards[cards.length - 1].style.transform = 'scale(1)';
+        cards[cards.length - 1].style.filter = 'brightness(1)';
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScrollFx);
+    };
+
+    updateScrollFx();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Gentle auto-scroll marquee with seamless wrap + manual touch/drag pause
@@ -476,25 +544,25 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </button>
           </div>
 
-          {/* ── PRACTICE FOCUS PILLARS ── */}
-          <div className="pillars-strip" aria-label="Modalities">
-            <div className="pillar-item">
-              <span className="pillar-title">Integrative Counselling</span>
-              <span className="pillar-sub">CBT · NLP · EFT</span>
-            </div>
-            <span className="pillar-sep" aria-hidden="true" />
-            <div className="pillar-item">
-              <span className="pillar-title">Clinical Hypnotherapy</span>
-              <span className="pillar-sub">Subconscious Reprogramming</span>
-            </div>
-            <span className="pillar-sep" aria-hidden="true" />
-            <div className="pillar-item">
-              <span className="pillar-title">Tarot &amp; Sound Healing</span>
-              <span className="pillar-sub">Energy &amp; Vibrational Balance</span>
-            </div>
-          </div>
+          {/* ── OAKSUN-STYLE SCROLL-SCRUBBED WORD REVEAL MANIFESTO ── */}
+          <section className="manifesto-section" ref={manifestoRef} aria-label="Approach">
+            <p className="manifesto-text">
+              {MANIFESTO_WORDS.map((word, idx) => (
+                <span key={`${word}-${idx}`} className="manifesto-word-wrap">
+                  <span
+                    className="manifesto-word"
+                    ref={(el) => {
+                      wordRefs.current[idx] = el;
+                    }}
+                  >
+                    {word}
+                  </span>{' '}
+                </span>
+              ))}
+            </p>
+          </section>
 
-          {/* ── SERVICES (Atelier Split Index & Ambient Photo Stage) ── */}
+          {/* ── SERVICES (OakSun-Inspired Sticky Stacking Cards) ── */}
           <section className="services-section" id="services">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
@@ -503,81 +571,42 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
             <h2 className="t-heading">Ways We Work Together</h2>
 
-            {/* Mobile Clean Tab Switcher */}
-            <div className="svc-mobile-tabs" role="tablist" aria-label="Select service">
-              {SERVICES.map((svc) => {
-                const isActive = svc.id === activeServiceId;
-                return (
-                  <button
-                    key={svc.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`svc-tab-btn${isActive ? ' is-active' : ''}`}
-                    onClick={() => setActiveServiceId(svc.id)}
-                  >
-                    {svc.shortTitle}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="svc-stage">
-              {/* Desktop Left Column: Airy Editorial Titles (Zero pills or stripes) */}
-              <div className="svc-index">
-                {SERVICES.map((svc) => {
-                  const isActive = svc.id === activeServiceId;
-                  return (
-                    <button
-                      key={svc.id}
-                      type="button"
-                      className={`svc-entry${isActive ? ' is-active' : ''}`}
-                      onMouseEnter={() => setActiveServiceId(svc.id)}
-                      onFocus={() => setActiveServiceId(svc.id)}
-                      onClick={() => setActiveServiceId(svc.id)}
-                    >
-                      <div className="svc-entry-row">
-                        <h3 className="svc-entry-title">{svc.title}</h3>
-                        <span className="svc-entry-price">{svc.price}</span>
+            <div className="oak-stack">
+              {SERVICES.map((svc, idx) => (
+                <article
+                  key={svc.id}
+                  className={`oak-card oak-card-${idx + 1}`}
+                  style={{ '--oak-idx': idx }}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                >
+                  <div className="oak-card-inner">
+                    <div className="oak-card-body">
+                      <div className="oak-card-top">
+                        <h3 className="oak-card-title">{svc.title}</h3>
+                        <span className="oak-card-price">{svc.price}</span>
                       </div>
-                      <span className="svc-entry-sub">{svc.subtitle}</span>
-                    </button>
-                  );
-                })}
-              </div>
 
-              {/* Right Visual Stage (No box borders, no badges over image) */}
-              <div
-                className="svc-showcase"
-                style={{ '--svc-aura': activeService.aura }}
-              >
-                <div className="svc-photo-frame">
-                  {SERVICES.map((svc) => (
-                    <img
-                      key={svc.id}
-                      src={svc.image}
-                      alt={svc.title}
-                      className={svc.id === activeService.id ? 'is-visible' : ''}
-                      loading="eager"
-                    />
-                  ))}
-                </div>
+                      <div className="oak-card-bottom">
+                        <p className="oak-card-desc">{svc.description}</p>
+                        <div className="oak-card-meta-col">
+                          <span className="oak-card-sub">{svc.subtitle}</span>
+                          <span className="oak-card-note">{svc.note}</span>
+                          <button type="button" className="oak-card-cta" onClick={openBooking}>
+                            <span>Book a Call</span>
+                            <span aria-hidden="true">→</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
 
-                <div className="svc-showcase-copy">
-                  <div className="svc-showcase-head">
-                    <h3 className="svc-showcase-title">{activeService.title}</h3>
-                    <span className="svc-showcase-price">{activeService.price}</span>
+                    <div className="oak-card-media">
+                      <img src={svc.image} alt={svc.title} loading="lazy" />
+                    </div>
                   </div>
-                  <p className="svc-showcase-desc">{activeService.description}</p>
-                  <div className="svc-showcase-foot">
-                    <span className="svc-showcase-note">{activeService.note}</span>
-                    <button type="button" className="svc-book-link" onClick={openBooking}>
-                      <span>Book a Call</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
           </section>
 
