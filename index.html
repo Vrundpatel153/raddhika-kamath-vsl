@@ -1,21 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="fig">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Neuro Aura Coaching – Woman Entrepreneur</title>
-  <script>
-    (function () {
-      try {
-        var q = new URLSearchParams(location.search).get('theme');
-        var t = (q === 'fig' || q === 'golden') ? q : (localStorage.getItem('raddhika_theme_v2') || 'fig');
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (_) {
-        document.documentElement.setAttribute('data-theme', 'fig');
-      }
-    })();
-  </script>
+  <style>
+    /* Critical paint rules so slow/propagating stylesheets never flash white or blow up inline SVGs */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF7F5;
+      color: #2B1622;
+    }
+
+    .arrival-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FAF7F5;
+    }
+
+    .arrival-lotus {
+      width: 210px;
+      height: auto;
+      max-width: 58vw;
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

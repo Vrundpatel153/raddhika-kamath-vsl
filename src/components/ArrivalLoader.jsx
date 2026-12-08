@@ -15,14 +15,13 @@ export default function ArrivalLoader({ onFinish }) {
       finished = true;
       setFading(true);
       onFinish?.();
-      setTimeout(() => setRemoved(true), 480);
+      setTimeout(() => setRemoved(true), 420);
     };
 
-    // Allow full 60fps logo choreography (~1.3s + subtle settle breath) to complete smoothly
     const minTimer = setTimeout(() => {
       minDone = true;
       if (pageReady) complete();
-    }, 1650);
+    }, 1150);
 
     const onLoad = () => {
       pageReady = true;
@@ -30,7 +29,7 @@ export default function ArrivalLoader({ onFinish }) {
     };
 
     window.addEventListener('load', onLoad);
-    const maxTimer = setTimeout(complete, 2200);
+    const maxTimer = setTimeout(complete, 1800);
 
     return () => {
       clearTimeout(minTimer);

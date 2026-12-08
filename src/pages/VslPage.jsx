@@ -206,6 +206,11 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
           {/* ── VSL VIDEO PLAYER ── */}
           <section className="video-section" id="vsl-player">
+            <div className="vsl-kicker">
+              <span className="vsl-kicker-dot" />
+              <span>PRIVATE TRAINING · 35 MIN</span>
+            </div>
+
             <div className="video-frame" onClick={() => setPlaying((p) => !p)}>
               <svg
                 className="video-thumb-svg"
@@ -278,12 +283,21 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 />
               </svg>
 
+              {/* Editorial Video Cover Overlay */}
+              <div className={`video-cover-ui${playing ? ' is-playing' : ''}`}>
+                <div className="video-badge">Raddhika Kamath · Session Breakdown</div>
+              </div>
+
               {/* Play Button */}
               <div className="video-play-overlay" style={{ opacity: playing ? 0 : 1 }}>
                 <div className="play-circle">
                   <svg viewBox="0 0 24 24">
                     <polygon points="6,4 20,12 6,20" />
                   </svg>
+                </div>
+                <div className="video-play-caption">
+                  <h3>Healing Emotional Wounds &amp; Relationship Patterns</h3>
+                  <span>Tap to watch · 34:59</span>
                 </div>
               </div>
 
@@ -353,6 +367,9 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 </div>
               </div>
             </div>
+            <p className="video-footnote">
+              Watch before booking · Covers attachment patterns, subconscious blocks &amp; 1:1 sessions
+            </p>
           </section>
 
           {/* ── MID BOOK A CALL CTA ── */}
@@ -386,6 +403,24 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 <polyline points="16 2 22 7 16 12" />
               </svg>
             </button>
+          </div>
+
+          {/* ── PRACTICE FOCUS PILLARS ── */}
+          <div className="pillars-strip" aria-label="Modalities">
+            <div className="pillar-item">
+              <span className="pillar-title">Integrative Counselling</span>
+              <span className="pillar-sub">CBT · NLP · EFT</span>
+            </div>
+            <span className="pillar-sep" aria-hidden="true" />
+            <div className="pillar-item">
+              <span className="pillar-title">Clinical Hypnotherapy</span>
+              <span className="pillar-sub">Subconscious Reprogramming</span>
+            </div>
+            <span className="pillar-sep" aria-hidden="true" />
+            <div className="pillar-item">
+              <span className="pillar-title">Tarot &amp; Sound Healing</span>
+              <span className="pillar-sub">Energy &amp; Vibrational Balance</span>
+            </div>
           </div>
 
           {/* ── SERVICES (Editorial Menu from Linktree) ── */}

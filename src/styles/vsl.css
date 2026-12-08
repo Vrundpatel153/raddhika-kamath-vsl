@@ -44,7 +44,7 @@
   width: 100%;
   height: 84px;
   margin: 0 auto;
-  padding: 0 74px 0 40px;
+  padding: 0 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -420,8 +420,29 @@
   position: relative;
   z-index: 6;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   margin-top: 0;
+}
+
+.vsl-page .vsl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.vsl-page .vsl-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cta);
 }
 
 .vsl-page .video-frame {
@@ -430,12 +451,51 @@
   max-width: calc(100% - 48px);
   height: auto;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  border: 2.5px solid #fcfaf9;
-  box-shadow: 0 18px 46px rgba(72, 22, 42, 0.16);
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 22px 52px rgba(43, 22, 34, 0.16), 0 4px 14px rgba(156, 122, 60, 0.12);
   overflow: hidden;
-  background: #2d1828;
+  background: #2b1622;
   cursor: pointer;
+}
+
+.vsl-page .video-cover-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 18px 20px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.vsl-page .video-cover-ui.is-playing {
+  opacity: 0;
+}
+
+.vsl-page .video-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(43, 22, 34, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 247, 245, 0.22);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(250, 247, 245, 0.94);
+}
+
+.vsl-page .video-footnote {
+  margin-top: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
 }
 
 .vsl-page .video-thumb-svg {
@@ -452,14 +512,39 @@
 
 .vsl-page .video-play-overlay {
   position: absolute;
-  top: 44%;
+  top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
+  width: 84%;
+  text-align: center;
+  pointer-events: none;
   transition: transform 0.2s ease, opacity 0.22s ease;
+}
+
+.vsl-page .video-play-caption h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fffaf7;
+  text-shadow: 0 2px 14px rgba(24, 10, 18, 0.55);
+  margin-bottom: 4px;
+}
+
+.vsl-page .video-play-caption span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 240, 225, 0.86);
+  text-shadow: 0 1px 8px rgba(24, 10, 18, 0.5);
 }
 
 .vsl-page .video-frame:hover .video-play-overlay {
@@ -696,6 +781,50 @@
 
 .vsl-page .book-cta:hover .arrow-icon {
   transform: translateX(5px);
+}
+
+/* ── PRACTICE FOCUS PILLARS ── */
+.vsl-page .pillars-strip {
+  margin: 34px 38px 0;
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vsl-page .pillar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.vsl-page .pillar-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.vsl-page .pillar-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.vsl-page .pillar-sep {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  flex-shrink: 0;
 }
 
 /* ── SERVICES SECTION (Editorial Offerings List) ── */
@@ -1455,7 +1584,7 @@ html.booking-open body {
   }
 
   .vsl-page .nav-inner {
-    padding: 0 54px 0 18px;
+    padding: 0 18px;
     height: 74px;
   }
 
@@ -1516,6 +1645,18 @@ html.booking-open body {
     padding: 32px 18px 0;
   }
 
+  .vsl-page .pillars-strip {
+    margin: 28px 18px 0;
+    padding: 14px 10px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .vsl-page .pillar-sep {
+    width: 48px;
+    height: 1px;
+  }
+
   .vsl-page .svc-row-main {
     flex-direction: column;
     align-items: stretch;
@@ -1548,11 +1689,11 @@ html.booking-open body {
 
   .vsl-page .nav-inner {
     height: 58px;
-    padding: 0 44px 0 12px;
+    padding: 0 14px;
   }
 
   .vsl-page .navbar.scrolled {
-    padding: 8px 44px 0 10px;
+    padding: 8px 10px 0;
   }
 
   .vsl-page .navbar.scrolled .nav-inner {
@@ -1655,6 +1796,41 @@ html.booking-open body {
 
   .vsl-page .video-section {
     padding: 0 14px;
+  }
+
+  .vsl-page .video-frame {
+    max-width: 100%;
+  }
+
+  .vsl-page .video-cover-ui {
+    padding: 10px 12px;
+  }
+
+  .vsl-page .video-badge {
+    font-size: 9.5px;
+    padding: 4px 9px;
+  }
+
+  .vsl-page .video-play-overlay {
+    top: 44%;
+    gap: 8px;
+  }
+
+  .vsl-page .video-play-caption h3 {
+    font-size: 16px;
+  }
+
+  .vsl-page .video-play-caption span {
+    font-size: 9.5px;
+  }
+
+  .vsl-page .video-footnote {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+
+  .vsl-page .pillars-strip {
+    margin: 24px 14px 0;
   }
 
   .vsl-page .play-circle {

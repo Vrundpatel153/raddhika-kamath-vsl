@@ -49,32 +49,32 @@ export default function LotusMark({
 
   if (etch) {
     return (
-      <svg className={cls} viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d={CENTER_CROWN} style={{ fill: 'var(--brass)' }} opacity="0.65" />
-        <path d={OUTER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={OUTER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.72" />
-        <path d={OUTER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={OUTER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.72" />
-        <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={INNER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.82" />
-        <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
-        <path d={INNER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass)' }} opacity="0.82" />
-        <path d={CRESCENT_SWOOSH} style={{ fill: 'var(--brass)' }} opacity="0.7" />
+      <svg className={cls} width="58" height="34" viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d={CENTER_CROWN} style={{ fill: 'var(--brass, #9C7A3C)' }} opacity="0.65" />
+        <path d={OUTER_L_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
+        <path d={OUTER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass, #9C7A3C)' }} opacity="0.72" />
+        <path d={OUTER_R_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
+        <path d={OUTER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass, #9C7A3C)' }} opacity="0.72" />
+        <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
+        <path d={INNER_L_RING} fillRule="evenodd" style={{ fill: 'var(--brass, #9C7A3C)' }} opacity="0.82" />
+        <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
+        <path d={INNER_R_RING} fillRule="evenodd" style={{ fill: 'var(--brass, #9C7A3C)' }} opacity="0.82" />
+        <path d={CRESCENT_SWOOSH} style={{ fill: 'var(--brass, #9C7A3C)' }} opacity="0.7" />
       </svg>
     );
   }
 
   return (
-    <svg className={cls} viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg className={cls} width="58" height="34" viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id={brassGradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#DEB76B" />
-          <stop offset="50%" style={{ stopColor: 'var(--brass)' }} />
+          <stop offset="50%" style={{ stopColor: 'var(--brass, #9C7A3C)' }} />
           <stop offset="100%" stopColor="#946E2B" />
         </linearGradient>
         <linearGradient id={petalGradId} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" style={{ stopColor: 'var(--accent)' }} />
-          <stop offset="100%" style={{ stopColor: 'var(--text)' }} stopOpacity="0.94" />
+          <stop offset="0%" style={{ stopColor: 'var(--accent, #7A3E54)' }} />
+          <stop offset="100%" style={{ stopColor: 'var(--text, #2B1622)' }} stopOpacity="0.94" />
         </linearGradient>
       </defs>
 
@@ -87,21 +87,21 @@ export default function LotusMark({
 
       {/* Outer wing petals tucked smoothly under inner petals */}
       <g className={animated ? 'petal lp-outer-l' : undefined}>
-        <path d={OUTER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={OUTER_L_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
         <path d={OUTER_L_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
       </g>
       <g className={animated ? 'petal lp-outer-r' : undefined}>
-        <path d={OUTER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={OUTER_R_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
         <path d={OUTER_R_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
       </g>
 
       {/* Front inner wine-plum petals masking crown legs cleanly */}
       <g className={animated ? 'petal lp-inner-l' : undefined}>
-        <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={INNER_L_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
         <path d={INNER_L_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
       </g>
       <g className={animated ? 'petal lp-inner-r' : undefined}>
-        <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas)' }} />
+        <path d={INNER_R_OUTER} style={{ fill: 'var(--canvas, #FAF7F5)' }} />
         <path d={INNER_R_RING} fillRule="evenodd" fill={`url(#${petalGradId})`} />
       </g>
 
@@ -109,7 +109,7 @@ export default function LotusMark({
       <path
         className={animated ? 'petal lp-swoosh' : undefined}
         d={CRESCENT_SWOOSH}
-        style={{ fill: 'var(--cta)' }}
+        style={{ fill: 'var(--cta, #C84B31)' }}
       />
     </svg>
   );
