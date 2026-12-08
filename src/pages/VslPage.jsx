@@ -387,10 +387,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 Personalized support to help you heal emotional wounds, release limiting beliefs, and create deeper,
                 happier relationships.
               </p>
-              <button type="button" className="hero-work-btn" onClick={openBooking}>
-                <span>Work With Me</span>
-                <ThinArrow />
-              </button>
             </div>
           </section>
 
