@@ -137,19 +137,19 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         }
       );
 
-      // 4. Sticky stacking deck scale depth when next card rises
+      // 4. Sticky stacking deck scale depth only as next card rises to overlap
       const cards = gsap.utils.toArray('.oak-card');
       cards.forEach((card, idx) => {
         const next = cards[idx + 1];
         if (!next) return;
         gsap.to(card, {
-          scale: 0.964,
-          filter: 'brightness(0.93)',
+          scale: 0.972,
+          filter: 'brightness(0.97)',
           ease: 'none',
           scrollTrigger: {
             trigger: next,
-            start: 'top 86%',
-            end: 'top 22%',
+            start: 'top 44%',
+            end: 'top 14%',
             scrub: true,
           },
         });
