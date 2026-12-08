@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import LotusMark from '../components/LotusMark';
 import BookingModal from '../components/BookingModal';
 import { CLIENT_STORIES, SERVICES } from '../data/offerings';
 import '../styles/vsl.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const MANIFESTO_WORDS =
   'Real inner work goes beyond surface advice—shifting deep subconscious patterns so you can build calmer, happier relationships.'.split(
@@ -51,6 +55,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [navLotusBloom, setNavLotusBloom] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
 
+  const pageRef = useRef(null);
   const marqueeRef = useRef(null);
   const trackRef = useRef(null);
   const pausedRef = useRef(false);
@@ -59,13 +64,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const scrollPosRef = useRef(0);
 
   const manifestoRef = useRef(null);
-  const wordRefs = useRef([]);
-  const cardRefs = useRef([]);
-  const revealGroupRefs = useRef([]);
-
-  const registerRevealGroup = (idx) => (el) => {
-    revealGroupRefs.current[idx] = el;
-  };
 
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -75,74 +73,108 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
   }, []);
 
-  // OakSun-inspired scroll-scrubbed word opacity reveal + sticky stacking card depth
+  // GSAP + ScrollTrigger synced with Lenis smooth scrolling
   useEffect(() => {
-    let rafId = 0;
+    const ctx = gsap.context(() => {
+      // 1. Word-by-word scroll scrub on approach manifesto
+      if (manifestoRef.current) {
+        const mWords = manifestoRef.current.querySelectorAll('.manifesto-word');
+        gsap.fromTo(
+          mWords,
+          { opacity: 0.16, y: 6 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.05,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: manifestoRef.current,
+              start: 'top 86%',
+              end: 'bottom 42%',
+              scrub: 0.55,
+            },
+          }
+        );
+      }
 
-    const updateScrollFx = () => {
-      rafId = 0;
-      const vh = window.innerHeight || 800;
-
-      // 1. Word-by-word text opacity scrub (manifesto + all headings)
-      const scrubWords = (container, wordEls, startRatio = 0.88, endRatio = 0.28, base = 0.16) => {
-        if (!container || !wordEls.length) return;
-        const rect = container.getBoundingClientRect();
-        const start = vh * startRatio;
-        const end = vh * endRatio;
-        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-        const total = wordEls.length;
-        for (let i = 0; i < total; i += 1) {
-          const wEl = wordEls[i];
-          if (!wEl) continue;
-          const wordStart = (i / total) * 0.78;
-          const wordEnd = wordStart + 0.22;
-          const local = Math.min(1, Math.max(0, (progress - wordStart) / (wordEnd - wordStart)));
-          wEl.style.opacity = (base + local * (1 - base)).toFixed(3);
-          wEl.style.transform = `translateY(${((1 - local) * 7).toFixed(2)}px)`;
-        }
-      };
-
-      scrubWords(manifestoRef.current, wordRefs.current, 0.88, 0.28, 0.16);
-
-      revealGroupRefs.current.forEach((groupEl) => {
-        if (!groupEl) return;
-        const spans = groupEl.querySelectorAll('.reveal-word');
-        scrubWords(groupEl, spans, 0.92, 0.48, 0.18);
+      // 2. Word-by-word scroll reveal on all section & card headings
+      gsap.utils.toArray('.scroll-reveal-heading').forEach((heading) => {
+        const words = heading.querySelectorAll('.reveal-word');
+        if (!words.length) return;
+        gsap.fromTo(
+          words,
+          { opacity: 0.18, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 92%',
+              end: 'top 56%',
+              scrub: 0.45,
+            },
+          }
+        );
       });
 
-      // 2. Sticky stacking cards subtle depth shrink when next card rises over
-      const cards = cardRefs.current;
-      for (let i = 0; i < cards.length - 1; i += 1) {
-        const cur = cards[i];
-        const next = cards[i + 1];
-        if (!cur || !next) continue;
-        const curRect = cur.getBoundingClientRect();
-        const nextRect = next.getBoundingClientRect();
-        const overlapSpan = Math.max(1, curRect.height * 0.85);
-        const covered = Math.min(1, Math.max(0, (curRect.bottom - nextRect.top) / overlapSpan));
-        const scale = 1 - covered * 0.036;
-        const dim = 1 - covered * 0.08;
-        cur.style.transform = `scale(${scale.toFixed(4)})`;
-        cur.style.filter = `brightness(${dim.toFixed(3)})`;
-      }
-      if (cards[cards.length - 1]) {
-        cards[cards.length - 1].style.transform = 'scale(1)';
-        cards[cards.length - 1].style.filter = 'brightness(1)';
-      }
-    };
+      // 3. Video frame smooth scale entrance on scroll
+      gsap.fromTo(
+        '.video-frame',
+        { y: 20, scale: 0.975, opacity: 0.92 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.video-section',
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
 
-    const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateScrollFx);
-    };
+      // 4. Sticky stacking deck scale depth when next card rises
+      const cards = gsap.utils.toArray('.oak-card');
+      cards.forEach((card, idx) => {
+        const next = cards[idx + 1];
+        if (!next) return;
+        gsap.to(card, {
+          scale: 0.964,
+          filter: 'brightness(0.93)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: next,
+            start: 'top 86%',
+            end: 'top 22%',
+            scrub: true,
+          },
+        });
+      });
 
-    updateScrollFx();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
+      // 5. Hairline eyebrow draw triggers
+      gsap.utils.toArray('.t-eyebrow-line').forEach((line) => {
+        gsap.fromTo(
+          line,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.75,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: line,
+              start: 'top 92%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
   }, []);
 
   // Gentle auto-scroll marquee with seamless wrap + manual touch/drag pause
@@ -273,7 +305,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
   return (
     <>
-      <main className="page-canvas vsl-page">
+      <main className="page-canvas vsl-page" ref={pageRef}>
         {/* ── NAVBAR ── */}
         <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
           <div className="nav-inner">
@@ -569,14 +601,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             <p className="manifesto-text">
               {MANIFESTO_WORDS.map((word, idx) => (
                 <span key={`${word}-${idx}`} className="manifesto-word-wrap">
-                  <span
-                    className="manifesto-word"
-                    ref={(el) => {
-                      wordRefs.current[idx] = el;
-                    }}
-                  >
-                    {word}
-                  </span>{' '}
+                  <span className="manifesto-word">{word}</span>{' '}
                 </span>
               ))}
             </p>
@@ -589,7 +614,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <span>OFFERINGS</span>
               <div className="t-eyebrow-line" />
             </div>
-            <h2 className="t-heading scroll-reveal-heading" ref={registerRevealGroup(0)}>
+            <h2 className="t-heading scroll-reveal-heading">
               {renderRevealWords('Ways We Work Together')}
             </h2>
 
@@ -599,14 +624,11 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                   key={svc.id}
                   className={`oak-card oak-card-${idx + 1}`}
                   style={{ '--oak-idx': idx }}
-                  ref={(el) => {
-                    cardRefs.current[idx] = el;
-                  }}
                 >
                   <div className="oak-card-inner">
                     <div className="oak-card-body">
                       <div className="oak-card-top">
-                        <h3 className="oak-card-title scroll-reveal-heading" ref={registerRevealGroup(idx + 1)}>
+                        <h3 className="oak-card-title scroll-reveal-heading">
                           {renderRevealWords(svc.title)}
                         </h3>
                         <span className="oak-card-price">{svc.price}</span>
@@ -638,7 +660,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               <div className="t-eyebrow-line" />
             </div>
 
-            <h2 className="t-heading scroll-reveal-heading" ref={registerRevealGroup(10)}>
+            <h2 className="t-heading scroll-reveal-heading">
               {renderRevealWords('Client Stories')}
             </h2>
 

@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import 'lenis/dist/lenis.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll() {
   const lenisRef = useRef(null);
@@ -9,21 +13,23 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.35,
     });
     lenisRef.current = lenis;
     window.__lenis = lenis;
 
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+    // Sync Lenis directly with GSAP ScrollTrigger & unified ticker
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     // Pause Lenis cleanly while booking modal lock is active so modal scroll is isolated
     const mo = new MutationObserver(() => {
@@ -35,7 +41,7 @@ export default function SmoothScroll() {
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-    // Smooth anchor links (#hero, #testimonials, #vsl-player)
+    // Smooth anchor links (#hero, #services, #testimonials, #vsl-player)
     const onAnchorClick = (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
@@ -50,7 +56,7 @@ export default function SmoothScroll() {
     document.addEventListener('click', onAnchorClick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       mo.disconnect();
       document.removeEventListener('click', onAnchorClick);
       lenis.destroy();
@@ -59,12 +65,15 @@ export default function SmoothScroll() {
     };
   }, []);
 
-  // Recompute bounds and reset cleanly on route transition
+  // Recompute bounds and refresh ScrollTrigger cleanly on route transition
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
     lenis.scrollTo(0, { immediate: true });
-    const t = setTimeout(() => lenis.resize(), 100);
+    const t = setTimeout(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    }, 140);
     return () => clearTimeout(t);
   }, [pathname]);
 

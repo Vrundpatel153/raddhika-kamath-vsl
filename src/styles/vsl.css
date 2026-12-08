@@ -278,15 +278,15 @@
 .vsl-page .hero {
   position: relative;
   z-index: 3;
-  min-height: 324px;
+  min-height: 292px;
 }
 
 .vsl-page .hero-portrait {
   position: absolute;
   top: 0;
   right: 0;
-  width: 438px;
-  height: 424px;
+  width: 420px;
+  height: 356px;
   z-index: 2;
   pointer-events: none;
 }
@@ -297,14 +297,16 @@
   object-fit: cover;
   object-position: top right;
   display: block;
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 14%);
-  mask-image: linear-gradient(to left, transparent 0%, black 14%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 14%), linear-gradient(to top, transparent 0%, black 12%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, transparent 0%, black 14%), linear-gradient(to top, transparent 0%, black 12%);
+  mask-composite: intersect;
 }
 
 .vsl-page .hero-copy {
   position: relative;
   z-index: 4;
-  padding: 34px 0 28px 65px;
+  padding: 28px 0 18px 65px;
   max-width: 560px;
 }
 
@@ -341,19 +343,17 @@
 .vsl-page .reveal-word {
   display: inline-block;
   opacity: 0.18;
-  transform: translateY(7px);
-  transition: opacity 0.14s linear, transform 0.16s ease-out;
   will-change: opacity, transform;
 }
 
 .vsl-page .thin-arrow-svg {
   flex-shrink: 0;
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .vsl-page .hero-work-btn:hover .thin-arrow-svg,
 .vsl-page .oak-card-cta:hover .thin-arrow-svg {
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 .vsl-page .hero-title em {
@@ -460,7 +460,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 0;
+  margin-top: -10px;
 }
 
 .vsl-page .vsl-kicker {
@@ -725,6 +725,11 @@
   background: rgba(255, 255, 255, 0.35);
   border-radius: 2px;
   cursor: pointer;
+  transition: height 0.18s ease;
+}
+
+.vsl-page .vc-track:hover {
+  height: 4.5px;
 }
 
 .vsl-page .vc-fill {
@@ -742,6 +747,11 @@
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s ease;
+}
+
+.vsl-page .vc-track:hover .vc-knob {
+  transform: translate(-50%, -50%) scale(1.25);
 }
 
 .vsl-page .vc-right {
@@ -767,7 +777,7 @@
   z-index: 6;
   display: flex;
   justify-content: center;
-  margin-top: 37px;
+  margin-top: 24px;
 }
 
 .vsl-page .book-cta {
@@ -825,7 +835,7 @@
 .vsl-page .manifesto-section {
   position: relative;
   z-index: 5;
-  padding: 46px 56px 10px;
+  padding: 34px 56px 6px;
   max-width: 860px;
   margin: 0 auto;
   text-align: center;
@@ -833,7 +843,7 @@
 
 .vsl-page .manifesto-text {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(26px, 3.2vw, 35px);
+  font-size: clamp(25px, 3.1vw, 34px);
   font-weight: 500;
   line-height: 1.32;
   letter-spacing: -0.01em;
@@ -843,22 +853,21 @@
 .vsl-page .manifesto-word {
   display: inline-block;
   opacity: 0.16;
-  transition: opacity 0.12s linear;
-  will-change: opacity;
+  will-change: opacity, transform;
 }
 
 /* ── SERVICES SECTION (OakSun Sticky Stacking Cards) ── */
 .vsl-page .services-section {
   position: relative;
   z-index: 5;
-  padding: 48px 38px 0;
+  padding: 36px 38px 0;
 }
 
 .vsl-page .oak-stack {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 16px;
+  gap: 18px;
+  padding-bottom: 10px;
 }
 
 .vsl-page .oak-card {
@@ -871,7 +880,12 @@
   box-shadow: 0 -8px 28px rgba(43, 22, 34, 0.06), 0 18px 42px rgba(43, 22, 34, 0.09);
   transform-origin: center top;
   will-change: transform, filter;
-  transition: box-shadow 0.25s ease;
+  transition: box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.vsl-page .oak-card:hover {
+  border-color: rgba(156, 122, 60, 0.48);
+  box-shadow: 0 -8px 28px rgba(43, 22, 34, 0.08), 0 22px 48px rgba(43, 22, 34, 0.13);
 }
 
 .vsl-page .oak-card-1 {
@@ -948,8 +962,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 36px;
-  padding: 0 18px;
+  height: 38px;
+  padding: 0 20px;
   border-radius: 999px;
   border: 1px solid rgba(122, 62, 84, 0.34);
   background: rgba(250, 247, 245, 0.72);
@@ -959,14 +973,24 @@
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease,
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .vsl-page .oak-card-cta:hover {
   background: var(--cta);
   border-color: var(--cta);
   color: #ffffff;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(200, 75, 49, 0.26);
+}
+
+.vsl-page .oak-card-cta:active {
+  transform: translateY(1px) scale(0.96);
 }
 
 .vsl-page .oak-card-media {
@@ -991,7 +1015,7 @@
 .vsl-page .testimonials {
   position: relative;
   z-index: 5;
-  padding: 48px 38px 0;
+  padding: 36px 38px 0;
 }
 
 .vsl-page .t-eyebrow {
@@ -1005,6 +1029,7 @@
   width: 72px;
   height: 1px;
   background: var(--border);
+  transform-origin: center;
 }
 
 .vsl-page .t-eyebrow span {
@@ -1590,6 +1615,7 @@ html.booking-open body {
 
   .vsl-page .video-section {
     padding: 0 18px;
+    margin-top: 0;
   }
 
   .vsl-page .video-frame {
