@@ -581,18 +581,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
               <span>Book a Call</span>
-              <svg
-                className="arrow-icon"
-                viewBox="0 0 24 14"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="1" y1="7" x2="21" y2="7" />
-                <polyline points="16 2 22 7 16 12" />
-              </svg>
+              <ThinArrow />
             </button>
           </div>
 
@@ -726,18 +715,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
               <span>Book a Call</span>
-              <svg
-                className="arrow-icon"
-                viewBox="0 0 24 14"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="1" y1="7" x2="21" y2="7" />
-                <polyline points="16 2 22 7 16 12" />
-              </svg>
+              <ThinArrow />
             </button>
           </div>
 
