@@ -2,6 +2,10 @@ export const SERVICES = [
   {
     id: 'counselling',
     num: '01',
+    shortTitle: 'Counselling',
+    tag: 'CBT · NLP · EFT',
+    accent: '#7A3E54',
+    image: '/assets/services/counselling.webp',
     title: 'Integrative Counselling',
     summary:
       'Tailored 1:1 session blending CBT, NLP & EFT to release emotional blockages and relationship patterns.',
@@ -9,27 +13,35 @@ export const SERVICES = [
     meta: '60 Min · By Appointment',
     details: [
       'Adapts CBT, Neuro-Linguistic Programming & EFT to your individual needs.',
-      'Supports relief from anxiety, overthinking, grief, fear, attachment & relationship stress.',
+      'Relief from anxiety, overthinking, grief, fear & relationship stress.',
       'Prior appointment compulsory.',
     ],
   },
   {
     id: 'hypnotherapy',
     num: '02',
+    shortTitle: 'Hypnotherapy',
+    tag: 'SUBCONSCIOUS',
+    accent: '#9C7A3C',
+    image: '/assets/services/hypnotherapy.webp',
     title: 'Clinical Hypnotherapy',
     summary:
       'Guided subconscious relaxation to rewire deep-rooted fears, self-sabotage & limiting beliefs.',
     price: '1:1 Session',
     meta: 'Subconscious Reprogramming',
     details: [
-      'Release deep-rooted fears, phobias, burnout & emotional trauma.',
-      'Rewire limiting beliefs around confidence, health, success & relationships.',
+      'Release deep-rooted fears, phobias, burnout & stored emotional trauma.',
+      'Rewire limiting beliefs around confidence, health, success & love.',
       'Book a discovery call to schedule your private session.',
     ],
   },
   {
     id: 'tarot',
     num: '03',
+    shortTitle: 'Tarot Reading',
+    tag: 'ENERGY CHECK',
+    accent: '#C84B31',
+    image: '/assets/services/tarot.webp',
     title: 'Tarot Card Reading',
     summary:
       'In-depth intuitive energy reading for clarity on unresolved questions, relationships & direction.',
@@ -43,6 +55,10 @@ export const SERVICES = [
   {
     id: 'sound-healing',
     num: '04',
+    shortTitle: 'Sound Healing',
+    tag: 'SOUND BATH',
+    accent: '#5A283A',
+    image: '/assets/services/sound-healing.webp',
     title: 'Sound Healing',
     summary:
       'Vibrational sound bath to clear stored stress, emotional turbulence & restore nervous system calm.',
@@ -50,7 +66,7 @@ export const SERVICES = [
     meta: '1:1 · Couple & Group Available',
     details: [
       'Clears stored stress, emotional blockages & ancestral patterns.',
-      'Supports calmer relationships, clarity, creativity & mind-body balance.',
+      'Supports calmer relationships, clarity, creativity & nervous system balance.',
       '₹2,100 per session — couple or group sessions available on request.',
     ],
   },
@@ -74,7 +90,7 @@ export const CLIENT_STORIES = [
   {
     id: 's3',
     quote:
-      'Thank you so much for the wonderful reading session. I could feel myself relieved of all the anxiety when I called you, and I deeply appreciate how patiently and lovingly you guided me.',
+      'Thank you so much for the wonderful reading session. I could feel myself being relieved of all the anxiety when I called you, and I deeply appreciate how patiently and lovingly you guided me.',
     author: 'Anonymous Client',
     service: 'Reading Session',
   },

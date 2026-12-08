@@ -16,7 +16,9 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [activeNav, setActiveNav] = useState('#vsl-player');
   const [navLotusBloom, setNavLotusBloom] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [expandedService, setExpandedService] = useState(null);
+  const [activeServiceId, setActiveServiceId] = useState(SERVICES[0].id);
+
+  const activeService = SERVICES.find((s) => s.id === activeServiceId) || SERVICES[0];
 
   const marqueeRef = useRef(null);
   const trackRef = useRef(null);
@@ -492,7 +494,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
           </div>
 
-          {/* ── SERVICES (Editorial Menu from Linktree) ── */}
+          {/* ── SERVICES (Interactive Hover Stage + Mobile Tab Showcase) ── */}
           <section className="services-section" id="services">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
@@ -501,50 +503,93 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </div>
             <h2 className="t-heading">Ways We Work Together</h2>
 
-            <div className="svc-list">
+            {/* Mobile 2x2 Selector Tabs */}
+            <div className="svc-mobile-tabs" role="tablist" aria-label="Select service">
               {SERVICES.map((svc) => {
-                const isExpanded = expandedService === svc.id;
+                const isActive = svc.id === activeServiceId;
                 return (
-                  <article key={svc.id} className={`svc-row${isExpanded ? ' is-open' : ''}`}>
-                    <div className="svc-row-main">
-                      <div className="svc-row-left">
-                        <span className="svc-num">{svc.num}</span>
-                        <div className="svc-copy">
-                          <h3 className="svc-title">{svc.title}</h3>
-                          <p className="svc-summary">{svc.summary}</p>
-                        </div>
-                      </div>
-
-                      <div className="svc-row-right">
-                        <div className="svc-pricing">
-                          <span className="svc-price">{svc.price}</span>
-                          <span className="svc-meta">{svc.meta}</span>
-                        </div>
-                        <div className="svc-actions">
-                          <button
-                            type="button"
-                            className="svc-toggle"
-                            onClick={() => setExpandedService(isExpanded ? null : svc.id)}
-                          >
-                            {isExpanded ? 'Less −' : 'Details +'}
-                          </button>
-                          <button type="button" className="svc-book" onClick={openBooking}>
-                            Book →
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {isExpanded && (
-                      <ul className="svc-details">
-                        {svc.details.map((line) => (
-                          <li key={line}>{line}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </article>
+                  <button
+                    key={svc.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`svc-tab-btn${isActive ? ' is-active' : ''}`}
+                    style={{ '--svc-accent': svc.accent }}
+                    onClick={() => setActiveServiceId(svc.id)}
+                  >
+                    <span className="svc-tab-num">{svc.num}</span>
+                    <span className="svc-tab-name">{svc.shortTitle}</span>
+                  </button>
                 );
               })}
+            </div>
+
+            <div className="svc-stage">
+              {/* Desktop Left Column: Hover/Click Selector List */}
+              <div className="svc-nav-list">
+                {SERVICES.map((svc) => {
+                  const isActive = svc.id === activeServiceId;
+                  return (
+                    <button
+                      key={svc.id}
+                      type="button"
+                      className={`svc-item${isActive ? ' is-active' : ''}`}
+                      style={{ '--svc-accent': svc.accent }}
+                      onMouseEnter={() => setActiveServiceId(svc.id)}
+                      onFocus={() => setActiveServiceId(svc.id)}
+                      onClick={() => setActiveServiceId(svc.id)}
+                    >
+                      <div className="svc-item-head">
+                        <span className="svc-item-num">{svc.num}</span>
+                        <span className="svc-item-tag">{svc.tag}</span>
+                        <span className="svc-item-price">{svc.price}</span>
+                      </div>
+                      <h3 className="svc-item-title">{svc.title}</h3>
+                      <p className="svc-item-summary">{svc.summary}</p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Right Column (Desktop) / Unified Card (Mobile): Framed Visual Showcase */}
+              <div className="svc-preview-card" style={{ '--svc-accent': activeService.accent }}>
+                <div className="svc-preview-media">
+                  {SERVICES.map((svc) => (
+                    <img
+                      key={svc.id}
+                      src={svc.image}
+                      alt={svc.title}
+                      className={svc.id === activeService.id ? 'is-visible' : ''}
+                      loading="eager"
+                    />
+                  ))}
+                  <div className="svc-preview-scrim" />
+                  <div className="svc-preview-badges">
+                    <span className="svc-preview-tag">{activeService.tag}</span>
+                    <span className="svc-preview-meta">{activeService.meta}</span>
+                  </div>
+                </div>
+
+                <div className="svc-preview-body">
+                  <div className="svc-preview-title-row">
+                    <h3 className="svc-preview-title">{activeService.title}</h3>
+                    <span className="svc-preview-price">{activeService.price}</span>
+                  </div>
+
+                  <p className="svc-preview-summary">{activeService.summary}</p>
+
+                  <ul className="svc-preview-details">
+                    {activeService.details.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+
+                  <button type="button" className="svc-preview-cta" onClick={openBooking}>
+                    <span>Book {activeService.shortTitle}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </section>
 
