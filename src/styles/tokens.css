@@ -115,14 +115,16 @@ html {
   min-height: 100%;
   width: 100%;
   overflow-x: clip;
-  scrollbar-width: auto;
-  scrollbar-color: var(--brass) var(--canvas-mid);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
   min-height: 100%;
   width: 100%;
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background: radial-gradient(circle at 38% 30%, var(--canvas) 0%, var(--canvas-mid) 58%, var(--canvas-bot) 100%);
   font-family: 'Plus Jakarta Sans', sans-serif;
   color: var(--text);
@@ -130,22 +132,8 @@ body {
   transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* Normal theme-colored scrollbar */
-::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--canvas-mid);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--brass);
-  border-radius: 999px;
-  border: 2px solid var(--canvas-mid);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--cta);
+/* Hide visible scrollbar while keeping smooth Lenis scrolling active */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
