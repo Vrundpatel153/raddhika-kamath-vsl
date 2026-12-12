@@ -537,95 +537,152 @@
   letter-spacing: 0.01em;
 }
 
-.vsl-page .video-thumb-svg {
+.vsl-page .vsl-yt-wrap {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  display: block;
+  pointer-events: none;
+  background: #1a0d14;
 }
 
-.vsl-page .video-lotus {
-  display: none;
+.vsl-page .vsl-yt-wrap iframe,
+.vsl-page .vsl-yt-host {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.vsl-page .vsl-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.28s ease;
+}
+
+.vsl-page .video-frame.is-started .vsl-poster {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vsl-page .vsl-click-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
 }
 
 .vsl-page .video-play-overlay {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  width: 84%;
-  text-align: center;
   pointer-events: none;
-  transition: transform 0.2s ease, opacity 0.22s ease;
+  transition: transform 0.22s ease, opacity 0.2s ease;
 }
 
-.vsl-page .video-play-caption h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(20px, 2.5vw, 27px);
-  font-weight: 600;
-  line-height: 1.15;
-  color: #fffaf7;
-  text-shadow: 0 2px 14px rgba(24, 10, 18, 0.55);
-  margin-bottom: 4px;
+.vsl-page .video-frame.is-playing .video-play-overlay {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.88);
 }
 
-.vsl-page .video-play-caption span {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 240, 225, 0.86);
-  text-shadow: 0 1px 8px rgba(24, 10, 18, 0.5);
-}
-
-.vsl-page .video-frame:hover .video-play-overlay {
+.vsl-page .video-frame:not(.is-playing):hover .video-play-overlay {
   transform: translate(-50%, -50%) scale(1.06);
 }
 
 .vsl-page .play-circle {
   position: relative;
-  width: 64px;
-  height: 64px;
+  width: clamp(46px, 7vw, 58px);
+  height: clamp(46px, 7vw, 58px);
   border-radius: 50%;
-  border: 2.5px solid rgba(255, 255, 255, 0.92);
-  background: rgba(65, 36, 52, 0.52);
-  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(250, 247, 245, 0.9);
+  background: rgba(43, 22, 34, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 8px 24px rgba(24, 10, 18, 0.34);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, border-color 0.22s ease;
 }
 
 .vsl-page .play-circle svg {
-  width: 24px;
-  height: 24px;
-  fill: #ffffff;
-  margin-left: 3px;
+  width: clamp(18px, 2.6vw, 22px);
+  height: clamp(18px, 2.6vw, 22px);
+  fill: #FAF7F5;
+}
+
+.vsl-page .video-frame:not(.is-playing) .play-circle svg polygon {
+  transform: translateX(1px);
 }
 
 .vsl-page .play-circle::after {
   content: '';
   position: absolute;
-  inset: -8px;
+  inset: -7px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(250, 247, 245, 0.42);
   animation: vslPulseRing 2.6s ease-out infinite;
   pointer-events: none;
 }
 
+.vsl-page .video-frame.is-started .play-circle::after {
+  animation: none;
+  opacity: 0;
+}
+
 .vsl-page .video-frame:hover .play-circle {
-  transform: scale(1.08);
-  background: rgba(156, 122, 60, 0.65);
-  border-color: #ffffff;
+  transform: scale(1.06);
+  background: rgba(200, 75, 49, 0.88);
+  border-color: #FAF7F5;
+}
+
+.vsl-page .vsl-mute-pill {
+  position: absolute;
+  right: clamp(10px, 2vw, 16px);
+  bottom: clamp(10px, 2vw, 16px);
+  z-index: 6;
+  width: clamp(32px, 4.5vw, 38px);
+  height: clamp(32px, 4.5vw, 38px);
+  border-radius: 50%;
+  border: 1px solid rgba(250, 247, 245, 0.35);
+  background: rgba(43, 22, 34, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FAF7F5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.vsl-page .vsl-mute-pill svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vsl-page .vsl-mute-pill:hover {
+  background: rgba(200, 75, 49, 0.9);
+  transform: scale(1.06);
+}
+
+.vsl-page .video-frame.is-playing .vsl-mute-pill {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @keyframes vslPulseRing {

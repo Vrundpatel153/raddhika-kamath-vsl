@@ -123,7 +123,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
 
         {/* RIGHT HERO PORTRAIT */}
         <div className="hero-portrait">
-          <img src="/assets/portrait-p1.png" alt="Raddhika Kamath" />
+          <img src="/assets/portrait-p1.webp" alt="Raddhika Kamath" />
         </div>
 
         {/* LEFT HERO COPY */}

@@ -43,11 +43,7 @@ function renderRevealWords(text) {
   ));
 }
 
-function formatDuration(sec) {
-  const m = Math.floor(sec / 60);
-  const r = sec % 60;
-  return `${m}:${r < 10 ? '0' : ''}${r}`;
-}
+const VSL_YT_ID = 'AqcGvqJ1D20';
 
 export default function VslPage({ arrivalDone, doorPhase }) {
   const [scrolled, setScrolled] = useState(false);
@@ -64,9 +60,15 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
   const manifestoRef = useRef(null);
 
+  const ytHostRef = useRef(null);
+  const ytPlayerRef = useRef(null);
+  const hasStartedRef = useRef(false);
+  const prebufferedRef = useRef(false);
+  const prebufferTimerRef = useRef(null);
+
+  const [hasStarted, setHasStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-  const [showNotice, setShowNotice] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
@@ -267,26 +269,177 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     return () => clearTimeout(timer);
   }, [arrivalDone, doorPhase]);
 
-  // Simulated VSL timer playback
+  // Pre-initialize YouTube player silently behind thumbnail to buffer first ~5s cleanly
   useEffect(() => {
-    if (!playing) return;
-    setShowNotice(true);
-    const noticeTimer = setTimeout(() => setShowNotice(false), 2800);
-    const interval = setInterval(() => {
-      setSeconds((prev) => Math.min(prev + 1, 2099));
-    }, 1000);
-    return () => {
-      clearTimeout(noticeTimer);
-      clearInterval(interval);
+    let cancelled = false;
+
+    const mountPlayer = () => {
+      if (cancelled || !ytHostRef.current || ytPlayerRef.current || !window.YT?.Player) return;
+
+      ytPlayerRef.current = new window.YT.Player(ytHostRef.current, {
+        videoId: VSL_YT_ID,
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady: (event) => {
+            if (cancelled) return;
+            const player = event.target;
+            ytPlayerRef.current = player;
+
+            if (hasStartedRef.current) {
+              player.unMute();
+              player.playVideo();
+              return;
+            }
+
+            // Silent muted pre-buffer behind poster for instant first-click playback
+            try {
+              player.mute();
+              player.playVideo();
+            } catch {
+              // Ignore autoplay restriction if browser blocks muted background buffer
+            }
+          },
+          onStateChange: (event) => {
+            if (cancelled || !window.YT?.PlayerState) return;
+            const { PLAYING, PAUSED, ENDED } = window.YT.PlayerState;
+            const player = event.target;
+
+            if (event.data === PLAYING) {
+              if (!hasStartedRef.current) {
+                if (!prebufferedRef.current && !prebufferTimerRef.current) {
+                  prebufferTimerRef.current = setTimeout(() => {
+                    prebufferTimerRef.current = null;
+                    if (cancelled || hasStartedRef.current) return;
+                    prebufferedRef.current = true;
+                    try {
+                      player.pauseVideo();
+                      player.seekTo(0, true);
+                      player.unMute();
+                    } catch {
+                      // Ignore cleanup error
+                    }
+                  }, 1800);
+                }
+                return;
+              }
+              setPlaying(true);
+            } else if (event.data === PAUSED || event.data === ENDED) {
+              if (hasStartedRef.current) {
+                setPlaying(false);
+              }
+            }
+          },
+        },
+      });
     };
-  }, [playing]);
+
+    if (window.YT?.Player) {
+      mountPlayer();
+    } else {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prevReady === 'function') prevReady();
+        mountPlayer();
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      if (prebufferTimerRef.current) {
+        clearTimeout(prebufferTimerRef.current);
+        prebufferTimerRef.current = null;
+      }
+      try {
+        ytPlayerRef.current?.destroy?.();
+      } catch {
+        // Ignore destroy error
+      }
+      ytPlayerRef.current = null;
+    };
+  }, []);
+
+  const handleVslToggle = () => {
+    if (prebufferTimerRef.current) {
+      clearTimeout(prebufferTimerRef.current);
+      prebufferTimerRef.current = null;
+    }
+
+    const player = ytPlayerRef.current;
+
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      setHasStarted(true);
+      setPlaying(true);
+      setMuted(false);
+      if (player) {
+        try {
+          if (!prebufferedRef.current) {
+            player.seekTo(0, true);
+          }
+          player.unMute();
+          player.playVideo();
+        } catch {
+          // Ignore YT command error
+        }
+      }
+      return;
+    }
+
+    if (playing) {
+      setPlaying(false);
+      try {
+        player?.pauseVideo?.();
+      } catch {
+        // Ignore YT command error
+      }
+    } else {
+      setPlaying(true);
+      try {
+        player?.playVideo?.();
+      } catch {
+        // Ignore YT command error
+      }
+    }
+  };
+
+  const handleToggleMute = (e) => {
+    e.stopPropagation();
+    const player = ytPlayerRef.current;
+    if (!player) return;
+    try {
+      if (muted) {
+        player.unMute();
+        setMuted(false);
+      } else {
+        player.mute();
+        setMuted(true);
+      }
+    } catch {
+      // Ignore YT command error
+    }
+  };
 
   const openBooking = (e) => {
     if (e) e.preventDefault();
     setBookingOpen(true);
   };
-
-  const progressPct = Math.max(1, (seconds / 2099) * 100);
 
   return (
     <>
@@ -365,7 +518,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
           {/* ── HERO ── */}
           <section className="hero" id="hero">
             <div className="hero-portrait">
-              <img src="/assets/portrait-p2.png" alt="Raddhika Kamath" />
+              <img src="/assets/portrait-p2.webp" alt="Raddhika Kamath" />
             </div>
             <div className="hero-copy">
               <h1 className="hero-title hero-title-reveal">
@@ -392,155 +545,74 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
           {/* ── VSL VIDEO PLAYER ── */}
           <section className="video-section" id="vsl-player">
-            <div className="video-frame" onClick={() => setPlaying((p) => !p)}>
-              <svg
-                className="video-thumb-svg"
-                viewBox="0 0 765 309"
-                preserveAspectRatio="xMidYMid slice"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <linearGradient id="v-sky" x1="0" y1="0" x2="0.3" y2="1">
-                    <stop offset="0%" style={{ stopColor: 'var(--v-sky1)' }} />
-                    <stop offset="35%" style={{ stopColor: 'var(--v-sky2)' }} />
-                    <stop offset="65%" style={{ stopColor: 'var(--v-sky3)' }} />
-                    <stop offset="86%" style={{ stopColor: 'var(--v-sky4)' }} />
-                    <stop offset="100%" style={{ stopColor: 'var(--v-sky3)' }} />
-                  </linearGradient>
-                  <radialGradient id="v-sun" cx="67.5%" cy="67%" r="44%">
-                    <stop offset="0%" stopColor="#fffce6" stopOpacity="1" />
-                    <stop offset="10%" stopColor="#ffe194" stopOpacity="0.96" />
-                    <stop offset="32%" style={{ stopColor: 'var(--v-sky4)' }} stopOpacity="0.72" />
-                    <stop offset="68%" style={{ stopColor: 'var(--v-sky3)' }} stopOpacity="0.28" />
-                    <stop offset="100%" style={{ stopColor: 'var(--v-sky1)' }} stopOpacity="0" />
-                  </radialGradient>
-                  <linearGradient id="v-r1" x1="0" y1="0" x2="1" y2="0.1">
-                    <stop offset="0%" style={{ stopColor: 'var(--v-r1a)' }} />
-                    <stop offset="65%" style={{ stopColor: 'var(--v-r1b)' }} />
-                    <stop offset="100%" style={{ stopColor: 'var(--v-r1a)' }} />
-                  </linearGradient>
-                  <linearGradient id="v-r2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" style={{ stopColor: 'var(--v-r2a)' }} />
-                    <stop offset="67%" style={{ stopColor: 'var(--v-r2b)' }} />
-                    <stop offset="100%" style={{ stopColor: 'var(--v-r2a)' }} />
-                  </linearGradient>
-                  <linearGradient id="v-r3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" style={{ stopColor: 'var(--v-r3a)' }} />
-                    <stop offset="66%" style={{ stopColor: 'var(--v-r3b)' }} />
-                    <stop offset="100%" style={{ stopColor: 'var(--v-r3a)' }} />
-                  </linearGradient>
-                  <filter id="v-blur1" x="-5%" y="-10%" width="110%" height="120%">
-                    <feGaussianBlur stdDeviation="1.6" />
-                  </filter>
-                  <filter id="v-sun-blur" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="6" />
-                  </filter>
-                </defs>
-
-                <rect width="765" height="309" fill="url(#v-sky)" />
-                <path
-                  d="M-10 148 Q65 132 145 150 T305 170 Q395 182 475 188 T620 174 Q700 156 775 166 L775 309 L-10 309 Z"
-                  fill="url(#v-r1)"
-                  opacity="0.72"
-                  filter="url(#v-blur1)"
-                />
-                <ellipse cx="516" cy="186" rx="290" ry="130" fill="url(#v-sun)" />
-                <circle cx="516" cy="186" r="13" fill="#fff8de" opacity="0.92" filter="url(#v-sun-blur)" />
-                <circle cx="516" cy="186" r="8.5" fill="#fffef4" opacity="0.98" />
-                <path
-                  d="M-10 165 Q58 152 135 178 T290 208 Q378 220 460 216 T625 204 Q705 188 775 198 L775 309 L-10 309 Z"
-                  fill="url(#v-r2)"
-                  opacity="0.88"
-                  filter="url(#v-blur1)"
-                />
-                <path
-                  d="M-10 194 Q88 192 188 222 T395 238 Q498 232 598 244 Q692 250 775 230 L775 309 L-10 309 Z"
-                  fill="url(#v-r3)"
-                  opacity="0.96"
-                />
-                <path
-                  d="M-10 236 Q128 224 265 250 T548 254 Q678 244 775 252 L775 309 L-10 309 Z"
-                  style={{ fill: 'var(--v-fg)' }}
-                />
-              </svg>
-
-              {/* Play Button */}
-              <div className="video-play-overlay" style={{ opacity: playing ? 0 : 1 }}>
-                <div className="play-circle">
-                  <svg viewBox="0 0 24 24">
-                    <polygon points="6,4 20,12 6,20" />
-                  </svg>
-                </div>
-                <div className="video-play-caption">
-                  <h3>Coming Soon</h3>
-                </div>
+            <div
+              className={`video-frame${hasStarted ? ' is-started' : ''}${playing ? ' is-playing' : ''}`}
+              onClick={handleVslToggle}
+              role="button"
+              tabIndex={0}
+              aria-label={playing ? 'Pause VSL video' : 'Play VSL video'}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  handleVslToggle();
+                }
+              }}
+            >
+              {/* YouTube nocookie iframe mounted behind poster for instant pre-buffered start */}
+              <div className="vsl-yt-wrap" aria-hidden={!hasStarted}>
+                <div ref={ytHostRef} className="vsl-yt-host" />
               </div>
 
-              {/* Control Bar */}
-              <div className="video-controls" onClick={(e) => e.stopPropagation()}>
-                <button
-                  type="button"
-                  className="vc-btn"
-                  aria-label={playing ? 'Pause' : 'Play'}
-                  onClick={() => setPlaying((p) => !p)}
-                >
+              {/* Custom WebP thumbnail visible in base state before first click */}
+              <img
+                src="/assets/vsl-thumb.webp"
+                alt="Raddhika Kamath — Relationship Coaching Video"
+                className="vsl-poster"
+                draggable={false}
+              />
+
+              {/* Transparent surface so pressing anywhere on VSL window toggles Play/Pause */}
+              <div className="vsl-click-surface" />
+
+              {/* Centered theme Play/Pause button (auto-hides immediately when playing) */}
+              <div className="video-play-overlay" aria-hidden={playing}>
+                <span className="play-circle">
                   {playing ? (
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <rect x="6" y="4" width="4" height="16" />
-                      <rect x="14" y="4" width="4" height="16" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="6.5" y="5" width="3.8" height="14" rx="1.2" />
+                      <rect x="13.7" y="5" width="3.8" height="14" rx="1.2" />
                     </svg>
                   ) : (
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="6,4 20,12 6,20" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="7,4.5 19.5,12 7,19.5" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+
+              {/* Compact theme sound toggle shown only when paused after start */}
+              {hasStarted && (
+                <button
+                  type="button"
+                  className="vsl-mute-pill"
+                  onClick={handleToggleMute}
+                  aria-label={muted ? 'Unmute video' : 'Mute video'}
+                  tabIndex={playing ? -1 : 0}
+                >
+                  {muted ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <line x1="23" y1="9" x2="17" y2="15" />
+                      <line x1="17" y1="9" x2="23" y2="15" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                     </svg>
                   )}
                 </button>
-                <span className="vc-time">{formatDuration(seconds)} / 34:59</span>
-                <div
-                  className="vc-track"
-                  onClick={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-                    setSeconds(Math.round(ratio * 2099));
-                  }}
-                >
-                  <div className="vc-fill" style={{ width: `${progressPct}%` }} />
-                  <div className="vc-knob" style={{ left: `${progressPct}%` }} />
-                </div>
-                <div className="vc-right">
-                  <button type="button" className="vc-btn" aria-label="Volume">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="3,9 7,9 12,4 12,20 7,15 3,15" />
-                      <path
-                        d="M15.5 8.5a5 5 0 0 1 0 7"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d="M18.5 5.5a9 9 0 0 1 0 13"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </button>
-                  <span className="vc-cc">CC</span>
-                  <button type="button" className="vc-btn" aria-label="Settings">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="12" cy="12" r="3" />
-                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z" />
-                    </svg>
-                  </button>
-                  <button type="button" className="vc-btn" aria-label="Fullscreen">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M8 3H4v4M16 3h4v4M8 21H4v-4M16 21h4v-4" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
+              )}
             </div>
           </section>
 
@@ -836,10 +908,6 @@ export default function VslPage({ arrivalDone, doorPhase }) {
           </svg>
         </footer>
       </main>
-
-      <div className={`vsl-notice${showNotice ? ' show' : ''}`}>
-        ▶ Playing VSL Presentation (34:59) — Book your 30-min call below!
-      </div>
 
       <BookingModal
         isOpen={bookingOpen}
