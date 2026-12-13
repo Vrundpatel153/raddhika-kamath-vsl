@@ -277,6 +277,8 @@ export default function VslPage({ arrivalDone, doorPhase }) {
       if (cancelled || !ytHostRef.current || ytPlayerRef.current || !window.YT?.Player) return;
 
       ytPlayerRef.current = new window.YT.Player(ytHostRef.current, {
+        width: '100%',
+        height: '100%',
         videoId: VSL_YT_ID,
         host: 'https://www.youtube-nocookie.com',
         playerVars: {
