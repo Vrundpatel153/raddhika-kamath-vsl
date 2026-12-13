@@ -7,5 +7,14 @@
 /vsl
   Cache-Control: no-cache, no-store, must-revalidate
 
+/vsl/
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.webp
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*.svg
+  Cache-Control: public, max-age=0, must-revalidate

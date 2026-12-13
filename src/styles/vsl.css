@@ -544,25 +544,33 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  background: #2b1622;
+  background: #000000;
   opacity: 0;
-  transform: scale(1.02);
-  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(6px);
+  transform: scale(1.04);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vsl-page .video-frame.is-started .vsl-yt-wrap {
   opacity: 1;
+  filter: blur(0px);
   transform: scale(1);
 }
 
 .vsl-page .vsl-yt-wrap iframe,
 .vsl-page .vsl-yt-host {
-  position: absolute;
-  inset: 0;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  border: 0;
-  display: block;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  border: 0 !important;
+  display: block !important;
   pointer-events: none;
 }
 
@@ -576,13 +584,18 @@
   display: block;
   user-select: none;
   -webkit-user-drag: none;
+  filter: blur(0px);
   transform: scale(1);
-  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vsl-page .video-frame.is-started .vsl-poster {
   opacity: 0;
-  transform: scale(1.045);
+  filter: blur(8px);
+  transform: scale(1.07);
   pointer-events: none;
 }
 
@@ -603,12 +616,12 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vsl-page .video-frame.is-playing .video-play-overlay {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(1.32);
+  transform: translate(-50%, -50%) scale(1.48);
 }
 
 .vsl-page .video-frame:not(.is-playing):hover .video-play-overlay {
@@ -1967,20 +1980,6 @@ html.booking-open body {
 
   .vsl-page .video-frame {
     max-width: 100%;
-  }
-
-  .vsl-page .video-cover-ui {
-    padding: 10px 12px;
-  }
-
-  .vsl-page .video-badge {
-    font-size: 9.5px;
-    padding: 4px 9px;
-  }
-
-  .vsl-page .video-play-overlay {
-    top: 44%;
-    gap: 8px;
   }
 
   .vsl-page .video-play-caption h3 {
