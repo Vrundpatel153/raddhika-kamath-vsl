@@ -69,6 +69,18 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [hasStarted, setHasStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const isFullscreenRef = useRef(false);
+  const playingRef = useRef(false);
+
+  useEffect(() => {
+    isFullscreenRef.current = isFullscreen;
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    playingRef.current = playing;
+  }, [playing]);
 
   useEffect(() => {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
@@ -438,6 +450,88 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     }
   };
 
+  const enterFullscreen = () => {
+    if (isFullscreenRef.current) return;
+    isFullscreenRef.current = true;
+    setIsFullscreen(true);
+    document.body.style.overflow = 'hidden';
+    if (!window.history.state?.vslFullscreen) {
+      window.history.pushState({ vslFullscreen: true }, '');
+    }
+  };
+
+  const exitFullscreen = (fromPopstate = false) => {
+    if (!isFullscreenRef.current) return;
+    isFullscreenRef.current = false;
+    setIsFullscreen(false);
+    document.body.style.overflow = '';
+    if (!fromPopstate && window.history.state?.vslFullscreen) {
+      window.history.back();
+    }
+  };
+
+  const handleToggleFullscreen = (e) => {
+    e.stopPropagation();
+    if (isFullscreenRef.current) {
+      exitFullscreen(false);
+    } else {
+      enterFullscreen();
+    }
+  };
+
+  const handleCloseFullscreen = (e) => {
+    e.stopPropagation();
+    try {
+      ytPlayerRef.current?.pauseVideo?.();
+    } catch {
+      // Ignore YT pause error
+    }
+    setPlaying(false);
+    exitFullscreen(false);
+  };
+
+  // Intercept phone back button / swipe-back while fullscreen is active:
+  // 1st back pauses video & reveals pause screen + close button; 2nd back exits fullscreen.
+  useEffect(() => {
+    const onPopState = () => {
+      if (!isFullscreenRef.current) return;
+      if (playingRef.current) {
+        try {
+          ytPlayerRef.current?.pauseVideo?.();
+        } catch {
+          // Ignore YT pause error
+        }
+        setPlaying(false);
+        window.history.pushState({ vslFullscreen: true }, '');
+      } else {
+        exitFullscreen(true);
+      }
+    };
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && isFullscreenRef.current) {
+        if (playingRef.current) {
+          try {
+            ytPlayerRef.current?.pauseVideo?.();
+          } catch {
+            // Ignore YT pause error
+          }
+          setPlaying(false);
+        } else {
+          exitFullscreen(false);
+        }
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   const openBooking = (e) => {
     if (e) e.preventDefault();
     setBookingOpen(true);
@@ -548,7 +642,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
           {/* ── VSL VIDEO PLAYER ── */}
           <section className="video-section" id="vsl-player">
             <div
-              className={`video-frame${hasStarted ? ' is-started' : ''}${playing ? ' is-playing' : ''}`}
+              className={`video-frame${hasStarted ? ' is-started' : ''}${playing ? ' is-playing' : ''}${isFullscreen ? ' is-fullscreen' : ''}`}
               onClick={handleVslToggle}
               role="button"
               tabIndex={0}
@@ -602,28 +696,64 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 </div>
               )}
 
-              {/* Compact theme sound toggle shown only when paused after start */}
-              {hasStarted && (
+              {/* Fullscreen Pause-Screen Close button (top-right, hidden while playing) */}
+              {isFullscreen && (
                 <button
                   type="button"
-                  className="vsl-mute-pill"
-                  onClick={handleToggleMute}
-                  aria-label={muted ? 'Unmute video' : 'Mute video'}
+                  className="vsl-fs-close"
+                  onClick={handleCloseFullscreen}
+                  aria-label="Close fullscreen video"
                   tabIndex={playing ? -1 : 0}
                 >
-                  {muted ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <line x1="23" y1="9" x2="17" y2="15" />
-                      <line x1="17" y1="9" x2="23" y2="15" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    </svg>
-                  )}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
                 </button>
+              )}
+
+              {/* Compact theme sound + fullscreen controls shown when paused after start */}
+              {hasStarted && (
+                <div className="vsl-corner-controls" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className="vsl-ctrl-pill"
+                    onClick={handleToggleMute}
+                    aria-label={muted ? 'Unmute video' : 'Mute video'}
+                    tabIndex={playing ? -1 : 0}
+                  >
+                    {muted ? (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" />
+                        <line x1="17" y1="9" x2="23" y2="15" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      </svg>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="vsl-ctrl-pill"
+                    onClick={handleToggleFullscreen}
+                    aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                    tabIndex={playing ? -1 : 0}
+                  >
+                    {isFullscreen ? (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
               )}
             </div>
           </section>
