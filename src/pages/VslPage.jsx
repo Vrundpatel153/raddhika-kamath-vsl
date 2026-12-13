@@ -645,7 +645,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                     className={activeNav === '#vsl-player' ? 'active' : ''}
                     onClick={() => setActiveNav('#vsl-player')}
                   >
-                    VSL
+                    Watch
                   </a>
                 </li>
               </ul>
