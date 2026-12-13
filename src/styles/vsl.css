@@ -617,8 +617,8 @@
 
 .vsl-page .play-circle {
   position: relative;
-  width: clamp(48px, 7vw, 60px);
-  height: clamp(48px, 7vw, 60px);
+  width: clamp(42px, 5.5vw, 52px);
+  height: clamp(42px, 5.5vw, 52px);
   border-radius: 50%;
   border: 2px solid rgba(250, 247, 245, 0.94);
   background: linear-gradient(135deg, #d6573c 0%, var(--cta) 55%, #a8371f 100%);
