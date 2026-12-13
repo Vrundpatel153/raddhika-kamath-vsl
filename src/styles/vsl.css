@@ -1281,23 +1281,86 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .vsl-page .t-eyebrow-line {
-  width: 72px;
+  width: 64px;
   height: 1px;
   background: var(--border);
   transform-origin: center;
 }
 
-.vsl-page .t-eyebrow span {
+.vsl-page .t-eyebrow-label,
+.vsl-page .t-eyebrow-dot {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   color: var(--brass);
   text-transform: uppercase;
+  line-height: 1;
+}
+
+.vsl-page .t-ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 75, 49, 0.22);
+  background: rgba(250, 247, 245, 0.8);
+  color: var(--cta);
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  box-shadow: 0 0 14px rgba(200, 75, 49, 0.16);
+  text-shadow: 0 0 10px rgba(200, 75, 49, 0.24);
+  animation: igSubtleGlow 3.2s ease-in-out infinite;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.vsl-page .t-ig-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(200, 75, 49, 0.5);
+  background: rgba(200, 75, 49, 0.08);
+  box-shadow: 0 4px 16px rgba(200, 75, 49, 0.24);
+}
+
+.vsl-page .t-ig-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.vsl-page .t-ig-handle {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.vsl-page .t-ig-at {
+  display: inline-block;
+  position: relative;
+  top: -0.04em;
+  margin-right: 1px;
+  font-weight: 600;
+}
+
+@keyframes igSubtleGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(200, 75, 49, 0.12);
+    text-shadow: 0 0 8px rgba(200, 75, 49, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(200, 75, 49, 0.28);
+    text-shadow: 0 0 12px rgba(200, 75, 49, 0.34);
+  }
 }
 
 .vsl-page .t-heading {
@@ -2150,13 +2213,23 @@ html.booking-open body {
     padding: 30px 14px 0;
   }
 
-  .vsl-page .t-eyebrow-line {
-    width: 40px;
+  .vsl-page .t-eyebrow {
+    gap: 8px;
   }
 
-  .vsl-page .t-eyebrow span {
+  .vsl-page .t-eyebrow-line {
+    width: 24px;
+  }
+
+  .vsl-page .t-eyebrow-label,
+  .vsl-page .t-eyebrow-dot {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .vsl-page .t-ig-link {
     font-size: 10.5px;
-    letter-spacing: 0.2em;
+    padding: 3px 8px 3px 7px;
   }
 
   .vsl-page .t-heading {

@@ -37,7 +37,7 @@ export const CLIENT_STORIES = [
   {
     id: 's1',
     quote:
-      'Your readings were so precise—you spoke out exactly what was in my heart. Thank you for taking the time to understand my situation and patiently listening and counselling me.',
+      'Your readings were so precise, you spoke out exactly what was in my heart. Thank you for taking the time to understand my situation and patiently listening and counselling me.',
     author: 'Prati',
     service: 'Tarot & Counselling',
   },
@@ -58,7 +58,7 @@ export const CLIENT_STORIES = [
   {
     id: 's4',
     quote:
-      'I feel so much better mentally after our session and the wisdom you shared. Feeling stronger, clearer, and more determined than ever. No gaps, no doubts—just moving forward.',
+      'I feel so much better mentally after our session and the wisdom you shared. Feeling stronger, clearer, and more determined than ever. No gaps, no doubts, just moving forward.',
     author: '1:1 Client',
     service: 'Private Coaching',
   },

@@ -10,7 +10,7 @@ import '../styles/vsl.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const MANIFESTO_WORDS =
-  'Real inner work goes beyond surface advice—shifting deep subconscious patterns so you can build calmer, happier relationships.'.split(
+  'Real inner work goes beyond surface advice, shifting deep subconscious patterns so you can build calmer, happier relationships.'.split(
     ' '
   );
 
@@ -662,7 +662,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               {/* Custom WebP thumbnail visible in base state before first click */}
               <img
                 src="/assets/vsl-thumb.webp?v=4"
-                alt="Raddhika Kamath — Relationship Coaching Video"
+                alt="Raddhika Kamath Relationship Coaching Video"
                 className="vsl-poster"
                 draggable={false}
               />
@@ -842,7 +842,33 @@ export default function VslPage({ arrivalDone, doorPhase }) {
           <section className="testimonials" id="testimonials">
             <div className="t-eyebrow">
               <div className="t-eyebrow-line" />
-              <span>CLIENT LOVE · @RADHIKAHEALS</span>
+              <span className="t-eyebrow-label">CLIENT LOVE</span>
+              <span className="t-eyebrow-dot" aria-hidden="true">·</span>
+              <a
+                className="t-ig-link"
+                href="https://www.instagram.com/radhikaheals/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow @radhikaheals on Instagram"
+              >
+                <svg
+                  className="t-ig-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+                <span className="t-ig-handle">
+                  <span className="t-ig-at">@</span>radhikaheals
+                </span>
+              </a>
               <div className="t-eyebrow-line" />
             </div>
 
