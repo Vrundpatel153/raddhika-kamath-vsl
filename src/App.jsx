@@ -7,13 +7,14 @@ import OptInPage from './pages/OptInPage';
 import VslPage from './pages/VslPage';
 
 export default function App() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const navType = useNavigationType();
+
   const directVslEntry = location.pathname === '/vsl' || location.pathname === '/page2-vsl.html';
   const [arrivalDone, setArrivalDone] = useState(false);
   const [doorPhase, setDoorPhase] = useState(() => (directVslEntry ? 'entering' : 'idle'));
   const directVslDoorRef = useRef(directVslEntry);
-  const navigate = useNavigate();
-  const location = useLocation();
-  const navType = useNavigationType();
 
   const timersRef = useRef([]);
   const rafsRef = useRef([]);
