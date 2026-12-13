@@ -347,11 +347,11 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
               <stop offset="100%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="1" />
             </linearGradient>
 
-            <radialGradient id="p1-sun-halo" cx="69.5%" cy="74%" r="44%">
+            <radialGradient id="p1-sun-halo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FFFDF7" stopOpacity="1" />
-              <stop offset="10%" stopColor="#FFE6B8" stopOpacity="0.96" />
-              <stop offset="30%" stopColor="#F7BA85" stopOpacity="0.74" />
-              <stop offset="62%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0.34" />
+              <stop offset="12%" stopColor="#FFE6B8" stopOpacity="0.96" />
+              <stop offset="34%" stopColor="#F7BA85" stopOpacity="0.72" />
+              <stop offset="68%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0.32" />
               <stop offset="100%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0" />
             </radialGradient>
 
@@ -411,6 +411,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
           </defs>
 
           <rect width="1200" height="393" fill="url(#p1-sky)" />
+          <rect className="sky-lightning-flash" width="1200" height="393" fill="#FFEBD6" opacity="0" />
 
           <path
             d="M-10 198 L25 186 L62 178 L98 164 L138 168 L175 184 L212 192 L248 182 L292 196 L345 215 L402 224 L465 234 L528 242 L592 252 L658 258 L722 256 L785 246 L848 240 L908 228 L964 214 L1018 205 L1070 194 L1122 190 L1168 198 L1210 206 L1210 398 L-10 398 Z"
@@ -419,8 +420,15 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
             filter="url(#p1-ridge-tex)"
           />
 
-          <ellipse className="sun-corona" cx="834" cy="248" rx="460" ry="175" fill="url(#p1-sun-halo)" />
-          <circle cx="834" cy="248" r="22" fill="#FFFDF7" opacity="0.98" filter="url(#p1-soft1)" />
+          <g className="sun-orb-drift">
+            <ellipse className="sun-corona" cx="735" cy="232" rx="420" ry="165" fill="url(#p1-sun-halo)" />
+            <g className="sun-rays" transform="translate(735 232)">
+              <polygon points="0,0 -210,-150 -145,-185" fill="#FFE8C2" opacity="0.16" />
+              <polygon points="0,0 -65,-190 15,-195" fill="#FFE8C2" opacity="0.14" />
+              <polygon points="0,0 130,-175 205,-130" fill="#FFE8C2" opacity="0.16" />
+            </g>
+            <circle cx="735" cy="232" r="22" fill="#FFFDF7" opacity="0.98" filter="url(#p1-soft1)" />
+          </g>
 
           <path
             d="M-10 216 L36 206 L88 198 L138 202 L188 214 L240 226 L295 232 L352 246 L418 254 L484 252 L550 264 L615 278 L680 288 L748 292 L815 296 L882 288 L948 274 L1008 262 L1065 246 L1120 236 L1170 240 L1210 246 L1210 398 L-10 398 Z"
@@ -429,7 +437,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
             filter="url(#p1-ridge-tex)"
           />
 
-          <ellipse cx="834" cy="256" rx="220" ry="82" fill="url(#p1-sun-bloom)" />
+          <ellipse className="sun-orb-drift" cx="735" cy="240" rx="220" ry="82" fill="url(#p1-sun-bloom)" />
           <rect x="0" y="210" width="1200" height="145" fill="url(#p1-mist)" />
 
           <path

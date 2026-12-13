@@ -1046,10 +1046,10 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 <stop offset="100%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="1" />
               </linearGradient>
 
-              <radialGradient id="p2-sun-halo" cx="78.2%" cy="50%" r="36%">
+              <radialGradient id="p2-sun-halo" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#FFFDF7" stopOpacity="1" />
-                <stop offset="12%" stopColor="#FFE6B8" stopOpacity="0.96" />
-                <stop offset="34%" stopColor="#F7BA85" stopOpacity="0.72" />
+                <stop offset="14%" stopColor="#FFE6B8" stopOpacity="0.96" />
+                <stop offset="36%" stopColor="#F7BA85" stopOpacity="0.72" />
                 <stop offset="68%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0.32" />
                 <stop offset="100%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0" />
               </radialGradient>
@@ -1110,6 +1110,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             </defs>
 
             <rect width="1024" height="220" fill="url(#p2-sky)" />
+            <rect className="sky-lightning-flash" width="1024" height="220" fill="#FFEBD6" opacity="0" />
 
             <path
               d="M-20 48 L45 36 L112 42 L185 32 L258 46 L335 60 L418 54 L495 68 L578 58 L658 72 L742 64 L828 48 L912 38 L985 46 L1044 54 L1044 225 L-20 225 Z"
@@ -1118,8 +1119,15 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               filter="url(#p2-ridge-tex)"
             />
 
-            <ellipse className="sun-corona" cx="801" cy="96" rx="390" ry="145" fill="url(#p2-sun-halo)" />
-            <circle cx="801" cy="96" r="19" fill="#FFFDF7" opacity="0.98" filter="url(#p2-soft1)" />
+            <g className="sun-orb-drift">
+              <ellipse className="sun-corona" cx="648" cy="86" rx="340" ry="135" fill="url(#p2-sun-halo)" />
+              <g className="sun-rays" transform="translate(648 86)">
+                <polygon points="0,0 -175,-120 -115,-145" fill="#FFE8C2" opacity="0.18" />
+                <polygon points="0,0 -45,-155 20,-155" fill="#FFE8C2" opacity="0.15" />
+                <polygon points="0,0 105,-140 165,-105" fill="#FFE8C2" opacity="0.18" />
+              </g>
+              <circle cx="648" cy="86" r="18.5" fill="#FFFDF7" opacity="0.98" filter="url(#p2-soft1)" />
+            </g>
 
             <path
               d="M-20 78 L52 68 L128 84 L205 96 L286 88 L368 108 L452 120 L540 116 L628 128 L712 132 L796 124 L878 112 L958 96 L1044 102 L1044 225 L-20 225 Z"
@@ -1128,7 +1136,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               filter="url(#p2-ridge-tex)"
             />
 
-            <ellipse cx="801" cy="102" rx="190" ry="68" fill="url(#p2-sun-bloom)" />
+            <ellipse className="sun-orb-drift" cx="648" cy="92" rx="190" ry="68" fill="url(#p2-sun-bloom)" />
             <rect x="0" y="92" width="1024" height="86" fill="url(#p2-mist)" />
 
             <path
