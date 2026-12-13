@@ -7,8 +7,10 @@ import OptInPage from './pages/OptInPage';
 import VslPage from './pages/VslPage';
 
 export default function App() {
+  const directVslEntry = location.pathname === '/vsl' || location.pathname === '/page2-vsl.html';
   const [arrivalDone, setArrivalDone] = useState(false);
-  const [doorPhase, setDoorPhase] = useState('idle');
+  const [doorPhase, setDoorPhase] = useState(() => (directVslEntry ? 'entering' : 'idle'));
+  const directVslDoorRef = useRef(directVslEntry);
   const navigate = useNavigate();
   const location = useLocation();
   const navType = useNavigationType();
@@ -33,7 +35,12 @@ export default function App() {
     }
   }, [location.key, navType, clearDoorAnimations]);
 
-  useEffect(() => clearDoorAnimations, [clearDoorAnimations]);
+  useEffect(() => {
+    if (directVslDoorRef.current) {
+      document.documentElement.classList.add('doors-entering');
+    }
+    return clearDoorAnimations;
+  }, [clearDoorAnimations]);
 
   const handleDoorNavigate = useCallback(
     (targetUrl, onResetSubmitting) => {
@@ -79,7 +86,31 @@ export default function App() {
     [clearDoorAnimations, navigate]
   );
 
-  const handleArrivalFinish = useCallback(() => setArrivalDone(true), []);
+  const handleArrivalFinish = useCallback(() => {
+    setArrivalDone(true);
+    if (!directVslDoorRef.current) return;
+    directVslDoorRef.current = false;
+
+    // Wait briefly as ArrivalLoader fades out, then swing the heritage doors open
+    const tOpen = setTimeout(() => {
+      const r1 = requestAnimationFrame(() => {
+        const r2 = requestAnimationFrame(() => {
+          document.documentElement.classList.remove('doors-entering');
+          document.documentElement.classList.add('doors-opening');
+          setDoorPhase('opening');
+        });
+        rafsRef.current.push(r2);
+      });
+      rafsRef.current.push(r1);
+
+      const tDone = setTimeout(() => {
+        document.documentElement.classList.remove('doors-opening');
+        setDoorPhase('idle');
+      }, 1200);
+      timersRef.current.push(tDone);
+    }, 160);
+    timersRef.current.push(tOpen);
+  }, []);
 
   return (
     <>
