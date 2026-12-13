@@ -18,6 +18,7 @@ export default function App() {
 
   const timersRef = useRef([]);
   const rafsRef = useRef([]);
+  const isFirstMountRef = useRef(true);
 
   const clearDoorAnimations = useCallback(() => {
     timersRef.current.forEach(clearTimeout);
@@ -27,8 +28,12 @@ export default function App() {
     document.documentElement.classList.remove('doors-closing', 'doors-entering', 'doors-opening');
   }, []);
 
-  // Reset doors cleanly whenever user navigates via browser Back/Forward
+  // Reset doors cleanly whenever user navigates via browser Back/Forward (skip initial mount POP)
   useEffect(() => {
+    if (isFirstMountRef.current) {
+      isFirstMountRef.current = false;
+      return;
+    }
     if (navType === 'POP') {
       clearDoorAnimations();
       setDoorPhase('idle');
