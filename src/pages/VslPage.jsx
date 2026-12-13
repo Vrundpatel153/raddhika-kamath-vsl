@@ -661,7 +661,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
               {/* Custom WebP thumbnail visible in base state before first click */}
               <img
-                src="/assets/vsl-thumb.webp?v=3"
+                src="/assets/vsl-thumb.webp?v=4"
                 alt="Raddhika Kamath — Relationship Coaching Video"
                 className="vsl-poster"
                 draggable={false}
