@@ -92,7 +92,7 @@ export default function App() {
     if (!directVslDoorRef.current) return;
     directVslDoorRef.current = false;
 
-    // Wait briefly as ArrivalLoader fades out, then swing the heritage doors open
+    // Wait until ArrivalLoader's 420ms fade-out finishes completely, then swing doors open
     const tOpen = setTimeout(() => {
       const r1 = requestAnimationFrame(() => {
         const r2 = requestAnimationFrame(() => {
@@ -107,9 +107,9 @@ export default function App() {
       const tDone = setTimeout(() => {
         document.documentElement.classList.remove('doors-opening');
         setDoorPhase('idle');
-      }, 1200);
+      }, 1250);
       timersRef.current.push(tDone);
-    }, 160);
+    }, 440);
     timersRef.current.push(tOpen);
   }, []);
 
