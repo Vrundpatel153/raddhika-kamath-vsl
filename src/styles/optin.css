@@ -472,7 +472,7 @@
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 16%, black 34%);
 }
 
-.optin-page .mountain-scenery svg {
+.optin-page .mountain-scenery > svg:not(.botanical-left) {
   width: 100%;
   height: 100%;
   display: block;

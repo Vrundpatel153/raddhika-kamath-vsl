@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import LotusMark from '../components/LotusMark';
+import BotanicalLeft from '../components/BotanicalLeft';
 import '../styles/optin.css';
 
 const INDIAN_STATES = [
@@ -338,6 +339,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
 
       {/* CODED MISTY MOUNTAIN SUNSET SCENERY */}
       <div className="mountain-scenery">
+        <BotanicalLeft />
         <svg viewBox="0 0 1200 393" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p1-sky" x1="0" y1="0" x2="0" y2="1">
@@ -348,11 +350,10 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
             </linearGradient>
 
             <radialGradient id="p1-sun-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFFDF7" stopOpacity="1" />
-              <stop offset="12%" stopColor="#FFE6B8" stopOpacity="0.96" />
-              <stop offset="34%" stopColor="#F7BA85" stopOpacity="0.72" />
-              <stop offset="68%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0.32" />
-              <stop offset="100%" style={{ stopColor: 'var(--sky-3)' }} stopOpacity="0" />
+              <stop offset="0%" stopColor="#FFFDF7" stopOpacity="0.96" />
+              <stop offset="22%" stopColor="#FFE6B8" stopOpacity="0.75" />
+              <stop offset="55%" stopColor="#F7BA85" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#F7BA85" stopOpacity="0" />
             </radialGradient>
 
             <radialGradient id="p1-sun-bloom" cx="50%" cy="50%" r="50%">
@@ -421,13 +422,26 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
           />
 
           <g className="sun-orb-drift">
-            <ellipse className="sun-corona" cx="735" cy="232" rx="420" ry="165" fill="url(#p1-sun-halo)" />
+            <ellipse className="sun-corona" cx="735" cy="232" rx="155" ry="72" fill="url(#p1-sun-halo)" />
             <g className="sun-rays" transform="translate(735 232)">
-              <polygon points="0,0 -210,-150 -145,-185" fill="#FFE8C2" opacity="0.16" />
-              <polygon points="0,0 -65,-190 15,-195" fill="#FFE8C2" opacity="0.14" />
-              <polygon points="0,0 130,-175 205,-130" fill="#FFE8C2" opacity="0.16" />
+              <polygon points="0,0 -115,-85 -75,-105" fill="#FFE8C2" opacity="0.11" />
+              <polygon points="0,0 -35,-110 10,-112" fill="#FFE8C2" opacity="0.1" />
+              <polygon points="0,0 75,-98 118,-72" fill="#FFE8C2" opacity="0.11" />
             </g>
-            <circle cx="735" cy="232" r="22" fill="#FFFDF7" opacity="0.98" filter="url(#p1-soft1)" />
+            <circle cx="735" cy="232" r="16" fill="#FFFDF7" opacity="0.98" filter="url(#p1-soft1)" />
+          </g>
+
+          {/* Tiny 3-bird silhouette flock flying left to right */}
+          <g className="scenery-birds">
+            <g className="scenery-bird" style={{ '--bird-d': '0s' }} transform="translate(0 162)">
+              <path d="M-7 2 Q-3.5 -2.5 0 0.8 Q3.5 -2.5 7 2" style={{ stroke: 'var(--r3-a)' }} strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0.62" />
+            </g>
+            <g className="scenery-bird" style={{ '--bird-d': '-0.35s' }} transform="translate(18 153)">
+              <path d="M-5.5 1.6 Q-2.8 -2 0 0.6 Q2.8 -2 5.5 1.6" style={{ stroke: 'var(--r3-a)' }} strokeWidth="1.15" strokeLinecap="round" fill="none" opacity="0.54" />
+            </g>
+            <g className="scenery-bird" style={{ '--bird-d': '-0.7s' }} transform="translate(-14 170)">
+              <path d="M-5 1.4 Q-2.5 -1.8 0 0.5 Q2.5 -1.8 5 1.4" style={{ stroke: 'var(--r3-a)' }} strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.48" />
+            </g>
           </g>
 
           <path
@@ -437,7 +451,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
             filter="url(#p1-ridge-tex)"
           />
 
-          <ellipse className="sun-orb-drift" cx="735" cy="240" rx="220" ry="82" fill="url(#p1-sun-bloom)" />
+          <ellipse className="sun-orb-drift" cx="735" cy="238" rx="90" ry="40" fill="url(#p1-sun-bloom)" />
           <rect x="0" y="210" width="1200" height="145" fill="url(#p1-mist)" />
 
           <path

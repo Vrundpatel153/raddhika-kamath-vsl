@@ -436,3 +436,91 @@ html.doors-opening .page-canvas {
     opacity: 0.36;
   }
 }
+
+/* ── SHARED ANIMATED BOTANICAL BRANCHES & MICRO FLYING BIRDS ── */
+.botanical-left {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(86px, 14vw, 118px);
+  height: auto;
+  z-index: 7;
+  pointer-events: none;
+  overflow: visible;
+  transform-origin: 0% 100%;
+  animation: botanicalWindWhole 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.botanical-branch {
+  transform-origin: 0px 240px;
+  will-change: transform;
+}
+
+.botanical-b1 {
+  animation: botanicalBranchSway 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.botanical-b2 {
+  animation: botanicalBranchSway 5.2s cubic-bezier(0.37, 0, 0.63, 1) -1.3s infinite;
+}
+
+.botanical-b3 {
+  animation: botanicalBranchSway 4.1s cubic-bezier(0.37, 0, 0.63, 1) -2.2s infinite;
+}
+
+.botanical-leaf {
+  transform-box: fill-box;
+  will-change: transform;
+}
+
+.botanical-leaf-r {
+  transform-origin: 12% 88%;
+  animation: botanicalLeafFlutterR 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--leaf-d, 0s) infinite;
+}
+
+.botanical-leaf-l {
+  transform-origin: 88% 88%;
+  animation: botanicalLeafFlutterL 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--leaf-d, 0s) infinite;
+}
+
+.scenery-birds {
+  animation: birdsFlyAcross 22s linear infinite;
+  will-change: transform, opacity;
+}
+
+.scenery-bird path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: birdWingFlap 1.25s ease-in-out var(--bird-d, 0s) infinite;
+}
+
+@keyframes birdsFlyAcross {
+  0% {
+    transform: translateX(240px) translateY(6px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(520px) translateY(-10px);
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(800px) translateY(2px);
+    opacity: 0;
+  }
+}
+
+@keyframes birdWingFlap {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(-0.55) scaleX(0.92);
+  }
+}
