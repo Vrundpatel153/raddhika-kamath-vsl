@@ -834,6 +834,28 @@
   pointer-events: none;
 }
 
+.vsl-page.is-fullscreen-open .video-section {
+  z-index: 99999;
+}
+
+.vsl-page.is-fullscreen-open .navbar {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vsl-page .vsl-ctrl-cc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.vsl-page .vsl-ctrl-cc.is-active {
+  background: rgba(200, 75, 49, 0.92);
+  border-color: rgba(250, 247, 245, 0.85);
+}
+
 .vsl-page .video-frame.is-fullscreen {
   position: fixed;
   inset: 0;

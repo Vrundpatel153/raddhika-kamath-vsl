@@ -69,10 +69,12 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   const [hasStarted, setHasStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [captionsOn, setCaptionsOn] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const isFullscreenRef = useRef(false);
   const playingRef = useRef(false);
+  const captionsOnRef = useRef(false);
 
   useEffect(() => {
     isFullscreenRef.current = isFullscreen;
@@ -81,6 +83,10 @@ export default function VslPage({ arrivalDone, doorPhase }) {
   useEffect(() => {
     playingRef.current = playing;
   }, [playing]);
+
+  useEffect(() => {
+    captionsOnRef.current = captionsOn;
+  }, [captionsOn]);
 
   useEffect(() => {
     document.title = 'Raddhika Kamath – Relationship Coach & Tarot Reader';
@@ -295,6 +301,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
         host: 'https://www.youtube-nocookie.com',
         playerVars: {
           autoplay: 0,
+          cc_load_policy: 0,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -309,6 +316,14 @@ export default function VslPage({ arrivalDone, doorPhase }) {
             if (cancelled) return;
             const player = event.target;
             ytPlayerRef.current = player;
+            try {
+              if (!captionsOnRef.current) {
+                player.unloadModule?.('captions');
+                player.unloadModule?.('cc');
+              }
+            } catch {
+              // Ignore caption module unload error
+            }
 
             if (hasStartedRef.current) {
               player.unMute();
@@ -324,12 +339,29 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               // Ignore autoplay restriction if browser blocks muted background buffer
             }
           },
+          onApiChange: (event) => {
+            if (cancelled || captionsOnRef.current) return;
+            try {
+              event.target?.unloadModule?.('captions');
+              event.target?.unloadModule?.('cc');
+            } catch {
+              // Ignore caption module unload error
+            }
+          },
           onStateChange: (event) => {
             if (cancelled || !window.YT?.PlayerState) return;
             const { PLAYING, PAUSED, ENDED } = window.YT.PlayerState;
             const player = event.target;
 
             if (event.data === PLAYING) {
+              if (!captionsOnRef.current) {
+                try {
+                  player.unloadModule?.('captions');
+                  player.unloadModule?.('cc');
+                } catch {
+                  // Ignore caption module unload error
+                }
+              }
               if (!hasStartedRef.current) {
                 if (!prebufferedRef.current && !prebufferTimerRef.current) {
                   prebufferTimerRef.current = setTimeout(() => {
@@ -532,6 +564,26 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     };
   }, []);
 
+  const handleToggleCaptions = (e) => {
+    e.stopPropagation();
+    const player = ytPlayerRef.current;
+    const next = !captionsOn;
+    captionsOnRef.current = next;
+    setCaptionsOn(next);
+    if (!player) return;
+    try {
+      if (next) {
+        player.loadModule?.('captions');
+        player.loadModule?.('cc');
+      } else {
+        player.unloadModule?.('captions');
+        player.unloadModule?.('cc');
+      }
+    } catch {
+      // Ignore YT caption module error
+    }
+  };
+
   const openBooking = (e) => {
     if (e) e.preventDefault();
     setBookingOpen(true);
@@ -539,7 +591,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
   return (
     <>
-      <main className="page-canvas vsl-page" ref={pageRef}>
+      <main className={`page-canvas vsl-page${isFullscreen ? ' is-fullscreen-open' : ''}`} ref={pageRef}>
         {/* ── NAVBAR ── */}
         <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
           <div className="nav-inner">
@@ -715,6 +767,17 @@ export default function VslPage({ arrivalDone, doorPhase }) {
               {/* Compact theme sound + fullscreen controls shown when paused after start */}
               {hasStarted && (
                 <div className="vsl-corner-controls" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className={`vsl-ctrl-pill vsl-ctrl-cc${captionsOn ? ' is-active' : ''}`}
+                    onClick={handleToggleCaptions}
+                    aria-label={captionsOn ? 'Hide captions' : 'Show captions'}
+                    aria-pressed={captionsOn}
+                    tabIndex={playing ? -1 : 0}
+                  >
+                    CC
+                  </button>
+
                   <button
                     type="button"
                     className="vsl-ctrl-pill"
