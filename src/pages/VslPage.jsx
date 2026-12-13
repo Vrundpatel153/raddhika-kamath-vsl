@@ -845,7 +845,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 <line x1="8" y1="2.5" x2="8" y2="6.5" />
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              <span>Book a Call</span>
+              <span>Book Your Clarity Call</span>
               <ThinArrow />
             </button>
           </div>
@@ -1000,7 +1000,7 @@ export default function VslPage({ arrivalDone, doorPhase }) {
                 <line x1="8" y1="2.5" x2="8" y2="6.5" />
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              <span>Book a Call</span>
+              <span>Reserve Your 1:1 Session</span>
               <ThinArrow />
             </button>
           </div>
