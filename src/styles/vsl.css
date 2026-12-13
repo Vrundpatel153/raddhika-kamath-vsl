@@ -872,20 +872,6 @@
   transform: none !important;
 }
 
-@media (max-width: 640px) {
-  .vsl-page .video-frame.is-started:not(.is-fullscreen) {
-    aspect-ratio: 9 / 15;
-    transition: aspect-ratio 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .vsl-page .video-frame.is-started:not(.is-fullscreen) .vsl-yt-wrap {
-    width: 296.3%;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%) scale(1);
-  }
-}
-
 @media (max-width: 768px) and (orientation: portrait) {
   .vsl-page .video-frame.is-fullscreen .vsl-yt-wrap {
     width: calc(100dvh * 16 / 9);
