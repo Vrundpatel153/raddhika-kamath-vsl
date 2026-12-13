@@ -241,7 +241,7 @@
 
 .door-stage.is-opening .door-backdrop {
   opacity: 0;
-  transition: opacity 0.85s ease 0.12s;
+  transition: opacity 0.55s ease;
 }
 
 .door-panel {
@@ -290,12 +290,12 @@
 
 .door-stage.is-opening .door-left {
   transform: translateX(-102%) rotateY(-22deg);
-  transition: transform 1.05s cubic-bezier(0.25, 1, 0.5, 1) 0.08s;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .door-stage.is-opening .door-right {
   transform: translateX(102%) rotateY(22deg);
-  transition: transform 1.05s cubic-bezier(0.25, 1, 0.5, 1) 0.08s;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .door-coffer {

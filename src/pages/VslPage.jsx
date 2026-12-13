@@ -287,8 +287,10 @@ export default function VslPage({ arrivalDone, doorPhase }) {
     return () => clearTimeout(timer);
   }, [arrivalDone, doorPhase]);
 
-  // Pre-initialize YouTube player silently behind thumbnail to buffer first ~5s cleanly
+  // Pre-initialize YouTube player silently behind thumbnail ONLY after arrival & doors clear (0 frame lag)
   useEffect(() => {
+    if (!arrivalDone || doorPhase !== 'idle') return;
+    if (ytPlayerRef.current) return;
     let cancelled = false;
 
     const mountPlayer = () => {
@@ -408,6 +410,11 @@ export default function VslPage({ arrivalDone, doorPhase }) {
 
     return () => {
       cancelled = true;
+    };
+  }, [arrivalDone, doorPhase]);
+
+  useEffect(() => {
+    return () => {
       if (prebufferTimerRef.current) {
         clearTimeout(prebufferTimerRef.current);
         prebufferTimerRef.current = null;
