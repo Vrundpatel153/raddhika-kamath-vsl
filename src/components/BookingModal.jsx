@@ -9,6 +9,8 @@ export default function BookingModal({ isOpen, onClose, preloadReady = true }) {
   const [iframeSrc, setIframeSrc] = useState('');
   const [loaderHidden, setLoaderHidden] = useState(false);
   const fallbackTimerRef = useRef(null);
+  const settleTimerRef = useRef(null);
+  const calendlyReadyRef = useRef(false);
 
   const targetSrc = useMemo(() => {
     const params = new URLSearchParams();
@@ -35,38 +37,39 @@ export default function BookingModal({ isOpen, onClose, preloadReady = true }) {
     return `${CALENDLY_BASE}?${params.toString()}`;
   }, [theme]);
 
-  // Background preload shortly after mount on VSL route, or immediately when opened
+  // Load Calendly at the exact open viewport width so its responsive layout never locks to a hidden/stale size
   useEffect(() => {
-    if (!preloadReady && !isOpen) return;
-    const delay = isOpen ? 0 : 400;
-    const timer = setTimeout(() => {
-      if (iframeSrc !== targetSrc) {
-        setLoaderHidden(false);
-        setIframeSrc(targetSrc);
-        clearTimeout(fallbackTimerRef.current);
-        fallbackTimerRef.current = setTimeout(() => setLoaderHidden(true), 4500);
-      }
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [preloadReady, isOpen, targetSrc, iframeSrc]);
+    if (!isOpen) return;
+    if (iframeSrc !== targetSrc) {
+      calendlyReadyRef.current = false;
+      setLoaderHidden(false);
+      setIframeSrc(targetSrc);
+      clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = setTimeout(() => {
+        calendlyReadyRef.current = true;
+        setLoaderHidden(true);
+      }, 8000);
+    } else if (!calendlyReadyRef.current) {
+      setLoaderHidden(false);
+    }
+  }, [isOpen, targetSrc, iframeSrc]);
 
-  // Listen for Calendly postMessage render completion
+  // Keep loader visible until Calendly actually renders event_type_viewed (not early page_height blank shell)
   useEffect(() => {
     const onMessage = (e) => {
       if (!e.origin || !e.origin.includes('calendly.com')) return;
-      if (
-        e.data &&
-        typeof e.data.event === 'string' &&
-        (e.data.event === 'calendly.event_type_viewed' || e.data.event === 'calendly.page_height')
-      ) {
+      if (e.data && e.data.event === 'calendly.event_type_viewed') {
         clearTimeout(fallbackTimerRef.current);
-        setTimeout(() => setLoaderHidden(true), 160);
+        clearTimeout(settleTimerRef.current);
+        calendlyReadyRef.current = true;
+        settleTimerRef.current = setTimeout(() => setLoaderHidden(true), 220);
       }
     };
     window.addEventListener('message', onMessage);
     return () => {
       window.removeEventListener('message', onMessage);
       clearTimeout(fallbackTimerRef.current);
+      clearTimeout(settleTimerRef.current);
     };
   }, []);
 
@@ -136,6 +139,15 @@ export default function BookingModal({ isOpen, onClose, preloadReady = true }) {
               src={iframeSrc}
               title="Schedule a 30-minute call with Raddhika Kamath"
               allow="payment"
+              onLoad={() => {
+                clearTimeout(settleTimerRef.current);
+                settleTimerRef.current = setTimeout(() => {
+                  if (!calendlyReadyRef.current) {
+                    calendlyReadyRef.current = true;
+                    setLoaderHidden(true);
+                  }
+                }, 700);
+              }}
             />
           )}
         </div>

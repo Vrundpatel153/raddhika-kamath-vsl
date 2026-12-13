@@ -1742,6 +1742,8 @@ html.booking-open body {
 .booking-body {
   position: relative;
   flex: 1;
+  width: 100%;
+  min-width: 0;
   background: var(--canvas);
   overflow: hidden;
 }
@@ -1827,6 +1829,8 @@ html.booking-open body {
   position: relative;
   z-index: 1;
   width: 100%;
+  min-width: 100%;
+  max-width: 100%;
   height: 100%;
   border: 0;
   display: block;
