@@ -97,15 +97,7 @@ export default function OptInPage({ arrivalDone, onDoorNavigate }) {
       localStorage.setItem('neuro_aura_lead', JSON.stringify(leadData));
     } catch (_) {}
 
-    const params = new URLSearchParams({
-      name: leadData.name,
-      whatsapp: leadData.whatsapp,
-      email: leadData.email,
-      state: leadData.state,
-      theme: theme || 'fig',
-    });
-
-    onDoorNavigate(`/vsl?${params.toString()}`, () => {
+    onDoorNavigate('/vsl', () => {
       setSubmitting(false);
     });
   };
