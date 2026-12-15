@@ -1123,7 +1123,7 @@
   top: 72px;
   z-index: 8;
   padding: 16px 0 18px;
-  background: linear-gradient(to bottom, var(--canvas) 78%, rgba(250, 247, 245, 0) 100%);
+  background: transparent;
 }
 
 .vsl-page .services-sticky-head .t-heading {
